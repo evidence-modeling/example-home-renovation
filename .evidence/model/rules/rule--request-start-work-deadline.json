@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.start-work-deadline",
+  "kind": "derivation",
+  "label": "开工申请自发起起 24 小时有效",
+  "description": "开工申请自发起起 24 小时有效",
+  "contextRef": "context.renovation-service",
+  "bindings": {
+    "self": {
+      "ref": "request.start-work"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.start-work",
+    "attribute": "expired_at"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.proposal.design-rfp.design-brief",
+  "kind": "references",
+  "sourceRef": "proposal.design",
+  "targetRef": "rfp.design-brief",
+  "label": "每轮设计都回应同一份征询",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

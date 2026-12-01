@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.studio-role.renovator",
+  "kind": "plays_role",
+  "sourceRef": "party.studio",
+  "targetRef": "role.renovator",
+  "label": "工作室承接装修工程"
+}

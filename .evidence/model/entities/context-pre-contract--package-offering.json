@@ -1,0 +1,11 @@
+{
+  "type": "entity",
+  "id": "context.package-offering",
+  "category": "context",
+  "kind": "pre_contract",
+  "label": "装修套餐选购（Renovation Package Offering）",
+  "parentContextRef": "context.renovation-service",
+  "rootRefs": [
+    "proposal.package"
+  ]
+}

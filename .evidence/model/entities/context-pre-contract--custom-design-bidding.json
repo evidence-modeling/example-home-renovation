@@ -1,0 +1,11 @@
+{
+  "type": "entity",
+  "id": "context.custom-design-bidding",
+  "category": "context",
+  "kind": "pre_contract",
+  "label": "定制装修磋商（Custom Design Bidding）",
+  "parentContextRef": "context.renovation-service",
+  "rootRefs": [
+    "rfp.design-brief"
+  ]
+}

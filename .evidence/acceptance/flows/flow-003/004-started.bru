@@ -1,0 +1,36 @@
+meta {
+  name: standard-package#started
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/renovations/{{capture_3_2_1}}/start-work/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: role.renovator
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "crew_code": "crew-07",
+    "id": "standard-package-started"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-04-04T09:00:00Z"
+  res.body?.crew_code: eq "crew-07"
+  res.body?.id: eq "standard-package-started"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "context.renovation-service",
+  "category": "context",
+  "kind": "contract",
+  "label": "家庭装修服务（Home Renovation）",
+  "rootRefs": [
+    "contract.renovation"
+  ]
+}

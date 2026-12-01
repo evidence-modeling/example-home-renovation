@@ -1,0 +1,91 @@
+{
+  "type": "story",
+  "id": "direct-signing",
+  "title": "按约定范围直接签约",
+  "kind": "primary",
+  "steps": [
+    {
+      "id": "sign",
+      "sequence": 1,
+      "actorRef": "role.homeowner",
+      "activity": "按选定的施工范围签署合同",
+      "workObjectRef": "contract.renovation",
+      "targetActorRef": "role.renovator",
+      "asOf": "2026-04-03T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "direct-signing-sign",
+        "work_scope": "客厅墙面翻新",
+        "signed_at": "2026-04-03T09:00:00Z"
+      }
+    },
+    {
+      "id": "start",
+      "sequence": 2,
+      "actorRef": "role.homeowner",
+      "activity": "通知服务商进场施工",
+      "workObjectRef": "request.start-work",
+      "targetActorRef": "role.renovator",
+      "asOf": "2026-04-04T08:00:00Z",
+      "basedOn": [
+        "sign"
+      ],
+      "values": {
+        "id": "direct-signing-start",
+        "started_at": "2026-04-04T08:00:00Z",
+        "expired_at": "2026-04-05T08:00:00Z"
+      }
+    },
+    {
+      "id": "started",
+      "sequence": 3,
+      "actorRef": "role.renovator",
+      "activity": "登记实际进场班组",
+      "workObjectRef": "confirmation.start-work",
+      "targetActorRef": "role.homeowner",
+      "asOf": "2026-04-04T09:00:00Z",
+      "basedOn": [
+        "start"
+      ],
+      "values": {
+        "id": "direct-signing-started",
+        "crew_code": "crew-07",
+        "confirmed_at": "2026-04-04T09:00:00Z"
+      }
+    },
+    {
+      "id": "handover",
+      "sequence": 4,
+      "actorRef": "role.renovator",
+      "activity": "提交完工工程供业主验收",
+      "workObjectRef": "request.handover",
+      "targetActorRef": "role.homeowner",
+      "asOf": "2026-04-20T08:00:00Z",
+      "basedOn": [
+        "started"
+      ],
+      "values": {
+        "id": "direct-signing-handover",
+        "started_at": "2026-04-20T08:00:00Z",
+        "expired_at": "2026-04-21T08:00:00Z"
+      }
+    },
+    {
+      "id": "accepted",
+      "sequence": 5,
+      "actorRef": "role.homeowner",
+      "activity": "现场核对并签收施工范围",
+      "workObjectRef": "confirmation.handover",
+      "targetActorRef": "role.renovator",
+      "asOf": "2026-04-20T12:00:00Z",
+      "basedOn": [
+        "handover"
+      ],
+      "values": {
+        "id": "direct-signing-accepted",
+        "accepted_scope": "客厅墙面翻新",
+        "confirmed_at": "2026-04-20T12:00:00Z"
+      }
+    }
+  ]
+}

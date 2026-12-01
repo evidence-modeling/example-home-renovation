@@ -1,0 +1,51 @@
+{
+  "type": "entity",
+  "id": "contract.renovation",
+  "category": "evidence",
+  "kind": "contract",
+  "label": "装修服务合同（Renovation Agreement）",
+  "contextRef": "context.renovation-service",
+  "roleRefs": [
+    "role.homeowner",
+    "role.renovator"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签订时间",
+      "meaning": "签订时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "work_scope",
+      "label": "约定施工范围",
+      "meaning": "约定施工范围",
+      "valueType": "string",
+      "required": true
+    },
+    {
+      "name": "design_brief_id",
+      "label": "定制征询编号",
+      "meaning": "定制征询编号",
+      "valueType": "id",
+      "required": false
+    },
+    {
+      "name": "selected_offer_id",
+      "label": "选定方案或套餐编号",
+      "meaning": "选定方案或套餐编号",
+      "valueType": "id",
+      "required": false
+    }
+  ]
+}

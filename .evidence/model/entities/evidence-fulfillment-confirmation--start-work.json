@@ -1,0 +1,34 @@
+{
+  "type": "entity",
+  "id": "confirmation.start-work",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "开工确认（Work Start Confirmation）",
+  "contextRef": "context.renovation-service",
+  "responsibleRoleRef": "role.renovator",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "crew_code",
+      "label": "进场班组编号",
+      "meaning": "进场班组编号",
+      "valueType": "id",
+      "required": true
+    }
+  ]
+}

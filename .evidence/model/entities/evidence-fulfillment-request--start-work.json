@@ -1,0 +1,38 @@
+{
+  "type": "entity",
+  "id": "request.start-work",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "label": "开工申请（Work Start Request）",
+  "contextRef": "context.renovation-service",
+  "responsibleRoleRef": "role.homeowner",
+  "fulfillmentAction": "安排施工队进场开工",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.start-work-deadline"
+    }
+  ]
+}

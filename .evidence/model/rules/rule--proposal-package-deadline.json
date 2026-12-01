@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.proposal.package-deadline",
+  "kind": "derivation",
+  "label": "装修服务套餐自发起起 168 小时有效",
+  "description": "装修服务套餐自发起起 168 小时有效",
+  "contextRef": "context.package-offering",
+  "bindings": {
+    "self": {
+      "ref": "proposal.package"
+    }
+  },
+  "expression": "self.started_at + duration(\"168h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "proposal.package",
+    "attribute": "expired_at"
+  }
+}

@@ -1,0 +1,49 @@
+meta {
+  name: custom-design#sign
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/design-briefs/{{capture_1_1_1}}/designs/{{capture_1_3_1}}/renovations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: role.homeowner
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {
+    "design_brief_id": "custom-design-brief",
+    "id": "custom-design-sign",
+    "selected_offer_id": "custom-design-revised-design",
+    "work_scope": "厨房与卫生间翻新"
+  }
+}
+
+vars:post-response {
+  capture_1_4_1: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.design_brief_id: eq "custom-design-brief"
+  res.body?.id: eq "custom-design-sign"
+  res.body?.selected_offer_id: eq "custom-design-revised-design"
+  res.body?.signed_at: eq "2026-04-03T09:00:00Z"
+}
+
+tests {
+  test("$[\"work_scope\"]", function () {
+    expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

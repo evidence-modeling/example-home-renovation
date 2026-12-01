@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.handover-deadline",
+  "kind": "derivation",
+  "label": "竣工交付申请自发起起 24 小时有效",
+  "description": "竣工交付申请自发起起 24 小时有效",
+  "contextRef": "context.renovation-service",
+  "bindings": {
+    "self": {
+      "ref": "request.handover"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.handover",
+    "attribute": "expired_at"
+  }
+}

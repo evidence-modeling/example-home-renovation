@@ -1,0 +1,51 @@
+{
+  "type": "entity",
+  "id": "proposal.design",
+  "category": "evidence",
+  "kind": "proposal",
+  "label": "装修方案提案（Renovation Design Proposal）",
+  "contextRef": "context.custom-design-bidding",
+  "responsibleRoleRef": "role.renovator",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.proposal.design-deadline"
+    },
+    {
+      "name": "revision",
+      "label": "方案轮次",
+      "meaning": "方案轮次",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "work_scope",
+      "label": "约定施工范围",
+      "meaning": "约定施工范围",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

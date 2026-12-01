@@ -1,0 +1,48 @@
+meta {
+  name: custom-design#revised-design
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/design-briefs/{{capture_1_1_1}}/designs
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: role.renovator
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "id": "custom-design-revised-design",
+    "revision": 2,
+    "work_scope": "厨房与卫生间翻新"
+  }
+}
+
+vars:post-response {
+  capture_1_3_1: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-04-05T16:00:00Z"
+  res.body?.id: eq "custom-design-revised-design"
+  res.body?.revision: eq 2
+  res.body?.started_at: eq "2026-04-02T16:00:00Z"
+}
+
+tests {
+  test("$[\"work_scope\"]", function () {
+    expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.proposal.design-deadline",
+  "kind": "derivation",
+  "label": "装修方案提案自发起起 72 小时有效",
+  "description": "装修方案提案自发起起 72 小时有效",
+  "contextRef": "context.custom-design-bidding",
+  "bindings": {
+    "self": {
+      "ref": "proposal.design"
+    }
+  },
+  "expression": "self.started_at + duration(\"72h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "proposal.design",
+    "attribute": "expired_at"
+  }
+}

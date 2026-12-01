@@ -1,0 +1,34 @@
+{
+  "type": "entity",
+  "id": "confirmation.handover",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "竣工验收确认（Handover Acceptance）",
+  "contextRef": "context.renovation-service",
+  "responsibleRoleRef": "role.homeowner",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "accepted_scope",
+      "label": "验收通过的施工范围",
+      "meaning": "验收通过的施工范围",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

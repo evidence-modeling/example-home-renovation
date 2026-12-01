@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.homeowner",
+  "category": "role",
+  "kind": "party",
+  "label": "业主（Homeowner）",
+  "contextRef": "context.renovation-service"
+}

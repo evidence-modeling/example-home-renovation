@@ -1,0 +1,2254 @@
+{
+  "projection": {
+    "flows": [
+      {
+        "id": "custom-design",
+        "steps": [
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
+              "$[\"id\"]": "custom-design-brief",
+              "$[\"started_at\"]": "2026-04-01T09:00:00Z",
+              "$[\"work_scope\"]": "厨房与卫生间翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "inputs": {
+              "id": "custom-design-brief",
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "parameters": {},
+            "ref": "custom-design#brief",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/design-briefs/{briefId}"
+                    }
+                  },
+                  "expired_at": "2026-04-08T09:00:00Z",
+                  "id": "custom-design-brief",
+                  "started_at": "2026-04-01T09:00:00Z",
+                  "work_scope": "厨房与卫生间翻新"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.rfp.design-brief-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.rfp.design-brief-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "work_scope": {
+                  "description": "约定施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "work_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/design-briefs"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-02T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "custom-design-first-design",
+              "$[\"revision\"]": 1,
+              "$[\"started_at\"]": "2026-04-02T08:00:00Z",
+              "$[\"work_scope\"]": "厨房翻新"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "custom-design-first-design",
+              "revision": 1,
+              "work_scope": "厨房翻新"
+            },
+            "parameters": {
+              "briefId": "capture_1_0"
+            },
+            "ref": "custom-design#first-design",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/design-briefs/{briefId}/designs/{designId}"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "custom-design-first-design",
+                  "revision": 1,
+                  "started_at": "2026-04-02T08:00:00Z",
+                  "work_scope": "厨房翻新"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/design-briefs/{briefId}/designs/{designId}"
+                    }
+                  },
+                  "expired_at": "2026-04-05T16:00:00Z",
+                  "id": "custom-design-revised-design",
+                  "revision": 2,
+                  "started_at": "2026-04-02T16:00:00Z",
+                  "work_scope": "厨房与卫生间翻新"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.proposal.design-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.proposal.design-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "revision": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "方案轮次",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "work_scope": {
+                  "description": "约定施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "revision",
+                "work_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/design-briefs/{briefId}/designs"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-02T16:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T16:00:00Z",
+              "$[\"id\"]": "custom-design-revised-design",
+              "$[\"revision\"]": 2,
+              "$[\"started_at\"]": "2026-04-02T16:00:00Z",
+              "$[\"work_scope\"]": "厨房与卫生间翻新"
+            },
+            "captures": {
+              "capture_3_0": "$.id"
+            },
+            "inputs": {
+              "id": "custom-design-revised-design",
+              "revision": 2,
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "parameters": {
+              "briefId": "capture_1_0"
+            },
+            "ref": "custom-design#revised-design",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/design-briefs/{briefId}/designs/{designId}"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "custom-design-first-design",
+                  "revision": 1,
+                  "started_at": "2026-04-02T08:00:00Z",
+                  "work_scope": "厨房翻新"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/design-briefs/{briefId}/designs/{designId}"
+                    }
+                  },
+                  "expired_at": "2026-04-05T16:00:00Z",
+                  "id": "custom-design-revised-design",
+                  "revision": 2,
+                  "started_at": "2026-04-02T16:00:00Z",
+                  "work_scope": "厨房与卫生间翻新"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.proposal.design-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.proposal.design-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "revision": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "方案轮次",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "work_scope": {
+                  "description": "约定施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "revision",
+                "work_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/design-briefs/{briefId}/designs"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"design_brief_id\"]": "custom-design-brief",
+              "$[\"id\"]": "custom-design-sign",
+              "$[\"selected_offer_id\"]": "custom-design-revised-design",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "厨房与卫生间翻新"
+            },
+            "captures": {
+              "capture_4_0": "$.id"
+            },
+            "inputs": {
+              "design_brief_id": "custom-design-brief",
+              "id": "custom-design-sign",
+              "selected_offer_id": "custom-design-revised-design",
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "parameters": {
+              "briefId": "capture_1_0",
+              "designId": "capture_3_0"
+            },
+            "ref": "custom-design#sign",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "design_brief_id": "custom-design-brief",
+                  "id": "custom-design-sign",
+                  "selected_offer_id": "custom-design-revised-design",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "厨房与卫生间翻新"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "id": "direct-signing-sign",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "客厅墙面翻新"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "id": "standard-package-sign",
+                  "selected_offer_id": "standard-package-offer",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "整屋基础装修"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "design_brief_id": {
+                  "description": "定制征询编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "selected_offer_id": {
+                  "description": "选定方案或套餐编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "work_scope": {
+                  "description": "约定施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "work_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/design-briefs/{briefId}/designs/{designId}/renovations"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "custom-design-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "custom-design-start"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "custom-design#start",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "custom-design-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "direct-signing-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "standard-package-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.start-work-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.start-work-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/start-work"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
+              "$[\"crew_code\"]": "crew-07",
+              "$[\"id\"]": "custom-design-started"
+            },
+            "captures": {},
+            "inputs": {
+              "crew_code": "crew-07",
+              "id": "custom-design-started"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "custom-design#started",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "custom-design-started"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "direct-signing-started"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "standard-package-started"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "crew_code": {
+                  "description": "进场班组编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "crew_code",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/start-work/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-20T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
+              "$[\"id\"]": "custom-design-handover",
+              "$[\"started_at\"]": "2026-04-20T08:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "custom-design-handover"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "custom-design#handover",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "custom-design-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "direct-signing-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "standard-package-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.handover-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.handover-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/handover"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-20T12:00:00Z",
+            "assertions": {
+              "$[\"accepted_scope\"]": "厨房与卫生间翻新",
+              "$[\"confirmed_at\"]": "2026-04-20T12:00:00Z",
+              "$[\"id\"]": "custom-design-accepted"
+            },
+            "captures": {},
+            "inputs": {
+              "accepted_scope": "厨房与卫生间翻新",
+              "id": "custom-design-accepted"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "custom-design#accepted",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "厨房与卫生间翻新",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "custom-design-accepted"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "客厅墙面翻新",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "direct-signing-accepted"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "整屋基础装修",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "standard-package-accepted"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "accepted_scope": {
+                  "description": "验收通过的施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "accepted_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/handover/confirmation"
+            },
+            "status": 201
+          }
+        ]
+      },
+      {
+        "id": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "inputs": {
+              "id": "direct-signing-sign",
+              "work_scope": "客厅墙面翻新"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "design_brief_id": "custom-design-brief",
+                  "id": "custom-design-sign",
+                  "selected_offer_id": "custom-design-revised-design",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "厨房与卫生间翻新"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "id": "direct-signing-sign",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "客厅墙面翻新"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "id": "standard-package-sign",
+                  "selected_offer_id": "standard-package-offer",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "整屋基础装修"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "design_brief_id": {
+                  "description": "定制征询编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "selected_offer_id": {
+                  "description": "选定方案或套餐编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "work_scope": {
+                  "description": "约定施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "work_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "direct-signing-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "direct-signing-start"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#start",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "custom-design-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "direct-signing-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "standard-package-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.start-work-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.start-work-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/start-work"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
+              "$[\"crew_code\"]": "crew-07",
+              "$[\"id\"]": "direct-signing-started"
+            },
+            "captures": {},
+            "inputs": {
+              "crew_code": "crew-07",
+              "id": "direct-signing-started"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#started",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "custom-design-started"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "direct-signing-started"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "standard-package-started"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "crew_code": {
+                  "description": "进场班组编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "crew_code",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/start-work/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-20T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
+              "$[\"id\"]": "direct-signing-handover",
+              "$[\"started_at\"]": "2026-04-20T08:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "direct-signing-handover"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#handover",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "custom-design-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "direct-signing-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "standard-package-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.handover-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.handover-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/handover"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-20T12:00:00Z",
+            "assertions": {
+              "$[\"accepted_scope\"]": "客厅墙面翻新",
+              "$[\"confirmed_at\"]": "2026-04-20T12:00:00Z",
+              "$[\"id\"]": "direct-signing-accepted"
+            },
+            "captures": {},
+            "inputs": {
+              "accepted_scope": "客厅墙面翻新",
+              "id": "direct-signing-accepted"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#accepted",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "厨房与卫生间翻新",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "custom-design-accepted"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "客厅墙面翻新",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "direct-signing-accepted"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "整屋基础装修",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "standard-package-accepted"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "accepted_scope": {
+                  "description": "验收通过的施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "accepted_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/handover/confirmation"
+            },
+            "status": 201
+          }
+        ]
+      },
+      {
+        "id": "standard-package",
+        "steps": [
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
+              "$[\"id\"]": "standard-package-offer",
+              "$[\"package_code\"]": "standard-flat",
+              "$[\"started_at\"]": "2026-04-01T09:00:00Z",
+              "$[\"work_scope\"]": "整屋基础装修"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "inputs": {
+              "id": "standard-package-offer",
+              "package_code": "standard-flat",
+              "work_scope": "整屋基础装修"
+            },
+            "parameters": {},
+            "ref": "standard-package#offer",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/packages/{packageId}"
+                    }
+                  },
+                  "expired_at": "2026-04-08T09:00:00Z",
+                  "id": "standard-package-offer",
+                  "package_code": "standard-flat",
+                  "started_at": "2026-04-01T09:00:00Z",
+                  "work_scope": "整屋基础装修"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.proposal.package-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.proposal.package-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "package_code": {
+                  "description": "套餐编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "work_scope": {
+                  "description": "约定施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "package_code",
+                "work_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/packages"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "standard-package-sign",
+              "$[\"selected_offer_id\"]": "standard-package-offer",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "整屋基础装修"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "inputs": {
+              "id": "standard-package-sign",
+              "selected_offer_id": "standard-package-offer",
+              "work_scope": "整屋基础装修"
+            },
+            "parameters": {
+              "packageId": "capture_1_0"
+            },
+            "ref": "standard-package#sign",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "design_brief_id": "custom-design-brief",
+                  "id": "custom-design-sign",
+                  "selected_offer_id": "custom-design-revised-design",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "厨房与卫生间翻新"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "id": "direct-signing-sign",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "客厅墙面翻新"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}"
+                    }
+                  },
+                  "id": "standard-package-sign",
+                  "selected_offer_id": "standard-package-offer",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "整屋基础装修"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "design_brief_id": {
+                  "description": "定制征询编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "selected_offer_id": {
+                  "description": "选定方案或套餐编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "work_scope": {
+                  "description": "约定施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "work_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/packages/{packageId}/renovations"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "standard-package-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "standard-package-start"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "standard-package#start",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "custom-design-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "direct-signing-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/start-work"
+                    }
+                  },
+                  "expired_at": "2026-04-05T08:00:00Z",
+                  "id": "standard-package-start",
+                  "started_at": "2026-04-04T08:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.start-work-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.start-work-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/start-work"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
+              "$[\"crew_code\"]": "crew-07",
+              "$[\"id\"]": "standard-package-started"
+            },
+            "captures": {},
+            "inputs": {
+              "crew_code": "crew-07",
+              "id": "standard-package-started"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "standard-package#started",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "custom-design-started"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "direct-signing-started"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/start-works/{startWorkId}"
+                    }
+                  },
+                  "confirmed_at": "2026-04-04T09:00:00Z",
+                  "crew_code": "crew-07",
+                  "id": "standard-package-started"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "crew_code": {
+                  "description": "进场班组编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "crew_code",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/start-work/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.renovator",
+            "asOf": "2026-04-20T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
+              "$[\"id\"]": "standard-package-handover",
+              "$[\"started_at\"]": "2026-04-20T08:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "standard-package-handover"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "standard-package#handover",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "custom-design-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "direct-signing-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/renovations/{contractId}/handover"
+                    }
+                  },
+                  "expired_at": "2026-04-21T08:00:00Z",
+                  "id": "standard-package-handover",
+                  "started_at": "2026-04-20T08:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.handover-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.handover-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/handover"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.homeowner",
+            "asOf": "2026-04-20T12:00:00Z",
+            "assertions": {
+              "$[\"accepted_scope\"]": "整屋基础装修",
+              "$[\"confirmed_at\"]": "2026-04-20T12:00:00Z",
+              "$[\"id\"]": "standard-package-accepted"
+            },
+            "captures": {},
+            "inputs": {
+              "accepted_scope": "整屋基础装修",
+              "id": "standard-package-accepted"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "standard-package#accepted",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "厨房与卫生间翻新",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "custom-design-accepted"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "客厅墙面翻新",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "direct-signing-accepted"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/handovers/{handoverId}"
+                    }
+                  },
+                  "accepted_scope": "整屋基础装修",
+                  "confirmed_at": "2026-04-20T12:00:00Z",
+                  "id": "standard-package-accepted"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "accepted_scope": {
+                  "description": "验收通过的施工范围",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "accepted_scope",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/renovations/{contractId}/handover/confirmation"
+            },
+            "status": 201
+          }
+        ]
+      }
+    ],
+    "modelId": "home-renovation"
+  },
+  "version": 1
+}

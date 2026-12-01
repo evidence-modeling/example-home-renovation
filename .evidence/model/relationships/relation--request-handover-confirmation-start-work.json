@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.request.handover-confirmation.start-work",
+  "kind": "references",
+  "sourceRef": "request.handover",
+  "targetRef": "confirmation.start-work",
+  "label": "交付已开工的工程"
+}

@@ -1,0 +1,51 @@
+{
+  "type": "entity",
+  "id": "proposal.package",
+  "category": "evidence",
+  "kind": "proposal",
+  "label": "装修服务套餐（Renovation Package）",
+  "contextRef": "context.package-offering",
+  "responsibleRoleRef": "role.renovator",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.proposal.package-deadline"
+    },
+    {
+      "name": "package_code",
+      "label": "套餐编号",
+      "meaning": "套餐编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "work_scope",
+      "label": "约定施工范围",
+      "meaning": "约定施工范围",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}
