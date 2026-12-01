@@ -3,7 +3,8 @@
   "id": "proposal.design",
   "category": "evidence",
   "kind": "proposal",
-  "label": "装修方案提案（Renovation Design Proposal）",
+  "name": "Renovation Design Proposal",
+  "label": "装修方案提案",
   "contextRef": "context.custom-design-bidding",
   "responsibleRoleRef": "role.renovator",
   "attributes": [

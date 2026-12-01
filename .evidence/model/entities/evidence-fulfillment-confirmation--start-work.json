@@ -3,7 +3,8 @@
   "id": "confirmation.start-work",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "开工确认（Work Start Confirmation）",
+  "name": "Work Start Confirmation",
+  "label": "开工确认",
   "contextRef": "context.renovation-service",
   "responsibleRoleRef": "role.renovator",
   "attributes": [

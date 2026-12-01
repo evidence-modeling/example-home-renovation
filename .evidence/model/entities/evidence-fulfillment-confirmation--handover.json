@@ -3,7 +3,8 @@
   "id": "confirmation.handover",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "竣工验收确认（Handover Acceptance）",
+  "name": "Handover Acceptance",
+  "label": "竣工验收确认",
   "contextRef": "context.renovation-service",
   "responsibleRoleRef": "role.homeowner",
   "attributes": [

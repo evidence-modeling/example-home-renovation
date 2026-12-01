@@ -3,7 +3,8 @@
   "id": "contract.renovation",
   "category": "evidence",
   "kind": "contract",
-  "label": "装修服务合同（Renovation Agreement）",
+  "name": "Renovation Agreement",
+  "label": "装修服务合同",
   "contextRef": "context.renovation-service",
   "roleRefs": [
     "role.homeowner",

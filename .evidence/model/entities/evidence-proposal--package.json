@@ -3,7 +3,8 @@
   "id": "proposal.package",
   "category": "evidence",
   "kind": "proposal",
-  "label": "装修服务套餐（Renovation Package）",
+  "name": "Renovation Package",
+  "label": "装修服务套餐",
   "contextRef": "context.package-offering",
   "responsibleRoleRef": "role.renovator",
   "attributes": [

@@ -438,7 +438,7 @@
       },
       "contract_renovation": {
         "additionalProperties": false,
-        "description": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+        "description": "签署装修服务合同，双方权责自此成立",
         "examples": [
           {
             "_links": {
@@ -1112,7 +1112,7 @@
       },
       "request_handover": {
         "additionalProperties": false,
-        "description": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+        "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1204,7 +1204,7 @@
       },
       "request_start-work": {
         "additionalProperties": false,
-        "description": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+        "description": "发起开工申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1687,7 +1687,7 @@
                 }
               }
             },
-            "description": "发起装修方案征询（Renovation Design RFP），向对方征询方案",
+            "description": "发起装修方案征询，向对方征询方案",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -1700,7 +1700,7 @@
             }
           }
         },
-        "summary": "发起装修方案征询（Renovation Design RFP），向对方征询方案",
+        "summary": "发起装修方案征询，向对方征询方案",
         "tags": [
           "flow:pre_contract"
         ],
@@ -2092,7 +2092,7 @@
                 }
               }
             },
-            "description": "提交装修方案提案（Renovation Design Proposal），回应装修方案征询（Renovation Design RFP）",
+            "description": "提交装修方案提案，回应装修方案征询",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2111,7 +2111,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "提交装修方案提案（Renovation Design Proposal），回应装修方案征询（Renovation Design RFP）",
+        "summary": "提交装修方案提案，回应装修方案征询",
         "tags": [
           "flow:pre_contract"
         ],
@@ -2377,7 +2377,7 @@
                 }
               }
             },
-            "description": "接受装修方案提案（Renovation Design Proposal）并签署装修服务合同（Renovation Agreement）",
+            "description": "接受装修方案提案并签署装修服务合同",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2396,7 +2396,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "接受装修方案提案（Renovation Design Proposal）并签署装修服务合同（Renovation Agreement）",
+        "summary": "接受装修方案提案并签署装修服务合同",
         "tags": [
           "flow:signing"
         ],
@@ -2719,7 +2719,7 @@
                 }
               }
             },
-            "description": "提交装修服务套餐（Renovation Package）（模型未声明所属征询）",
+            "description": "提交装修服务套餐（模型未声明所属征询）",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2738,7 +2738,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "提交装修服务套餐（Renovation Package）（模型未声明所属征询）",
+        "summary": "提交装修服务套餐（模型未声明所属征询）",
         "tags": [
           "flow:pre_contract"
         ],
@@ -2965,7 +2965,7 @@
                 }
               }
             },
-            "description": "接受装修服务套餐（Renovation Package）并签署装修服务合同（Renovation Agreement）",
+            "description": "接受装修服务套餐并签署装修服务合同",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2984,7 +2984,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "接受装修服务套餐（Renovation Package）并签署装修服务合同（Renovation Agreement）",
+        "summary": "接受装修服务套餐并签署装修服务合同",
         "tags": [
           "flow:signing"
         ],
@@ -3281,7 +3281,7 @@
                 }
               }
             },
-            "description": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+            "description": "签署装修服务合同，双方权责自此成立",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3300,7 +3300,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+        "summary": "签署装修服务合同，双方权责自此成立",
         "tags": [
           "flow:signing"
         ],
@@ -3722,7 +3722,7 @@
                 }
               }
             },
-            "description": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+            "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3741,7 +3741,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+        "summary": "发起竣工交付申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3925,7 +3925,7 @@
                 }
               }
             },
-            "description": "登记竣工验收确认（Handover Acceptance）",
+            "description": "登记竣工验收确认",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3944,7 +3944,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记竣工验收确认（Handover Acceptance）",
+        "summary": "登记竣工验收确认",
         "tags": [
           "flow:fulfillment"
         ],
@@ -4236,7 +4236,7 @@
                 }
               }
             },
-            "description": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+            "description": "发起开工申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4255,7 +4255,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+        "summary": "发起开工申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -4459,7 +4459,7 @@
                 }
               }
             },
-            "description": "登记开工确认（Work Start Confirmation）",
+            "description": "登记开工确认",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4478,7 +4478,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记开工确认（Work Start Confirmation）",
+        "summary": "登记开工确认",
         "tags": [
           "flow:fulfillment"
         ],

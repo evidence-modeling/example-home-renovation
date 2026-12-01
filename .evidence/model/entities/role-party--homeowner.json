@@ -3,6 +3,7 @@
   "id": "role.homeowner",
   "category": "role",
   "kind": "party",
-  "label": "业主（Homeowner）",
+  "name": "Homeowner",
+  "label": "业主",
   "contextRef": "context.renovation-service"
 }

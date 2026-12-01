@@ -3,5 +3,6 @@
   "id": "party.studio",
   "category": "participant",
   "kind": "party",
-  "label": "装修工作室（Renovation Studio）"
+  "name": "Renovation Studio",
+  "label": "装修工作室"
 }

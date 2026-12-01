@@ -3,7 +3,8 @@
   "id": "context.renovation-service",
   "category": "context",
   "kind": "contract",
-  "label": "家庭装修服务（Home Renovation）",
+  "name": "Home Renovation",
+  "label": "家庭装修服务",
   "rootRefs": [
     "contract.renovation"
   ]

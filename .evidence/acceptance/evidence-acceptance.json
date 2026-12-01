@@ -408,7 +408,7 @@
             "ref": "custom-design#sign",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+              "description": "签署装修服务合同，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -533,7 +533,7 @@
             "ref": "custom-design#start",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+              "description": "发起开工申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -758,7 +758,7 @@
             "ref": "custom-design#handover",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+              "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -989,7 +989,7 @@
             "ref": "direct-signing#sign",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+              "description": "签署装修服务合同，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -1114,7 +1114,7 @@
             "ref": "direct-signing#start",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+              "description": "发起开工申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1339,7 +1339,7 @@
             "ref": "direct-signing#handover",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+              "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1688,7 +1688,7 @@
             "ref": "standard-package#sign",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署装修服务合同（Renovation Agreement），双方权责自此成立",
+              "description": "签署装修服务合同，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -1813,7 +1813,7 @@
             "ref": "standard-package#start",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起开工申请（Work Start Request），开启一个有截止时间的履约窗口",
+              "description": "发起开工申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -2038,7 +2038,7 @@
             "ref": "standard-package#handover",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起竣工交付申请（Handover Request），开启一个有截止时间的履约窗口",
+              "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {

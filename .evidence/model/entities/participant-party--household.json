@@ -3,5 +3,6 @@
   "id": "party.household",
   "category": "participant",
   "kind": "party",
-  "label": "委托家庭（Client Household）"
+  "name": "Client Household",
+  "label": "委托家庭"
 }
