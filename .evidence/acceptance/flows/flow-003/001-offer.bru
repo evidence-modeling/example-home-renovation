@@ -11,6 +11,7 @@ post {
 }
 
 headers {
+  Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.renovator
   x-evidence-asof: {{asOf}}
@@ -26,6 +27,10 @@ body:json {
 
 vars:post-response {
   capture_3_1_1: res.body?.id
+  address_3_1: req.getUrl()
+  address_3_1_1: res.body?._links?.["self"]
+  address_3_1_2: res.body?._links?.["next:contract.renovation"]
+  address_3_1_3: res.getHeader("location")
 }
 
 assert {
@@ -37,6 +42,15 @@ assert {
 }
 
 tests {
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link self", function () {
+    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:contract.renovation", function () {
+    expect(res.body?._links?.["next:contract.renovation"]?.href).to.be.a("string").and.match(/\S/);
+  });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("整屋基础装修");
   });
