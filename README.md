@@ -8,7 +8,7 @@
 | `standard-package` | 工作室直接提供整屋基础装修套餐 | 合同从选定套餐签署，并记录套餐的凭证编号。 |
 | `direct-signing` | 双方直接约定翻新客厅墙面 | 直接签署的合同可独立完成开工和交付。 |
 
-定制、套餐和直接签署都生成可在 `/renovations/{contractId}` 读取的合同。`custom-design` 明确用第二份提案的响应编号填写签约路径中的 `designId`。
+`custom-design` 先登记房屋，从 `/houses/{houseId}/design-briefs` 发起定制征询，再使用第二轮设计的响应编号填写签约路径中的 `designId`。三种签署入口都返回指向 `/renovations/{renovationId}` 的 `201 Location`，后续开工和验收都在这份合同下办理。
 
 ```sh
 pnpm nx build cli

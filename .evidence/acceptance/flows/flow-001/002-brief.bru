@@ -1,11 +1,11 @@
 meta {
   name: custom-design#brief
   type: http
-  seq: 1
+  seq: 2
 }
 
 post {
-  url: {{host}}/design-briefs
+  url: {{host}}/houses/{{capture_1_1_1}}/design-briefs
   body: json
   auth: none
 }
@@ -24,7 +24,7 @@ body:json {
 }
 
 vars:post-response {
-  capture_1_1_1: res.body?.id
+  capture_1_2_1: res.body?.id
 }
 
 assert {

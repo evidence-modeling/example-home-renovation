@@ -5,24 +5,45 @@
   "kind": "primary",
   "steps": [
     {
-      "id": "brief",
+      "id": "register-house",
       "sequence": 1,
+      "actorRef": "role.homeowner",
+      "activity": "登记待翻新的房屋",
+      "workObjectRef": "thing.house",
+      "asOf": "2026-04-01T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "house-18",
+        "address": "示例路 18 号"
+      }
+    },
+    {
+      "id": "brief",
+      "sequence": 2,
       "actorRef": "role.homeowner",
       "activity": "征询厨卫翻新设计",
       "workObjectRef": "rfp.design-brief",
       "targetActorRef": "role.renovator",
       "asOf": "2026-04-01T09:00:00Z",
-      "basedOn": [],
+      "basedOn": [
+        "register-house"
+      ],
       "values": {
         "id": "custom-design-brief",
         "work_scope": "厨房与卫生间翻新",
         "started_at": "2026-04-01T09:00:00Z",
         "expired_at": "2026-04-08T09:00:00Z"
+      },
+      "pathParameters": {
+        "houseId": {
+          "stepRef": "register-house",
+          "jsonpath": "$.id"
+        }
       }
     },
     {
       "id": "first-design",
-      "sequence": 2,
+      "sequence": 3,
       "actorRef": "role.renovator",
       "activity": "提出第一轮布局",
       "workObjectRef": "proposal.design",
@@ -41,7 +62,7 @@
     },
     {
       "id": "revised-design",
-      "sequence": 3,
+      "sequence": 4,
       "actorRef": "role.renovator",
       "activity": "按沟通结果修订厨卫方案",
       "workObjectRef": "proposal.design",
@@ -61,7 +82,7 @@
     },
     {
       "id": "sign",
-      "sequence": 4,
+      "sequence": 5,
       "actorRef": "role.homeowner",
       "activity": "按选定的施工范围签署合同",
       "workObjectRef": "contract.renovation",
@@ -87,7 +108,7 @@
     },
     {
       "id": "start",
-      "sequence": 5,
+      "sequence": 6,
       "actorRef": "role.homeowner",
       "activity": "通知服务商进场施工",
       "workObjectRef": "request.start-work",
@@ -104,7 +125,7 @@
     },
     {
       "id": "started",
-      "sequence": 6,
+      "sequence": 7,
       "actorRef": "role.renovator",
       "activity": "登记实际进场班组",
       "workObjectRef": "confirmation.start-work",
@@ -121,7 +142,7 @@
     },
     {
       "id": "handover",
-      "sequence": 7,
+      "sequence": 8,
       "actorRef": "role.renovator",
       "activity": "提交完工工程供业主验收",
       "workObjectRef": "request.handover",
@@ -138,7 +159,7 @@
     },
     {
       "id": "accepted",
-      "sequence": 8,
+      "sequence": 9,
       "actorRef": "role.homeowner",
       "activity": "现场核对并签收施工范围",
       "workObjectRef": "confirmation.handover",

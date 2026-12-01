@@ -7,7 +7,7 @@
   "label": "定制签约时留存选定的设计",
   "sourceCardinality": {
     "min": 0,
-    "max": 1
+    "max": "many"
   },
   "targetCardinality": {
     "min": 0,

@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.rfp.design-brief-thing.house",
+  "kind": "references",
+  "sourceRef": "rfp.design-brief",
+  "targetRef": "thing.house",
+  "label": "对指定房屋征询设计",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

@@ -41,5 +41,6 @@
       "valueType": "string",
       "required": true
     }
-  ]
+  ],
+  "anchorRef": "thing.house"
 }

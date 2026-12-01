@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "id": "thing.house",
+  "category": "participant",
+  "kind": "thing",
+  "name": "House",
+  "label": "房屋",
+  "contextRef": "context.property",
+  "lifecycle": "creatable",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "房屋编号",
+      "meaning": "房屋编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "address",
+      "label": "房屋地址",
+      "meaning": "房屋地址",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

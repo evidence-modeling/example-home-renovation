@@ -1,0 +1,11 @@
+{
+  "type": "entity",
+  "id": "context.property",
+  "category": "context",
+  "kind": "domain",
+  "name": "Property",
+  "label": "房屋资料",
+  "rootRefs": [
+    "thing.house"
+  ]
+}
