@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.household-role.package-customer",
+  "kind": "plays_role",
+  "sourceRef": "party.household",
+  "targetRef": "role.package-customer",
+  "label": "委托家庭扮演套餐意向方"
+}

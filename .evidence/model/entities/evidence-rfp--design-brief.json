@@ -6,7 +6,7 @@
   "name": "Renovation Design RFP",
   "label": "装修方案征询",
   "contextRef": "context.custom-design-bidding",
-  "responsibleRoleRef": "role.homeowner",
+  "responsibleRoleRef": "role.design-client",
   "attributes": [
     {
       "name": "id",

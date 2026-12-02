@@ -6,7 +6,7 @@
   "name": "Renovation Design Proposal",
   "label": "装修方案提案",
   "contextRef": "context.custom-design-bidding",
-  "responsibleRoleRef": "role.renovator",
+  "responsibleRoleRef": "role.design-bidder",
   "attributes": [
     {
       "name": "id",

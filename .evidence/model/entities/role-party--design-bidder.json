@@ -1,0 +1,9 @@
+{
+  "type": "entity",
+  "id": "role.design-bidder",
+  "category": "role",
+  "kind": "party",
+  "name": "Design Bidder",
+  "label": "设计投标方",
+  "contextRef": "context.custom-design-bidding"
+}

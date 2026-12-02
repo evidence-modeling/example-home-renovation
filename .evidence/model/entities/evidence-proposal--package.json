@@ -6,7 +6,7 @@
   "name": "Renovation Package",
   "label": "装修服务套餐",
   "contextRef": "context.package-offering",
-  "responsibleRoleRef": "role.renovator",
+  "responsibleRoleRef": "role.package-provider",
   "attributes": [
     {
       "name": "id",

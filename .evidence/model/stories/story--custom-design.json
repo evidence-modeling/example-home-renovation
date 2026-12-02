@@ -20,10 +20,10 @@
     {
       "id": "brief",
       "sequence": 2,
-      "actorRef": "role.homeowner",
+      "actorRef": "role.design-client",
       "activity": "征询厨卫翻新设计",
       "workObjectRef": "rfp.design-brief",
-      "targetActorRef": "role.renovator",
+      "targetActorRef": "role.design-bidder",
       "asOf": "2026-04-01T09:00:00Z",
       "basedOn": [
         "register-house"
@@ -44,10 +44,10 @@
     {
       "id": "first-design",
       "sequence": 3,
-      "actorRef": "role.renovator",
+      "actorRef": "role.design-bidder",
       "activity": "提出第一轮布局",
       "workObjectRef": "proposal.design",
-      "targetActorRef": "role.homeowner",
+      "targetActorRef": "role.design-client",
       "asOf": "2026-04-02T08:00:00Z",
       "basedOn": [
         "brief"
@@ -63,10 +63,10 @@
     {
       "id": "revised-design",
       "sequence": 4,
-      "actorRef": "role.renovator",
+      "actorRef": "role.design-bidder",
       "activity": "按沟通结果修订厨卫方案",
       "workObjectRef": "proposal.design",
-      "targetActorRef": "role.homeowner",
+      "targetActorRef": "role.design-client",
       "asOf": "2026-04-02T16:00:00Z",
       "basedOn": [
         "brief",

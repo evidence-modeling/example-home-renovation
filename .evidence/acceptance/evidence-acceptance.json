@@ -187,7 +187,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "role.design-client",
             "asOf": "2026-04-01T09:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
@@ -400,7 +400,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "role.design-bidder",
             "asOf": "2026-04-02T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
@@ -651,7 +651,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "role.design-bidder",
             "asOf": "2026-04-02T16:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-05T16:00:00Z",
@@ -3293,7 +3293,7 @@
         "id": "standard-package",
         "steps": [
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "role.package-provider",
             "asOf": "2026-04-01T09:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-08T09:00:00Z",

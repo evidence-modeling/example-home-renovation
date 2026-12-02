@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.studio-role.design-bidder",
+  "kind": "plays_role",
+  "sourceRef": "party.studio",
+  "targetRef": "role.design-bidder",
+  "label": "装修工作室扮演设计投标方"
+}

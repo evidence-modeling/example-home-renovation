@@ -1,0 +1,9 @@
+{
+  "type": "entity",
+  "id": "role.package-customer",
+  "category": "role",
+  "kind": "party",
+  "name": "Package Customer",
+  "label": "套餐意向方",
+  "contextRef": "context.package-offering"
+}

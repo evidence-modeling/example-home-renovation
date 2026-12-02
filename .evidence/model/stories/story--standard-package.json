@@ -7,10 +7,10 @@
     {
       "id": "offer",
       "sequence": 1,
-      "actorRef": "role.renovator",
+      "actorRef": "role.package-provider",
       "activity": "提供标准装修套餐",
       "workObjectRef": "proposal.package",
-      "targetActorRef": "role.homeowner",
+      "targetActorRef": "role.package-customer",
       "asOf": "2026-04-01T09:00:00Z",
       "basedOn": [],
       "values": {

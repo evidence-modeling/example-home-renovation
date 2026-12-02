@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.studio-role.package-provider",
+  "kind": "plays_role",
+  "sourceRef": "party.studio",
+  "targetRef": "role.package-provider",
+  "label": "装修工作室扮演套餐提供方"
+}

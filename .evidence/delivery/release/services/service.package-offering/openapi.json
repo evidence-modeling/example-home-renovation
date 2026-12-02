@@ -380,8 +380,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "role.package-customer",
+          "role.package-provider"
         ],
         "x-evidence-context": "context.package-offering",
         "x-evidence-derived": [
@@ -524,7 +524,7 @@
           "flow:pre_contract"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.renovator"
+          "role.package-provider"
         ],
         "x-evidence-context": "context.package-offering",
         "x-evidence-derived": [
@@ -628,8 +628,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "role.package-customer",
+          "role.package-provider"
         ],
         "x-evidence-context": "context.package-offering",
         "x-evidence-derived": [

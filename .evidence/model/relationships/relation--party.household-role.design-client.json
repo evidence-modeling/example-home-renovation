@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.household-role.design-client",
+  "kind": "plays_role",
+  "sourceRef": "party.household",
+  "targetRef": "role.design-client",
+  "label": "委托家庭扮演委托设计方"
+}
