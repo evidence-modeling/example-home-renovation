@@ -5,8 +5,16 @@
         "summary": "custom-design#register-house",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/houses/{houseId}"
+              "href": "/houses/{houseId}",
+              "templated": true
             }
           },
           "address": "示例路 18 号",
@@ -15,14 +23,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "thing_house": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/houses/{houseId}"
+                "href": "/houses/{houseId}",
+                "templated": true
               }
             },
             "address": "示例路 18 号",
@@ -31,27 +145,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "address": {
             "description": "房屋地址",
@@ -79,7 +173,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "houses": {
+              "ev:houses": {
                 "items": {
                   "$ref": "#/components/schemas/thing_houseSummary"
                 },
@@ -87,32 +181,12 @@
               }
             },
             "required": [
-              "houses"
+              "ev:houses"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -130,27 +204,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "address": {
             "description": "房屋地址",
@@ -193,9 +247,16 @@
                     "summary": "custom-design#register-house",
                     "value": {
                       "_embedded": {
-                        "houses": [
+                        "ev:houses": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/houses/{houseId}",
                                 "templated": true
@@ -207,9 +268,15 @@
                         ]
                       },
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
-                          "href": "/houses",
-                          "templated": false
+                          "href": "/houses"
                         }
                       },
                       "total": 1
@@ -220,9 +287,15 @@
                   "$ref": "#/components/schemas/thing_houseCollection"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
-                    "href": "/houses",
-                    "templated": false
+                    "href": "/houses"
                   }
                 }
               }
@@ -296,6 +369,13 @@
                     "summary": "custom-design#register-house",
                     "value": {
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/houses/{houseId}",
                           "templated": true
@@ -310,6 +390,13 @@
                   "$ref": "#/components/schemas/thing_house"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/houses/{houseId}",
                     "templated": true
@@ -382,9 +469,15 @@
                     "summary": "custom-design#register-house",
                     "value": {
                       "_links": {
-                        "next:rfp.design-brief": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:open-design-brief": {
                           "href": "/houses/{houseId}/design-briefs",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -401,9 +494,15 @@
                   "$ref": "#/components/schemas/thing_house"
                 },
                 "x-evidence-link-templates": {
-                  "next:rfp.design-brief": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:open-design-brief": {
                     "href": "/houses/{houseId}/design-briefs",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -448,6 +547,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "home-renovation",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.property",

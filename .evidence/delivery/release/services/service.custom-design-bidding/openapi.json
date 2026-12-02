@@ -5,8 +5,16 @@
         "summary": "custom-design#first-design",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+              "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+              "templated": true
             }
           },
           "expired_at": "2026-04-05T08:00:00Z",
@@ -20,8 +28,16 @@
         "summary": "custom-design#revised-design",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+              "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+              "templated": true
             }
           },
           "expired_at": "2026-04-05T16:00:00Z",
@@ -35,8 +51,16 @@
         "summary": "custom-design#brief",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/houses/{houseId}/design-briefs/{briefId}"
+              "href": "/houses/{houseId}/design-briefs/{briefId}",
+              "templated": true
             }
           },
           "expired_at": "2026-04-08T09:00:00Z",
@@ -47,14 +71,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "proposal_design": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+                "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                "templated": true
               }
             },
             "expired_at": "2026-04-05T08:00:00Z",
@@ -65,8 +195,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+                "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                "templated": true
               }
             },
             "expired_at": "2026-04-05T16:00:00Z",
@@ -78,27 +216,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -163,7 +281,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "designs": {
+              "ev:designs": {
                 "items": {
                   "$ref": "#/components/schemas/proposal_designSummary"
                 },
@@ -171,32 +289,12 @@
               }
             },
             "required": [
-              "designs"
+              "ev:designs"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -214,27 +312,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -295,8 +373,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/houses/{houseId}/design-briefs/{briefId}"
+                "href": "/houses/{houseId}/design-briefs/{briefId}",
+                "templated": true
               }
             },
             "expired_at": "2026-04-08T09:00:00Z",
@@ -307,27 +393,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -375,7 +441,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "design-briefs": {
+              "ev:design-briefs": {
                 "items": {
                   "$ref": "#/components/schemas/rfp_design-briefSummary"
                 },
@@ -383,32 +449,12 @@
               }
             },
             "required": [
-              "design-briefs"
+              "ev:design-briefs"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -426,27 +472,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -516,9 +542,16 @@
                     "summary": "custom-design#brief",
                     "value": {
                       "_embedded": {
-                        "design-briefs": [
+                        "ev:design-briefs": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/houses/{houseId}/design-briefs/{briefId}",
                                 "templated": true
@@ -532,15 +565,19 @@
                         ]
                       },
                       "_links": {
-                        "next:contract.renovation": {
-                          "href": "/renovations",
-                          "method": "POST",
-                          "templated": false
-                        },
-                        "next:proposal.design": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:propose-design": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
-                          "method": "POST",
                           "templated": true
+                        },
+                        "ev:sign-renovation": {
+                          "href": "/renovations"
                         },
                         "self": {
                           "href": "/houses/{houseId}/design-briefs",
@@ -555,15 +592,19 @@
                   "$ref": "#/components/schemas/rfp_design-briefCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
-                    "href": "/renovations",
-                    "method": "POST",
-                    "templated": false
-                  },
-                  "next:proposal.design": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:propose-design": {
                     "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
-                    "method": "POST",
                     "templated": true
+                  },
+                  "ev:sign-renovation": {
+                    "href": "/renovations"
                   },
                   "self": {
                     "href": "/houses/{houseId}/design-briefs",
@@ -583,7 +624,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "role.homeowner",
+          "role.renovator"
         ],
         "x-evidence-context": "context.custom-design-bidding",
         "x-evidence-derived": [
@@ -657,23 +699,29 @@
                     "summary": "custom-design#brief",
                     "value": {
                       "_links": {
-                        "next:contract.renovation": {
-                          "href": "/renovations",
-                          "method": "POST",
-                          "templated": false
-                        },
-                        "next:proposal.design": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:propose-design": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
-                          "method": "POST",
                           "templated": true
                         },
+                        "ev:sign-renovation": {
+                          "href": "/renovations"
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/houses/{houseId}",
+                            "name": "thing.house",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}",
-                          "templated": true
-                        },
-                        "subject:thing.house": {
-                          "href": "/houses/{houseId}",
-                          "method": "GET",
                           "templated": true
                         }
                       },
@@ -688,23 +736,29 @@
                   "$ref": "#/components/schemas/rfp_design-brief"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
-                    "href": "/renovations",
-                    "method": "POST",
-                    "templated": false
-                  },
-                  "next:proposal.design": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:propose-design": {
                     "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
-                    "method": "POST",
                     "templated": true
                   },
+                  "ev:sign-renovation": {
+                    "href": "/renovations"
+                  },
+                  "ev:subject": [
+                    {
+                      "href": "/houses/{houseId}",
+                      "name": "thing.house",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/houses/{houseId}/design-briefs/{briefId}",
-                    "templated": true
-                  },
-                  "subject:thing.house": {
-                    "href": "/houses/{houseId}",
-                    "method": "GET",
                     "templated": true
                   }
                 }
@@ -784,23 +838,29 @@
                     "summary": "custom-design#brief",
                     "value": {
                       "_links": {
-                        "next:contract.renovation": {
-                          "href": "/renovations",
-                          "method": "POST",
-                          "templated": false
-                        },
-                        "next:proposal.design": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:propose-design": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
-                          "method": "POST",
                           "templated": true
                         },
+                        "ev:sign-renovation": {
+                          "href": "/renovations"
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/houses/{houseId}",
+                            "name": "thing.house",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}",
-                          "templated": true
-                        },
-                        "subject:thing.house": {
-                          "href": "/houses/{houseId}",
-                          "method": "GET",
                           "templated": true
                         }
                       },
@@ -815,23 +875,29 @@
                   "$ref": "#/components/schemas/rfp_design-brief"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
-                    "href": "/renovations",
-                    "method": "POST",
-                    "templated": false
-                  },
-                  "next:proposal.design": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:propose-design": {
                     "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
-                    "method": "POST",
                     "templated": true
                   },
+                  "ev:sign-renovation": {
+                    "href": "/renovations"
+                  },
+                  "ev:subject": [
+                    {
+                      "href": "/houses/{houseId}",
+                      "name": "thing.house",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/houses/{houseId}/design-briefs/{briefId}",
-                    "templated": true
-                  },
-                  "subject:thing.house": {
-                    "href": "/houses/{houseId}",
-                    "method": "GET",
                     "templated": true
                   }
                 }
@@ -848,7 +914,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "role.homeowner",
+          "role.renovator"
         ],
         "x-evidence-context": "context.custom-design-bidding",
         "x-evidence-derived": [
@@ -896,9 +963,16 @@
                     "summary": "custom-design#first-design",
                     "value": {
                       "_embedded": {
-                        "designs": [
+                        "ev:designs": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
                                 "templated": true
@@ -913,9 +987,15 @@
                         ]
                       },
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -930,9 +1010,16 @@
                     "summary": "custom-design#revised-design",
                     "value": {
                       "_embedded": {
-                        "designs": [
+                        "ev:designs": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
                                 "templated": true
@@ -947,9 +1034,15 @@
                         ]
                       },
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -965,9 +1058,15 @@
                   "$ref": "#/components/schemas/proposal_designCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:sign-renovation": {
                     "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -988,6 +1087,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.homeowner",
           "role.renovator"
         ],
         "x-evidence-context": "context.custom-design-bidding",
@@ -1095,9 +1195,15 @@
                     "summary": "custom-design#first-design",
                     "value": {
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1116,9 +1222,15 @@
                     "summary": "custom-design#revised-design",
                     "value": {
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1138,9 +1250,15 @@
                   "$ref": "#/components/schemas/proposal_design"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:sign-renovation": {
                     "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1238,9 +1356,15 @@
                     "summary": "custom-design#first-design",
                     "value": {
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1259,9 +1383,15 @@
                     "summary": "custom-design#revised-design",
                     "value": {
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1281,9 +1411,15 @@
                   "$ref": "#/components/schemas/proposal_design"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:sign-renovation": {
                     "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1304,6 +1440,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.homeowner",
           "role.renovator"
         ],
         "x-evidence-context": "context.custom-design-bidding",
@@ -1335,6 +1472,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "home-renovation",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.custom-design-bidding",

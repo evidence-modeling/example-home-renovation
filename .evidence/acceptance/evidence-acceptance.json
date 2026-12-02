@@ -27,17 +27,128 @@
             "parameters": {},
             "ref": "custom-design#register-house",
             "requiredLinkRels": [
-              "self"
+              "self",
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/houses/{houseId}"
+                      "href": "/houses/{houseId}",
+                      "templated": true
                     }
                   },
                   "address": "示例路 18 号",
@@ -46,27 +157,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "address": {
                   "description": "房屋地址",
@@ -125,19 +216,130 @@
             "ref": "custom-design#brief",
             "requiredLinkRels": [
               "self",
-              "next:contract.renovation",
-              "next:proposal.design",
-              "subject:thing.house"
+              "curies",
+              "ev:subject",
+              "ev:propose-design",
+              "ev:sign-renovation"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}"
+                      "href": "/houses/{houseId}/design-briefs/{briefId}",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-08T09:00:00Z",
@@ -148,27 +350,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -240,7 +422,7 @@
             "navigation": {
               "fromStepRef": "custom-design#brief",
               "kind": "follow-hal",
-              "rel": "next:proposal.design"
+              "rel": "ev:propose-design"
             },
             "parameters": {
               "briefId": "capture_2_0",
@@ -249,17 +431,128 @@
             "ref": "custom-design#first-design",
             "requiredLinkRels": [
               "self",
-              "next:contract.renovation"
+              "curies",
+              "ev:sign-renovation"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -270,8 +563,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T16:00:00Z",
@@ -283,27 +584,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -395,7 +676,7 @@
             "navigation": {
               "fromStepRef": "custom-design#brief",
               "kind": "follow-hal",
-              "rel": "next:proposal.design"
+              "rel": "ev:propose-design"
             },
             "parameters": {
               "briefId": "capture_2_0",
@@ -404,17 +685,128 @@
             "ref": "custom-design#revised-design",
             "requiredLinkRels": [
               "self",
-              "next:contract.renovation"
+              "curies",
+              "ev:sign-renovation"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -425,8 +817,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T16:00:00Z",
@@ -438,27 +838,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -551,7 +931,7 @@
             "navigation": {
               "fromStepRef": "custom-design#revised-design",
               "kind": "follow-hal",
-              "rel": "next:contract.renovation"
+              "rel": "ev:sign-renovation"
             },
             "parameters": {
               "briefId": "capture_2_0",
@@ -561,18 +941,129 @@
             "ref": "custom-design#sign",
             "requiredLinkRels": [
               "self",
-              "next:request.handover",
-              "next:request.start-work"
+              "curies",
+              "ev:request-handover",
+              "ev:request-start-work"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "design_brief_id": "custom-design-brief",
@@ -583,8 +1074,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "id": "direct-signing-sign",
@@ -593,8 +1092,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "id": "standard-package-sign",
@@ -605,27 +1112,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "design_brief_id": {
                   "description": "定制征询编号",
@@ -694,7 +1181,7 @@
             "navigation": {
               "fromStepRef": "custom-design#sign",
               "kind": "follow-hal",
-              "rel": "next:request.start-work"
+              "rel": "ev:request-start-work"
             },
             "parameters": {
               "renovationId": "capture_5_0"
@@ -702,17 +1189,128 @@
             "ref": "custom-design#start",
             "requiredLinkRels": [
               "self",
-              "next:confirmation.start-work"
+              "curies",
+              "ev:confirm-start-work"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -721,8 +1319,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -731,8 +1337,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -742,27 +1356,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -824,7 +1418,7 @@
             "navigation": {
               "fromStepRef": "custom-design#start",
               "kind": "follow-hal",
-              "rel": "next:confirmation.start-work"
+              "rel": "ev:confirm-start-work"
             },
             "parameters": {
               "renovationId": "capture_5_0"
@@ -832,17 +1426,128 @@
             "ref": "custom-design#started",
             "requiredLinkRels": [
               "self",
-              "next:request.handover"
+              "curies",
+              "ev:request-handover"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -851,8 +1556,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -861,8 +1574,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -872,27 +1593,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "confirmed_at": {
                   "description": "确认时间",
@@ -949,7 +1650,7 @@
             "navigation": {
               "fromStepRef": "custom-design#started",
               "kind": "follow-hal",
-              "rel": "next:request.handover"
+              "rel": "ev:request-handover"
             },
             "parameters": {
               "renovationId": "capture_5_0"
@@ -957,17 +1658,128 @@
             "ref": "custom-design#handover",
             "requiredLinkRels": [
               "self",
-              "next:confirmation.handover"
+              "curies",
+              "ev:confirm-handover"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -976,8 +1788,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -986,8 +1806,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -997,27 +1825,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -1079,24 +1887,135 @@
             "navigation": {
               "fromStepRef": "custom-design#handover",
               "kind": "follow-hal",
-              "rel": "next:confirmation.handover"
+              "rel": "ev:confirm-handover"
             },
             "parameters": {
               "renovationId": "capture_5_0"
             },
             "ref": "custom-design#accepted",
             "requiredLinkRels": [
-              "self"
+              "self",
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "厨房与卫生间翻新",
@@ -1105,8 +2024,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "客厅墙面翻新",
@@ -1115,8 +2042,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "整屋基础装修",
@@ -1126,27 +2061,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "accepted_scope": {
                   "description": "验收通过的施工范围",
@@ -1214,18 +2129,129 @@
             "ref": "direct-signing#sign",
             "requiredLinkRels": [
               "self",
-              "next:request.handover",
-              "next:request.start-work"
+              "curies",
+              "ev:request-handover",
+              "ev:request-start-work"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "design_brief_id": "custom-design-brief",
@@ -1236,8 +2262,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "id": "direct-signing-sign",
@@ -1246,8 +2280,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "id": "standard-package-sign",
@@ -1258,27 +2300,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "design_brief_id": {
                   "description": "定制征询编号",
@@ -1347,7 +2369,7 @@
             "navigation": {
               "fromStepRef": "direct-signing#sign",
               "kind": "follow-hal",
-              "rel": "next:request.start-work"
+              "rel": "ev:request-start-work"
             },
             "parameters": {
               "renovationId": "capture_1_0"
@@ -1355,17 +2377,128 @@
             "ref": "direct-signing#start",
             "requiredLinkRels": [
               "self",
-              "next:confirmation.start-work"
+              "curies",
+              "ev:confirm-start-work"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -1374,8 +2507,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -1384,8 +2525,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -1395,27 +2544,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -1477,7 +2606,7 @@
             "navigation": {
               "fromStepRef": "direct-signing#start",
               "kind": "follow-hal",
-              "rel": "next:confirmation.start-work"
+              "rel": "ev:confirm-start-work"
             },
             "parameters": {
               "renovationId": "capture_1_0"
@@ -1485,17 +2614,128 @@
             "ref": "direct-signing#started",
             "requiredLinkRels": [
               "self",
-              "next:request.handover"
+              "curies",
+              "ev:request-handover"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -1504,8 +2744,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -1514,8 +2762,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -1525,27 +2781,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "confirmed_at": {
                   "description": "确认时间",
@@ -1602,7 +2838,7 @@
             "navigation": {
               "fromStepRef": "direct-signing#started",
               "kind": "follow-hal",
-              "rel": "next:request.handover"
+              "rel": "ev:request-handover"
             },
             "parameters": {
               "renovationId": "capture_1_0"
@@ -1610,17 +2846,128 @@
             "ref": "direct-signing#handover",
             "requiredLinkRels": [
               "self",
-              "next:confirmation.handover"
+              "curies",
+              "ev:confirm-handover"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -1629,8 +2976,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -1639,8 +2994,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -1650,27 +3013,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -1732,24 +3075,135 @@
             "navigation": {
               "fromStepRef": "direct-signing#handover",
               "kind": "follow-hal",
-              "rel": "next:confirmation.handover"
+              "rel": "ev:confirm-handover"
             },
             "parameters": {
               "renovationId": "capture_1_0"
             },
             "ref": "direct-signing#accepted",
             "requiredLinkRels": [
-              "self"
+              "self",
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "厨房与卫生间翻新",
@@ -1758,8 +3212,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "客厅墙面翻新",
@@ -1768,8 +3230,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "整屋基础装修",
@@ -1779,27 +3249,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "accepted_scope": {
                   "description": "验收通过的施工范围",
@@ -1870,17 +3320,128 @@
             "ref": "standard-package#offer",
             "requiredLinkRels": [
               "self",
-              "next:contract.renovation"
+              "curies",
+              "ev:sign-renovation"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/packages/{packageId}"
+                      "href": "/packages/{packageId}",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-08T09:00:00Z",
@@ -1892,27 +3453,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -1992,7 +3533,7 @@
             "navigation": {
               "fromStepRef": "standard-package#offer",
               "kind": "follow-hal",
-              "rel": "next:contract.renovation"
+              "rel": "ev:sign-renovation"
             },
             "parameters": {
               "packageId": "capture_1_0"
@@ -2000,18 +3541,129 @@
             "ref": "standard-package#sign",
             "requiredLinkRels": [
               "self",
-              "next:request.handover",
-              "next:request.start-work"
+              "curies",
+              "ev:request-handover",
+              "ev:request-start-work"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "design_brief_id": "custom-design-brief",
@@ -2022,8 +3674,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "id": "direct-signing-sign",
@@ -2032,8 +3692,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}"
+                      "href": "/renovations/{renovationId}",
+                      "templated": true
                     }
                   },
                   "id": "standard-package-sign",
@@ -2044,27 +3712,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "design_brief_id": {
                   "description": "定制征询编号",
@@ -2133,7 +3781,7 @@
             "navigation": {
               "fromStepRef": "standard-package#sign",
               "kind": "follow-hal",
-              "rel": "next:request.start-work"
+              "rel": "ev:request-start-work"
             },
             "parameters": {
               "renovationId": "capture_2_0"
@@ -2141,17 +3789,128 @@
             "ref": "standard-package#start",
             "requiredLinkRels": [
               "self",
-              "next:confirmation.start-work"
+              "curies",
+              "ev:confirm-start-work"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -2160,8 +3919,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -2170,8 +3937,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work"
+                      "href": "/renovations/{renovationId}/start-work",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-05T08:00:00Z",
@@ -2181,27 +3956,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -2263,7 +4018,7 @@
             "navigation": {
               "fromStepRef": "standard-package#start",
               "kind": "follow-hal",
-              "rel": "next:confirmation.start-work"
+              "rel": "ev:confirm-start-work"
             },
             "parameters": {
               "renovationId": "capture_2_0"
@@ -2271,17 +4026,128 @@
             "ref": "standard-package#started",
             "requiredLinkRels": [
               "self",
-              "next:request.handover"
+              "curies",
+              "ev:request-handover"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -2290,8 +4156,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -2300,8 +4174,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "templated": true
                     }
                   },
                   "confirmed_at": "2026-04-04T09:00:00Z",
@@ -2311,27 +4193,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "confirmed_at": {
                   "description": "确认时间",
@@ -2388,7 +4250,7 @@
             "navigation": {
               "fromStepRef": "standard-package#started",
               "kind": "follow-hal",
-              "rel": "next:request.handover"
+              "rel": "ev:request-handover"
             },
             "parameters": {
               "renovationId": "capture_2_0"
@@ -2396,17 +4258,128 @@
             "ref": "standard-package#handover",
             "requiredLinkRels": [
               "self",
-              "next:confirmation.handover"
+              "curies",
+              "ev:confirm-handover"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -2415,8 +4388,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -2425,8 +4406,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover"
+                      "href": "/renovations/{renovationId}/handover",
+                      "templated": true
                     }
                   },
                   "expired_at": "2026-04-21T08:00:00Z",
@@ -2436,27 +4425,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "expired_at": {
                   "description": "截止时间",
@@ -2518,24 +4487,135 @@
             "navigation": {
               "fromStepRef": "standard-package#handover",
               "kind": "follow-hal",
-              "rel": "next:confirmation.handover"
+              "rel": "ev:confirm-handover"
             },
             "parameters": {
               "renovationId": "capture_2_0"
             },
             "ref": "standard-package#accepted",
             "requiredLinkRels": [
-              "self"
+              "self",
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
               "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "厨房与卫生间翻新",
@@ -2544,8 +4624,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "客厅墙面翻新",
@@ -2554,8 +4642,16 @@
                 },
                 {
                   "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "templated": true
                     }
                   },
                   "accepted_scope": "整屋基础装修",
@@ -2565,27 +4661,7 @@
               ],
               "properties": {
                 "_links": {
-                  "additionalProperties": {
-                    "properties": {
-                      "href": {
-                        "type": "string"
-                      },
-                      "method": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "required": [
-                    "self"
-                  ],
-                  "type": "object"
+                  "$ref": "#/components/schemas/HALLinks"
                 },
                 "accepted_scope": {
                   "description": "验收通过的施工范围",
@@ -2626,7 +4702,8 @@
         ]
       }
     ],
+    "hypermediaFormat": "hal",
     "modelId": "home-renovation"
   },
-  "version": 9
+  "version": 10
 }

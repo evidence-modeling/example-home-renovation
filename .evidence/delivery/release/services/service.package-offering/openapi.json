@@ -5,8 +5,16 @@
         "summary": "standard-package#offer",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/packages/{packageId}"
+              "href": "/packages/{packageId}",
+              "templated": true
             }
           },
           "expired_at": "2026-04-08T09:00:00Z",
@@ -18,14 +26,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "proposal_package": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/packages/{packageId}"
+                "href": "/packages/{packageId}",
+                "templated": true
               }
             },
             "expired_at": "2026-04-08T09:00:00Z",
@@ -37,27 +151,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -112,7 +206,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "packages": {
+              "ev:packages": {
                 "items": {
                   "$ref": "#/components/schemas/proposal_packageSummary"
                 },
@@ -120,32 +214,12 @@
               }
             },
             "required": [
-              "packages"
+              "ev:packages"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -163,27 +237,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -251,9 +305,16 @@
                     "summary": "standard-package#offer",
                     "value": {
                       "_embedded": {
-                        "packages": [
+                        "ev:packages": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/packages/{packageId}",
                                 "templated": true
@@ -268,14 +329,19 @@
                         ]
                       },
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/packages/{packageId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/packages",
-                          "templated": false
+                          "href": "/packages"
                         }
                       },
                       "total": 1
@@ -286,14 +352,19 @@
                   "$ref": "#/components/schemas/proposal_packageCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:sign-renovation": {
                     "href": "/packages/{packageId}/renovations",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
-                    "href": "/packages",
-                    "templated": false
+                    "href": "/packages"
                   }
                 }
               }
@@ -309,6 +380,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.homeowner",
           "role.renovator"
         ],
         "x-evidence-context": "context.package-offering",
@@ -381,9 +453,15 @@
                     "summary": "standard-package#offer",
                     "value": {
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/packages/{packageId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -403,9 +481,15 @@
                   "$ref": "#/components/schemas/proposal_package"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:sign-renovation": {
                     "href": "/packages/{packageId}/renovations",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -487,9 +571,15 @@
                     "summary": "standard-package#offer",
                     "value": {
                       "_links": {
-                        "next:contract.renovation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
                           "href": "/packages/{packageId}/renovations",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -509,9 +599,15 @@
                   "$ref": "#/components/schemas/proposal_package"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.renovation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:sign-renovation": {
                     "href": "/packages/{packageId}/renovations",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -532,6 +628,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.homeowner",
           "role.renovator"
         ],
         "x-evidence-context": "context.package-offering",
@@ -563,6 +660,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "home-renovation",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.package-offering",

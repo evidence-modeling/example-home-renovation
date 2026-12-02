@@ -26,10 +26,12 @@ body:json {
 }
 
 script:pre-request {
-  const link = bru.getVar("address_1_2_3");
-  let href = typeof link === "string" ? link : link?.href;
-  if (!href) throw new Error("Missing next:proposal.design link");
-  if (link?.templated) {
+  const value = bru.getVar("address_1_2_1");
+  const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
+  const templated = link?.templated === true;
+  let href = link?.href;
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:propose-design target");
+  if (templated) {
     const parameters = {"briefId":"capture_1_2_1","houseId":"capture_1_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
@@ -51,9 +53,7 @@ script:pre-request {
 vars:post-response {
   capture_1_4_1: res.body?.id
   address_1_4: req.getUrl()
-  address_1_4_1: res.body?._links?.["self"]
-  address_1_4_2: res.body?._links?.["next:contract.renovation"]
-  address_1_4_3: res.getHeader("location")
+  address_1_4_1: res.body?._links?.["ev:sign-renovation"]
 }
 
 assert {
@@ -65,14 +65,23 @@ assert {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
   });
   test("HAL link self", function () {
-    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link next:contract.renovation", function () {
-    expect(res.body?._links?.["next:contract.renovation"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:sign-renovation", function () {
+    const value = res.body?._links?.["ev:sign-renovation"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");

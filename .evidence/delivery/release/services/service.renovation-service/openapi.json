@@ -5,8 +5,16 @@
         "summary": "custom-design#accepted",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+              "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+              "templated": true
             }
           },
           "accepted_scope": "厨房与卫生间翻新",
@@ -18,8 +26,16 @@
         "summary": "direct-signing#accepted",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+              "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+              "templated": true
             }
           },
           "accepted_scope": "客厅墙面翻新",
@@ -31,8 +47,16 @@
         "summary": "standard-package#accepted",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+              "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+              "templated": true
             }
           },
           "accepted_scope": "整屋基础装修",
@@ -44,8 +68,16 @@
         "summary": "custom-design#started",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+              "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-04-04T09:00:00Z",
@@ -57,8 +89,16 @@
         "summary": "direct-signing#started",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+              "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-04-04T09:00:00Z",
@@ -70,8 +110,16 @@
         "summary": "standard-package#started",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+              "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-04-04T09:00:00Z",
@@ -83,8 +131,16 @@
         "summary": "custom-design#sign",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}"
+              "href": "/renovations/{renovationId}",
+              "templated": true
             }
           },
           "design_brief_id": "custom-design-brief",
@@ -98,8 +154,16 @@
         "summary": "direct-signing#sign",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}"
+              "href": "/renovations/{renovationId}",
+              "templated": true
             }
           },
           "id": "direct-signing-sign",
@@ -111,8 +175,16 @@
         "summary": "standard-package#sign",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}"
+              "href": "/renovations/{renovationId}",
+              "templated": true
             }
           },
           "id": "standard-package-sign",
@@ -125,8 +197,16 @@
         "summary": "custom-design#handover",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/handover"
+              "href": "/renovations/{renovationId}/handover",
+              "templated": true
             }
           },
           "expired_at": "2026-04-21T08:00:00Z",
@@ -138,8 +218,16 @@
         "summary": "direct-signing#handover",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/handover"
+              "href": "/renovations/{renovationId}/handover",
+              "templated": true
             }
           },
           "expired_at": "2026-04-21T08:00:00Z",
@@ -151,8 +239,16 @@
         "summary": "standard-package#handover",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/handover"
+              "href": "/renovations/{renovationId}/handover",
+              "templated": true
             }
           },
           "expired_at": "2026-04-21T08:00:00Z",
@@ -164,8 +260,16 @@
         "summary": "custom-design#start",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/start-work"
+              "href": "/renovations/{renovationId}/start-work",
+              "templated": true
             }
           },
           "expired_at": "2026-04-05T08:00:00Z",
@@ -177,8 +281,16 @@
         "summary": "direct-signing#start",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/start-work"
+              "href": "/renovations/{renovationId}/start-work",
+              "templated": true
             }
           },
           "expired_at": "2026-04-05T08:00:00Z",
@@ -190,8 +302,16 @@
         "summary": "standard-package#start",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/renovations/{renovationId}/start-work"
+              "href": "/renovations/{renovationId}/start-work",
+              "templated": true
             }
           },
           "expired_at": "2026-04-05T08:00:00Z",
@@ -201,14 +321,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "confirmation_handover": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                "templated": true
               }
             },
             "accepted_scope": "厨房与卫生间翻新",
@@ -217,8 +443,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                "templated": true
               }
             },
             "accepted_scope": "客厅墙面翻新",
@@ -227,8 +461,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                "templated": true
               }
             },
             "accepted_scope": "整屋基础装修",
@@ -238,27 +480,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "accepted_scope": {
             "description": "验收通过的施工范围",
@@ -295,8 +517,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-04-04T09:00:00Z",
@@ -305,8 +535,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-04-04T09:00:00Z",
@@ -315,8 +553,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-04-04T09:00:00Z",
@@ -326,27 +572,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -383,8 +609,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}"
+                "href": "/renovations/{renovationId}",
+                "templated": true
               }
             },
             "design_brief_id": "custom-design-brief",
@@ -395,8 +629,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}"
+                "href": "/renovations/{renovationId}",
+                "templated": true
               }
             },
             "id": "direct-signing-sign",
@@ -405,8 +647,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}"
+                "href": "/renovations/{renovationId}",
+                "templated": true
               }
             },
             "id": "standard-package-sign",
@@ -417,27 +667,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "design_brief_id": {
             "description": "定制征询编号",
@@ -486,7 +716,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "renovations": {
+              "ev:renovations": {
                 "items": {
                   "$ref": "#/components/schemas/contract_renovationSummary"
                 },
@@ -494,32 +724,12 @@
               }
             },
             "required": [
-              "renovations"
+              "ev:renovations"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -537,27 +747,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "design_brief_id": {
             "description": "定制征询编号",
@@ -604,8 +794,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/handover"
+                "href": "/renovations/{renovationId}/handover",
+                "templated": true
               }
             },
             "expired_at": "2026-04-21T08:00:00Z",
@@ -614,8 +812,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/handover"
+                "href": "/renovations/{renovationId}/handover",
+                "templated": true
               }
             },
             "expired_at": "2026-04-21T08:00:00Z",
@@ -624,8 +830,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/handover"
+                "href": "/renovations/{renovationId}/handover",
+                "templated": true
               }
             },
             "expired_at": "2026-04-21T08:00:00Z",
@@ -635,27 +849,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -696,8 +890,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/start-work"
+                "href": "/renovations/{renovationId}/start-work",
+                "templated": true
               }
             },
             "expired_at": "2026-04-05T08:00:00Z",
@@ -706,8 +908,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/start-work"
+                "href": "/renovations/{renovationId}/start-work",
+                "templated": true
               }
             },
             "expired_at": "2026-04-05T08:00:00Z",
@@ -716,8 +926,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/renovations/{renovationId}/start-work"
+                "href": "/renovations/{renovationId}/start-work",
+                "templated": true
               }
             },
             "expired_at": "2026-04-05T08:00:00Z",
@@ -727,27 +945,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -877,14 +1075,19 @@
                     "summary": "custom-design#sign",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -904,14 +1107,19 @@
                   "$ref": "#/components/schemas/contract_renovation"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-handover": {
                     "href": "/renovations/{renovationId}/handover",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.start-work": {
+                  "ev:request-start-work": {
                     "href": "/renovations/{renovationId}/start-work",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1037,14 +1245,19 @@
                     "summary": "standard-package#sign",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1063,14 +1276,19 @@
                   "$ref": "#/components/schemas/contract_renovation"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-handover": {
                     "href": "/renovations/{renovationId}/handover",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.start-work": {
+                  "ev:request-start-work": {
                     "href": "/renovations/{renovationId}/start-work",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1140,9 +1358,16 @@
                     "summary": "custom-design#sign",
                     "value": {
                       "_embedded": {
-                        "renovations": [
+                        "ev:renovations": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/renovations/{renovationId}",
                                 "templated": true
@@ -1157,19 +1382,23 @@
                         ]
                       },
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/renovations",
-                          "templated": false
+                          "href": "/renovations"
                         }
                       },
                       "total": 1
@@ -1179,9 +1408,16 @@
                     "summary": "direct-signing#sign",
                     "value": {
                       "_embedded": {
-                        "renovations": [
+                        "ev:renovations": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/renovations/{renovationId}",
                                 "templated": true
@@ -1194,19 +1430,23 @@
                         ]
                       },
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/renovations",
-                          "templated": false
+                          "href": "/renovations"
                         }
                       },
                       "total": 1
@@ -1216,9 +1456,16 @@
                     "summary": "standard-package#sign",
                     "value": {
                       "_embedded": {
-                        "renovations": [
+                        "ev:renovations": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/renovations/{renovationId}",
                                 "templated": true
@@ -1232,19 +1479,23 @@
                         ]
                       },
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/renovations",
-                          "templated": false
+                          "href": "/renovations"
                         }
                       },
                       "total": 1
@@ -1255,19 +1506,23 @@
                   "$ref": "#/components/schemas/contract_renovationCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-handover": {
                     "href": "/renovations/{renovationId}/handover",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.start-work": {
+                  "ev:request-start-work": {
                     "href": "/renovations/{renovationId}/start-work",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
-                    "href": "/renovations",
-                    "templated": false
+                    "href": "/renovations"
                   }
                 }
               }
@@ -1355,14 +1610,19 @@
                     "summary": "direct-signing#sign",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1380,14 +1640,19 @@
                   "$ref": "#/components/schemas/contract_renovation"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-handover": {
                     "href": "/renovations/{renovationId}/handover",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.start-work": {
+                  "ev:request-start-work": {
                     "href": "/renovations/{renovationId}/start-work",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1466,14 +1731,19 @@
                     "summary": "custom-design#sign",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1492,14 +1762,19 @@
                     "summary": "direct-signing#sign",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1516,14 +1791,19 @@
                     "summary": "standard-package#sign",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.start-work": {
+                        "ev:request-start-work": {
                           "href": "/renovations/{renovationId}/start-work",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1542,14 +1822,19 @@
                   "$ref": "#/components/schemas/contract_renovation"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-handover": {
                     "href": "/renovations/{renovationId}/handover",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.start-work": {
+                  "ev:request-start-work": {
                     "href": "/renovations/{renovationId}/start-work",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1615,11 +1900,20 @@
                     "summary": "custom-design#accepted",
                     "value": {
                       "_links": {
-                        "request:request.handover": {
-                          "href": "/renovations/{renovationId}/handover",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/handover",
+                            "name": "request.handover",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
                           "templated": true
@@ -1634,11 +1928,20 @@
                     "summary": "direct-signing#accepted",
                     "value": {
                       "_links": {
-                        "request:request.handover": {
-                          "href": "/renovations/{renovationId}/handover",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/handover",
+                            "name": "request.handover",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
                           "templated": true
@@ -1653,11 +1956,20 @@
                     "summary": "standard-package#accepted",
                     "value": {
                       "_links": {
-                        "request:request.handover": {
-                          "href": "/renovations/{renovationId}/handover",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/handover",
+                            "name": "request.handover",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
                           "templated": true
@@ -1673,11 +1985,20 @@
                   "$ref": "#/components/schemas/confirmation_handover"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.handover": {
-                    "href": "/renovations/{renovationId}/handover",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/renovations/{renovationId}/handover",
+                      "name": "request.handover",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
                     "templated": true
@@ -1696,7 +2017,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "role.homeowner",
+          "role.renovator"
         ],
         "x-evidence-context": "context.renovation-service",
         "x-evidence-contract": "contract.renovation",
@@ -1742,14 +2064,22 @@
                     "summary": "custom-design#started",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "name": "request.start-work",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.start-work": {
-                          "href": "/renovations/{renovationId}/start-work",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -1766,14 +2096,22 @@
                     "summary": "direct-signing#started",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "name": "request.start-work",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.start-work": {
-                          "href": "/renovations/{renovationId}/start-work",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -1790,14 +2128,22 @@
                     "summary": "standard-package#started",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "name": "request.start-work",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.start-work": {
-                          "href": "/renovations/{renovationId}/start-work",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -1815,14 +2161,22 @@
                   "$ref": "#/components/schemas/confirmation_start-work"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/renovations/{renovationId}/start-work",
+                      "name": "request.start-work",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-handover": {
                     "href": "/renovations/{renovationId}/handover",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.start-work": {
-                    "href": "/renovations/{renovationId}/start-work",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -1843,6 +2197,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.homeowner",
           "role.renovator"
         ],
         "x-evidence-context": "context.renovation-service",
@@ -1881,9 +2236,20 @@
                     "summary": "custom-design#handover",
                     "value": {
                       "_links": {
-                        "next:confirmation.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-handover": {
                           "href": "/renovations/{renovationId}/handover/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                          "name": "confirmation.handover",
                           "templated": true
                         },
                         "self": {
@@ -1900,9 +2266,20 @@
                     "summary": "direct-signing#handover",
                     "value": {
                       "_links": {
-                        "next:confirmation.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-handover": {
                           "href": "/renovations/{renovationId}/handover/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                          "name": "confirmation.handover",
                           "templated": true
                         },
                         "self": {
@@ -1919,9 +2296,20 @@
                     "summary": "standard-package#handover",
                     "value": {
                       "_links": {
-                        "next:confirmation.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-handover": {
                           "href": "/renovations/{renovationId}/handover/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                          "name": "confirmation.handover",
                           "templated": true
                         },
                         "self": {
@@ -1939,9 +2327,20 @@
                   "$ref": "#/components/schemas/request_handover"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-handover": {
                     "href": "/renovations/{renovationId}/handover/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                    "name": "confirmation.handover",
                     "templated": true
                   },
                   "self": {
@@ -1962,6 +2361,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.homeowner",
           "role.renovator"
         ],
         "x-evidence-context": "context.renovation-service",
@@ -2043,9 +2443,15 @@
                     "summary": "custom-design#handover",
                     "value": {
                       "_links": {
-                        "next:confirmation.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-handover": {
                           "href": "/renovations/{renovationId}/handover/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2062,9 +2468,15 @@
                     "summary": "direct-signing#handover",
                     "value": {
                       "_links": {
-                        "next:confirmation.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-handover": {
                           "href": "/renovations/{renovationId}/handover/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2081,9 +2493,15 @@
                     "summary": "standard-package#handover",
                     "value": {
                       "_links": {
-                        "next:confirmation.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-handover": {
                           "href": "/renovations/{renovationId}/handover/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2101,9 +2519,15 @@
                   "$ref": "#/components/schemas/request_handover"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-handover": {
                     "href": "/renovations/{renovationId}/handover/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -2247,11 +2671,20 @@
                     "summary": "custom-design#accepted",
                     "value": {
                       "_links": {
-                        "request:request.handover": {
-                          "href": "/renovations/{renovationId}/handover",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/handover",
+                            "name": "request.handover",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
                           "templated": true
@@ -2266,11 +2699,20 @@
                     "summary": "direct-signing#accepted",
                     "value": {
                       "_links": {
-                        "request:request.handover": {
-                          "href": "/renovations/{renovationId}/handover",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/handover",
+                            "name": "request.handover",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
                           "templated": true
@@ -2285,11 +2727,20 @@
                     "summary": "standard-package#accepted",
                     "value": {
                       "_links": {
-                        "request:request.handover": {
-                          "href": "/renovations/{renovationId}/handover",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/handover",
+                            "name": "request.handover",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
                           "templated": true
@@ -2305,11 +2756,20 @@
                   "$ref": "#/components/schemas/confirmation_handover"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.handover": {
-                    "href": "/renovations/{renovationId}/handover",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/renovations/{renovationId}/handover",
+                      "name": "request.handover",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
                     "templated": true
@@ -2397,9 +2857,20 @@
                     "summary": "custom-design#start",
                     "value": {
                       "_links": {
-                        "next:confirmation.start-work": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-start-work": {
                           "href": "/renovations/{renovationId}/start-work/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                          "name": "confirmation.start-work",
                           "templated": true
                         },
                         "self": {
@@ -2416,9 +2887,20 @@
                     "summary": "direct-signing#start",
                     "value": {
                       "_links": {
-                        "next:confirmation.start-work": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-start-work": {
                           "href": "/renovations/{renovationId}/start-work/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                          "name": "confirmation.start-work",
                           "templated": true
                         },
                         "self": {
@@ -2435,9 +2917,20 @@
                     "summary": "standard-package#start",
                     "value": {
                       "_links": {
-                        "next:confirmation.start-work": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-start-work": {
                           "href": "/renovations/{renovationId}/start-work/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                          "name": "confirmation.start-work",
                           "templated": true
                         },
                         "self": {
@@ -2455,9 +2948,20 @@
                   "$ref": "#/components/schemas/request_start-work"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.start-work": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-start-work": {
                     "href": "/renovations/{renovationId}/start-work/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                    "name": "confirmation.start-work",
                     "templated": true
                   },
                   "self": {
@@ -2478,7 +2982,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "role.homeowner",
+          "role.renovator"
         ],
         "x-evidence-context": "context.renovation-service",
         "x-evidence-contract": "contract.renovation",
@@ -2559,9 +3064,15 @@
                     "summary": "custom-design#start",
                     "value": {
                       "_links": {
-                        "next:confirmation.start-work": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-start-work": {
                           "href": "/renovations/{renovationId}/start-work/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2578,9 +3089,15 @@
                     "summary": "direct-signing#start",
                     "value": {
                       "_links": {
-                        "next:confirmation.start-work": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-start-work": {
                           "href": "/renovations/{renovationId}/start-work/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2597,9 +3114,15 @@
                     "summary": "standard-package#start",
                     "value": {
                       "_links": {
-                        "next:confirmation.start-work": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-start-work": {
                           "href": "/renovations/{renovationId}/start-work/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2617,9 +3140,15 @@
                   "$ref": "#/components/schemas/request_start-work"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.start-work": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-start-work": {
                     "href": "/renovations/{renovationId}/start-work/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -2763,14 +3292,22 @@
                     "summary": "custom-design#started",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "name": "request.start-work",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.start-work": {
-                          "href": "/renovations/{renovationId}/start-work",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -2787,14 +3324,22 @@
                     "summary": "direct-signing#started",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "name": "request.start-work",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.start-work": {
-                          "href": "/renovations/{renovationId}/start-work",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -2811,14 +3356,22 @@
                     "summary": "standard-package#started",
                     "value": {
                       "_links": {
-                        "next:request.handover": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "name": "request.start-work",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-handover": {
                           "href": "/renovations/{renovationId}/handover",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.start-work": {
-                          "href": "/renovations/{renovationId}/start-work",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -2836,14 +3389,22 @@
                   "$ref": "#/components/schemas/confirmation_start-work"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.handover": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/renovations/{renovationId}/start-work",
+                      "name": "request.start-work",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-handover": {
                     "href": "/renovations/{renovationId}/handover",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.start-work": {
-                    "href": "/renovations/{renovationId}/start-work",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -2929,6 +3490,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "home-renovation",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.renovation-service",
