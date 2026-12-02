@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.proposal.design-rfp.design-brief",
   "kind": "references",
-  "sourceRef": "proposal.design",
-  "targetRef": "rfp.design-brief",
+  "sourceRef": "60761307-7ffd-5309-b368-86b574eaf818",
+  "targetRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
   "label": "每轮设计都回应同一份征询",
   "sourceCardinality": {
     "min": 0,

@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.handover",
+  "id": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Handover Request",
   "label": "竣工交付申请",
-  "contextRef": "context.renovation-service",
-  "responsibleRoleRef": "role.renovator",
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+  "responsibleRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
   "fulfillmentAction": "验收已完成的装修工程",
   "attributes": [
     {
@@ -35,5 +35,6 @@
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.handover-deadline"
     }
-  ]
+  ],
+  "key": "request.handover"
 }

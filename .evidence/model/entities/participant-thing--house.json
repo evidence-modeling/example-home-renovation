@@ -1,11 +1,11 @@
 {
   "type": "entity",
-  "id": "thing.house",
+  "id": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
   "category": "participant",
   "kind": "thing",
   "name": "House",
   "label": "房屋",
-  "contextRef": "context.property",
+  "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
   "lifecycle": "creatable",
   "attributes": [
     {
@@ -22,5 +22,6 @@
       "valueType": "string",
       "required": true
     }
-  ]
+  ],
+  "key": "thing.house"
 }

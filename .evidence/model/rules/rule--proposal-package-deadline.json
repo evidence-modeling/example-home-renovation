@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "装修服务套餐自发起起 168 小时有效",
   "description": "装修服务套餐自发起起 168 小时有效",
-  "contextRef": "context.package-offering",
+  "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
   "bindings": {
     "self": {
-      "ref": "proposal.package"
+      "ref": "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
     }
   },
   "expression": "self.started_at + duration(\"168h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "proposal.package",
+    "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
     "attribute": "expired_at"
   }
 }

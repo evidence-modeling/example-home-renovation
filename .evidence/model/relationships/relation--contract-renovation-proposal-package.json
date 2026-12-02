@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.contract.renovation-proposal.package",
   "kind": "references",
-  "sourceRef": "contract.renovation",
-  "targetRef": "proposal.package",
+  "sourceRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+  "targetRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
   "label": "套餐签约时留存选定的服务套餐",
   "sourceCardinality": {
     "min": 0,

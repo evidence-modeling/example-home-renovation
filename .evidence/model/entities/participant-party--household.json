@@ -1,8 +1,9 @@
 {
   "type": "entity",
-  "id": "party.household",
+  "id": "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
   "category": "participant",
   "kind": "party",
   "name": "Client Household",
-  "label": "委托家庭"
+  "label": "委托家庭",
+  "key": "party.household"
 }

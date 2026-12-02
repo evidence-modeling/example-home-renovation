@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.rfp.design-brief-thing.house",
   "kind": "references",
-  "sourceRef": "rfp.design-brief",
-  "targetRef": "thing.house",
+  "sourceRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+  "targetRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
   "label": "对指定房屋征询设计",
   "sourceCardinality": {
     "min": 0,

@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.studio-role.renovator",
   "kind": "plays_role",
-  "sourceRef": "party.studio",
-  "targetRef": "role.renovator",
+  "sourceRef": "97f618f0-3120-55a7-9543-9b220cb6dd57",
+  "targetRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
   "label": "工作室承接装修工程"
 }

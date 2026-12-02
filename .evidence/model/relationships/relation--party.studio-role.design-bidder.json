@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.studio-role.design-bidder",
   "kind": "plays_role",
-  "sourceRef": "party.studio",
-  "targetRef": "role.design-bidder",
+  "sourceRef": "97f618f0-3120-55a7-9543-9b220cb6dd57",
+  "targetRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
   "label": "装修工作室扮演设计投标方"
 }

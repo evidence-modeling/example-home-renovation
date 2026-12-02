@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.renovator",
+  "id": "f04e157f-d101-52df-a9c2-512a3af90b15",
   "category": "role",
   "kind": "party",
   "name": "Renovation Contractor",
   "label": "装修服务商",
-  "contextRef": "context.renovation-service"
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+  "key": "role.renovator"
 }

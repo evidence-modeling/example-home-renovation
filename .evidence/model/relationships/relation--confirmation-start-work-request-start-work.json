@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.start-work-request.start-work",
   "kind": "references",
-  "sourceRef": "confirmation.start-work",
-  "targetRef": "request.start-work",
+  "sourceRef": "119b560e-d346-59c0-9518-bb18f8922132",
+  "targetRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
   "label": "确认本次开工申请",
   "sourceCardinality": {
     "min": 0,

@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "proposal.package",
+  "id": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
   "category": "evidence",
   "kind": "proposal",
   "name": "Renovation Package",
   "label": "装修服务套餐",
-  "contextRef": "context.package-offering",
-  "responsibleRoleRef": "role.package-provider",
+  "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+  "responsibleRoleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
   "attributes": [
     {
       "name": "id",
@@ -48,5 +48,6 @@
       "valueType": "string",
       "required": true
     }
-  ]
+  ],
+  "key": "proposal.package"
 }

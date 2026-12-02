@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "confirmation.start-work",
+  "id": "119b560e-d346-59c0-9518-bb18f8922132",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
   "name": "Work Start Confirmation",
   "label": "开工确认",
-  "contextRef": "context.renovation-service",
-  "responsibleRoleRef": "role.renovator",
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+  "responsibleRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
   "attributes": [
     {
       "name": "id",
@@ -31,5 +31,6 @@
       "valueType": "id",
       "required": true
     }
-  ]
+  ],
+  "key": "confirmation.start-work"
 }

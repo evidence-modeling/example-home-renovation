@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.homeowner",
+  "id": "f72b5106-993d-5bec-aab9-4de5ca177d48",
   "category": "role",
   "kind": "party",
   "name": "Homeowner",
   "label": "业主",
-  "contextRef": "context.renovation-service"
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+  "key": "role.homeowner"
 }

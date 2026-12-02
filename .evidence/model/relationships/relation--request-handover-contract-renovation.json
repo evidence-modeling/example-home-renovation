@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.handover-contract.renovation",
   "kind": "references",
-  "sourceRef": "request.handover",
-  "targetRef": "contract.renovation",
+  "sourceRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+  "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
   "label": "依据装修服务合同申请验收",
   "sourceCardinality": {
     "min": 0,

@@ -1,11 +1,12 @@
 {
   "type": "entity",
-  "id": "context.renovation-service",
+  "id": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
   "category": "context",
   "kind": "contract",
   "name": "Home Renovation",
   "label": "家庭装修服务",
   "rootRefs": [
-    "contract.renovation"
-  ]
+    "e6be410d-cc32-5ea6-9173-bde42eec7935"
+  ],
+  "key": "context.renovation-service"
 }

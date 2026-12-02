@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.start-work",
+  "id": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Work Start Request",
   "label": "开工申请",
-  "contextRef": "context.renovation-service",
-  "responsibleRoleRef": "role.homeowner",
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+  "responsibleRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
   "fulfillmentAction": "安排施工队进场开工",
   "attributes": [
     {
@@ -35,5 +35,6 @@
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.start-work-deadline"
     }
-  ]
+  ],
+  "key": "request.start-work"
 }

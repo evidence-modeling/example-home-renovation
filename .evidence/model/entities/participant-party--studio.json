@@ -1,8 +1,9 @@
 {
   "type": "entity",
-  "id": "party.studio",
+  "id": "97f618f0-3120-55a7-9543-9b220cb6dd57",
   "category": "participant",
   "kind": "party",
   "name": "Renovation Studio",
-  "label": "装修工作室"
+  "label": "装修工作室",
+  "key": "party.studio"
 }

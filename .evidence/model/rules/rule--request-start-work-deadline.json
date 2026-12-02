@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "开工申请自发起起 24 小时有效",
   "description": "开工申请自发起起 24 小时有效",
-  "contextRef": "context.renovation-service",
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
   "bindings": {
     "self": {
-      "ref": "request.start-work"
+      "ref": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
     }
   },
   "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.start-work",
+    "entityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
     "attribute": "expired_at"
   }
 }

@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.start-work-contract.renovation",
   "kind": "references",
-  "sourceRef": "request.start-work",
-  "targetRef": "contract.renovation",
+  "sourceRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+  "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
   "label": "依据装修服务合同申请开工",
   "sourceCardinality": {
     "min": 0,

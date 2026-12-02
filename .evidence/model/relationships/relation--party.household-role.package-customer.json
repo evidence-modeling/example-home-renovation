@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.household-role.package-customer",
   "kind": "plays_role",
-  "sourceRef": "party.household",
-  "targetRef": "role.package-customer",
+  "sourceRef": "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+  "targetRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
   "label": "委托家庭扮演套餐意向方"
 }

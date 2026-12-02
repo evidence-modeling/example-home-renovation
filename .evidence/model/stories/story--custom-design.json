@@ -7,9 +7,9 @@
     {
       "id": "register-house",
       "sequence": 1,
-      "actorRef": "role.homeowner",
+      "actorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "activity": "登记待翻新的房屋",
-      "workObjectRef": "thing.house",
+      "workObjectRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
       "asOf": "2026-04-01T09:00:00Z",
       "basedOn": [],
       "values": {
@@ -20,10 +20,10 @@
     {
       "id": "brief",
       "sequence": 2,
-      "actorRef": "role.design-client",
+      "actorRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
       "activity": "征询厨卫翻新设计",
-      "workObjectRef": "rfp.design-brief",
-      "targetActorRef": "role.design-bidder",
+      "workObjectRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "targetActorRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
       "asOf": "2026-04-01T09:00:00Z",
       "basedOn": [
         "register-house"
@@ -44,10 +44,10 @@
     {
       "id": "first-design",
       "sequence": 3,
-      "actorRef": "role.design-bidder",
+      "actorRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
       "activity": "提出第一轮布局",
-      "workObjectRef": "proposal.design",
-      "targetActorRef": "role.design-client",
+      "workObjectRef": "60761307-7ffd-5309-b368-86b574eaf818",
+      "targetActorRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
       "asOf": "2026-04-02T08:00:00Z",
       "basedOn": [
         "brief"
@@ -63,10 +63,10 @@
     {
       "id": "revised-design",
       "sequence": 4,
-      "actorRef": "role.design-bidder",
+      "actorRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
       "activity": "按沟通结果修订厨卫方案",
-      "workObjectRef": "proposal.design",
-      "targetActorRef": "role.design-client",
+      "workObjectRef": "60761307-7ffd-5309-b368-86b574eaf818",
+      "targetActorRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
       "asOf": "2026-04-02T16:00:00Z",
       "basedOn": [
         "brief",
@@ -83,10 +83,10 @@
     {
       "id": "sign",
       "sequence": 5,
-      "actorRef": "role.homeowner",
+      "actorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "activity": "按选定的施工范围签署合同",
-      "workObjectRef": "contract.renovation",
-      "targetActorRef": "role.renovator",
+      "workObjectRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "targetActorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
       "asOf": "2026-04-03T09:00:00Z",
       "basedOn": [
         "brief",
@@ -109,10 +109,10 @@
     {
       "id": "start",
       "sequence": 6,
-      "actorRef": "role.homeowner",
+      "actorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "activity": "通知服务商进场施工",
-      "workObjectRef": "request.start-work",
-      "targetActorRef": "role.renovator",
+      "workObjectRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "targetActorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
       "asOf": "2026-04-04T08:00:00Z",
       "basedOn": [
         "sign"
@@ -126,10 +126,10 @@
     {
       "id": "started",
       "sequence": 7,
-      "actorRef": "role.renovator",
+      "actorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
       "activity": "登记实际进场班组",
-      "workObjectRef": "confirmation.start-work",
-      "targetActorRef": "role.homeowner",
+      "workObjectRef": "119b560e-d346-59c0-9518-bb18f8922132",
+      "targetActorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "asOf": "2026-04-04T09:00:00Z",
       "basedOn": [
         "start"
@@ -143,10 +143,10 @@
     {
       "id": "handover",
       "sequence": 8,
-      "actorRef": "role.renovator",
+      "actorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
       "activity": "提交完工工程供业主验收",
-      "workObjectRef": "request.handover",
-      "targetActorRef": "role.homeowner",
+      "workObjectRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "targetActorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "asOf": "2026-04-20T08:00:00Z",
       "basedOn": [
         "started"
@@ -160,10 +160,10 @@
     {
       "id": "accepted",
       "sequence": 9,
-      "actorRef": "role.homeowner",
+      "actorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "activity": "现场核对并签收施工范围",
-      "workObjectRef": "confirmation.handover",
-      "targetActorRef": "role.renovator",
+      "workObjectRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+      "targetActorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
       "asOf": "2026-04-20T12:00:00Z",
       "basedOn": [
         "handover"

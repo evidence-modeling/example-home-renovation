@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.design-client",
+  "id": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
   "category": "role",
   "kind": "party",
   "name": "Design Client",
   "label": "委托设计方",
-  "contextRef": "context.custom-design-bidding"
+  "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+  "key": "role.design-client"
 }

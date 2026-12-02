@@ -1,12 +1,13 @@
 {
   "type": "entity",
-  "id": "context.custom-design-bidding",
+  "id": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
   "category": "context",
   "kind": "pre_contract",
   "name": "Custom Design Bidding",
   "label": "定制装修磋商",
-  "parentContextRef": "context.renovation-service",
+  "parentContextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
   "rootRefs": [
-    "rfp.design-brief"
-  ]
+    "cac2a808-316a-5b13-a943-8b414b06b0f9"
+  ],
+  "key": "context.custom-design-bidding"
 }

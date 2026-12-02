@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "装修方案征询自发起起 168 小时有效",
   "description": "装修方案征询自发起起 168 小时有效",
-  "contextRef": "context.custom-design-bidding",
+  "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
   "bindings": {
     "self": {
-      "ref": "rfp.design-brief"
+      "ref": "cac2a808-316a-5b13-a943-8b414b06b0f9"
     }
   },
   "expression": "self.started_at + duration(\"168h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "rfp.design-brief",
+    "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
     "attribute": "expired_at"
   }
 }

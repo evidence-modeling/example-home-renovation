@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.request.handover-confirmation.start-work",
   "kind": "references",
-  "sourceRef": "request.handover",
-  "targetRef": "confirmation.start-work",
+  "sourceRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+  "targetRef": "119b560e-d346-59c0-9518-bb18f8922132",
   "label": "交付已开工的工程"
 }

@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.package-provider",
+  "id": "f315701f-6c79-5701-aeaa-88e1ce972e56",
   "category": "role",
   "kind": "party",
   "name": "Package Provider",
   "label": "套餐提供方",
-  "contextRef": "context.package-offering"
+  "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+  "key": "role.package-provider"
 }

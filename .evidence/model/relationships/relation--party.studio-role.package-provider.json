@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.studio-role.package-provider",
   "kind": "plays_role",
-  "sourceRef": "party.studio",
-  "targetRef": "role.package-provider",
+  "sourceRef": "97f618f0-3120-55a7-9543-9b220cb6dd57",
+  "targetRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
   "label": "装修工作室扮演套餐提供方"
 }

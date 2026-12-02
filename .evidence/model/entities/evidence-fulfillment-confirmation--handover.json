@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "confirmation.handover",
+  "id": "4828368e-aefb-5f80-b41b-510dcdc31e99",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
   "name": "Handover Acceptance",
   "label": "竣工验收确认",
-  "contextRef": "context.renovation-service",
-  "responsibleRoleRef": "role.homeowner",
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+  "responsibleRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
   "attributes": [
     {
       "name": "id",
@@ -31,5 +31,6 @@
       "valueType": "string",
       "required": true
     }
-  ]
+  ],
+  "key": "confirmation.handover"
 }

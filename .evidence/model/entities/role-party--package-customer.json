@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.package-customer",
+  "id": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
   "category": "role",
   "kind": "party",
   "name": "Package Customer",
   "label": "套餐意向方",
-  "contextRef": "context.package-offering"
+  "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+  "key": "role.package-customer"
 }

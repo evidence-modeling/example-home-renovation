@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "装修方案提案自发起起 72 小时有效",
   "description": "装修方案提案自发起起 72 小时有效",
-  "contextRef": "context.custom-design-bidding",
+  "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
   "bindings": {
     "self": {
-      "ref": "proposal.design"
+      "ref": "60761307-7ffd-5309-b368-86b574eaf818"
     }
   },
   "expression": "self.started_at + duration(\"72h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "proposal.design",
+    "entityRef": "60761307-7ffd-5309-b368-86b574eaf818",
     "attribute": "expired_at"
   }
 }

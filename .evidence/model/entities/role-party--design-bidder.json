@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.design-bidder",
+  "id": "add85db1-ef8e-5043-95e0-8f73932cdf00",
   "category": "role",
   "kind": "party",
   "name": "Design Bidder",
   "label": "设计投标方",
-  "contextRef": "context.custom-design-bidding"
+  "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+  "key": "role.design-bidder"
 }

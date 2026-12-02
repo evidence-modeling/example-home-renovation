@@ -1,14 +1,14 @@
 {
   "type": "entity",
-  "id": "contract.renovation",
+  "id": "e6be410d-cc32-5ea6-9173-bde42eec7935",
   "category": "evidence",
   "kind": "contract",
   "name": "Renovation Agreement",
   "label": "装修服务合同",
-  "contextRef": "context.renovation-service",
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
   "roleRefs": [
-    "role.homeowner",
-    "role.renovator"
+    "f72b5106-993d-5bec-aab9-4de5ca177d48",
+    "f04e157f-d101-52df-a9c2-512a3af90b15"
   ],
   "attributes": [
     {
@@ -48,5 +48,6 @@
       "valueType": "id",
       "required": false
     }
-  ]
+  ],
+  "key": "contract.renovation"
 }

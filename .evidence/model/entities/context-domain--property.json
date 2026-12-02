@@ -1,11 +1,12 @@
 {
   "type": "entity",
-  "id": "context.property",
+  "id": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
   "category": "context",
   "kind": "domain",
   "name": "Property",
   "label": "房屋资料",
   "rootRefs": [
-    "thing.house"
-  ]
+    "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+  ],
+  "key": "context.property"
 }

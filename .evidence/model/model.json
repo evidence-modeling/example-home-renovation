@@ -1,10 +1,12 @@
 {
   "type": "fm_model",
-  "schemaVersion": "8.0",
+  "schemaVersion": "9.0",
   "id": "home-renovation",
   "name": "家庭装修服务",
   "description": "业主可征询多轮设计、选用标准套餐或直接签约，服务商确认开工，业主验收完工交付。",
   "version": "1.0.0",
   "ruleLanguage": "CEL",
-  "entryContextRefs": ["context.renovation-service"]
+  "entryContextRefs": [
+    "fc2f0a19-d344-5226-a893-fb0f0bf1bb36"
+  ]
 }

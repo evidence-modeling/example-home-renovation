@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.contract.renovation-proposal.design",
   "kind": "references",
-  "sourceRef": "contract.renovation",
-  "targetRef": "proposal.design",
+  "sourceRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+  "targetRef": "60761307-7ffd-5309-b368-86b574eaf818",
   "label": "定制签约时留存选定的设计",
   "sourceCardinality": {
     "min": 0,

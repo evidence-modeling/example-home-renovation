@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "proposal.design",
+  "id": "60761307-7ffd-5309-b368-86b574eaf818",
   "category": "evidence",
   "kind": "proposal",
   "name": "Renovation Design Proposal",
   "label": "装修方案提案",
-  "contextRef": "context.custom-design-bidding",
-  "responsibleRoleRef": "role.design-bidder",
+  "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+  "responsibleRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
   "attributes": [
     {
       "name": "id",
@@ -48,5 +48,6 @@
       "valueType": "string",
       "required": true
     }
-  ]
+  ],
+  "key": "proposal.design"
 }

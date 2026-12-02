@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.household-role.design-client",
   "kind": "plays_role",
-  "sourceRef": "party.household",
-  "targetRef": "role.design-client",
+  "sourceRef": "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+  "targetRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
   "label": "委托家庭扮演委托设计方"
 }

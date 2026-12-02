@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "rfp.design-brief",
+  "id": "cac2a808-316a-5b13-a943-8b414b06b0f9",
   "category": "evidence",
   "kind": "rfp",
   "name": "Renovation Design RFP",
   "label": "装修方案征询",
-  "contextRef": "context.custom-design-bidding",
-  "responsibleRoleRef": "role.design-client",
+  "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+  "responsibleRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
   "attributes": [
     {
       "name": "id",
@@ -42,5 +42,6 @@
       "required": true
     }
   ],
-  "anchorRef": "thing.house"
+  "anchorRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+  "key": "rfp.design-brief"
 }

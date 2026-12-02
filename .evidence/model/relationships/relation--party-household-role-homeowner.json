@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.household-role.homeowner",
   "kind": "plays_role",
-  "sourceRef": "party.household",
-  "targetRef": "role.homeowner",
+  "sourceRef": "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+  "targetRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
   "label": "委托家庭以业主身份签约"
 }

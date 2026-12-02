@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.handover-request.handover",
   "kind": "references",
-  "sourceRef": "confirmation.handover",
-  "targetRef": "request.handover",
+  "sourceRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+  "targetRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
   "label": "确认本次验收申请",
   "sourceCardinality": {
     "min": 0,
