@@ -2109,8 +2109,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
-          "add85db1-ef8e-5043-95e0-8f73932cdf00"
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
         ],
         "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
@@ -2399,8 +2399,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
-          "add85db1-ef8e-5043-95e0-8f73932cdf00"
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
         ],
         "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
@@ -2572,8 +2572,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
-          "add85db1-ef8e-5043-95e0-8f73932cdf00"
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
         ],
         "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
@@ -2925,8 +2925,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
-          "add85db1-ef8e-5043-95e0-8f73932cdf00"
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
         ],
         "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
@@ -3109,8 +3109,8 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -3633,8 +3633,8 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -3848,8 +3848,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -3997,8 +3997,8 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -4165,8 +4165,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -4327,8 +4327,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -4507,8 +4507,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -4671,8 +4671,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -5292,8 +5292,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15",
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
         "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
