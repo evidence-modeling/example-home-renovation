@@ -1154,13 +1154,13 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.renovation",
+        "x-evidence-entity": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "sign",
         "x-evidence-service": "service.renovation-service",
@@ -1323,13 +1323,13 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.renovation",
+        "x-evidence-entity": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "sign",
         "x-evidence-service": "service.renovation-service",
@@ -1538,13 +1538,13 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.renovation",
+        "x-evidence-entity": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.renovation-service",
@@ -1687,13 +1687,13 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.renovation",
+        "x-evidence-entity": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "sign",
         "x-evidence-service": "service.renovation-service",
@@ -1855,13 +1855,13 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.renovation",
+        "x-evidence-entity": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.renovation-service",
@@ -2017,16 +2017,16 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "confirmation.handover",
+        "x-evidence-entity": "4828368e-aefb-5f80-b41b-510dcdc31e99",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.handover",
-        "x-evidence-fulfillment-request": "request.handover",
+        "x-evidence-fulfillment-confirmation": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "x-evidence-fulfillment-request": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.renovation-service",
         "x-evidence-stamped": [
@@ -2197,16 +2197,16 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "confirmation.start-work",
+        "x-evidence-entity": "119b560e-d346-59c0-9518-bb18f8922132",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.start-work",
-        "x-evidence-fulfillment-request": "request.start-work",
+        "x-evidence-fulfillment-confirmation": "119b560e-d346-59c0-9518-bb18f8922132",
+        "x-evidence-fulfillment-request": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.renovation-service",
         "x-evidence-stamped": [
@@ -2361,20 +2361,20 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.handover-deadline"
           }
         ],
-        "x-evidence-entity": "request.handover",
+        "x-evidence-entity": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.handover",
+        "x-evidence-fulfillment-request": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.renovation-service",
         "x-evidence-stamped": [
@@ -2562,19 +2562,19 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.handover-deadline"
           }
         ],
-        "x-evidence-entity": "request.handover",
+        "x-evidence-entity": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.handover",
+        "x-evidence-fulfillment-request": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "x-evidence-purpose": "request",
         "x-evidence-service": "service.renovation-service",
         "x-evidence-stamped": [
@@ -2802,15 +2802,15 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "confirmation.handover",
+        "x-evidence-entity": "4828368e-aefb-5f80-b41b-510dcdc31e99",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.handover",
-        "x-evidence-fulfillment-request": "request.handover",
+        "x-evidence-fulfillment-confirmation": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "x-evidence-fulfillment-request": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "x-evidence-purpose": "confirm",
         "x-evidence-service": "service.renovation-service",
         "x-evidence-stamped": [
@@ -2982,20 +2982,20 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner",
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15",
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.start-work-deadline"
           }
         ],
-        "x-evidence-entity": "request.start-work",
+        "x-evidence-entity": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.start-work",
+        "x-evidence-fulfillment-request": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.renovation-service",
         "x-evidence-stamped": [
@@ -3183,19 +3183,19 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.start-work-deadline"
           }
         ],
-        "x-evidence-entity": "request.start-work",
+        "x-evidence-entity": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.start-work",
+        "x-evidence-fulfillment-request": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
         "x-evidence-purpose": "request",
         "x-evidence-service": "service.renovation-service",
         "x-evidence-stamped": [
@@ -3439,15 +3439,15 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.renovator"
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
         ],
-        "x-evidence-context": "context.renovation-service",
-        "x-evidence-contract": "contract.renovation",
+        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
         "x-evidence-derived": [],
-        "x-evidence-entity": "confirmation.start-work",
+        "x-evidence-entity": "119b560e-d346-59c0-9518-bb18f8922132",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.start-work",
-        "x-evidence-fulfillment-request": "request.start-work",
+        "x-evidence-fulfillment-confirmation": "119b560e-d346-59c0-9518-bb18f8922132",
+        "x-evidence-fulfillment-request": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
         "x-evidence-purpose": "confirm",
         "x-evidence-service": "service.renovation-service",
         "x-evidence-stamped": [
@@ -3496,7 +3496,7 @@
   "x-evidence-service": "service.renovation-service",
   "x-evidence-services": [
     {
-      "contextRef": "context.renovation-service",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
       "id": "service.renovation-service",
       "kind": "fulfillment",
       "routePrefixes": [
@@ -3505,19 +3505,19 @@
         "/renovations"
       ],
       "routes": [
-        "route.confirm.confirmation.handover",
-        "route.confirm.confirmation.start-work",
-        "route.list.contract.renovation",
-        "route.read.confirmation.handover",
-        "route.read.confirmation.start-work",
-        "route.read.contract.renovation",
-        "route.read.request.handover",
-        "route.read.request.start-work",
-        "route.request.request.handover",
-        "route.request.request.start-work",
-        "route.sign-from-proposal.design.contract.renovation",
-        "route.sign-from-proposal.package.contract.renovation",
-        "route.sign.contract.renovation"
+        "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+        "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "route.list.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+        "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
       ]
     }
   ],

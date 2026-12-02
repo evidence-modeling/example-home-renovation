@@ -311,11 +311,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.property",
+        "x-evidence-context": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.house",
+        "x-evidence-entity": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.property",
@@ -429,11 +429,11 @@
           "flow:registration"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.property",
+        "x-evidence-context": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.house",
+        "x-evidence-entity": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "register",
         "x-evidence-service": "service.property",
@@ -523,11 +523,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.homeowner"
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
         ],
-        "x-evidence-context": "context.property",
+        "x-evidence-context": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.house",
+        "x-evidence-entity": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.property",
@@ -553,16 +553,16 @@
   "x-evidence-service": "service.property",
   "x-evidence-services": [
     {
-      "contextRef": "context.property",
+      "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
       "id": "service.property",
       "kind": "domain",
       "routePrefixes": [
         "/houses"
       ],
       "routes": [
-        "route.list.thing.house",
-        "route.read.thing.house",
-        "route.register.thing.house"
+        "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013"
       ]
     }
   ],

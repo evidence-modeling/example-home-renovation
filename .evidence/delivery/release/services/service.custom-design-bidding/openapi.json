@@ -624,17 +624,17 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.design-bidder",
-          "role.design-client"
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+          "add85db1-ef8e-5043-95e0-8f73932cdf00"
         ],
-        "x-evidence-context": "context.custom-design-bidding",
+        "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.rfp.design-brief-deadline"
           }
         ],
-        "x-evidence-entity": "rfp.design-brief",
+        "x-evidence-entity": "cac2a808-316a-5b13-a943-8b414b06b0f9",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.custom-design-bidding",
@@ -783,16 +783,16 @@
           "flow:pre_contract"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.design-client"
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
         ],
-        "x-evidence-context": "context.custom-design-bidding",
+        "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.rfp.design-brief-deadline"
           }
         ],
-        "x-evidence-entity": "rfp.design-brief",
+        "x-evidence-entity": "cac2a808-316a-5b13-a943-8b414b06b0f9",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "open",
         "x-evidence-service": "service.custom-design-bidding",
@@ -914,17 +914,17 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.design-bidder",
-          "role.design-client"
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+          "add85db1-ef8e-5043-95e0-8f73932cdf00"
         ],
-        "x-evidence-context": "context.custom-design-bidding",
+        "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.rfp.design-brief-deadline"
           }
         ],
-        "x-evidence-entity": "rfp.design-brief",
+        "x-evidence-entity": "cac2a808-316a-5b13-a943-8b414b06b0f9",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.custom-design-bidding",
@@ -1087,17 +1087,17 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.design-bidder",
-          "role.design-client"
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+          "add85db1-ef8e-5043-95e0-8f73932cdf00"
         ],
-        "x-evidence-context": "context.custom-design-bidding",
+        "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.proposal.design-deadline"
           }
         ],
-        "x-evidence-entity": "proposal.design",
+        "x-evidence-entity": "60761307-7ffd-5309-b368-86b574eaf818",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.custom-design-bidding",
@@ -1293,16 +1293,16 @@
           "flow:pre_contract"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.design-bidder"
+          "add85db1-ef8e-5043-95e0-8f73932cdf00"
         ],
-        "x-evidence-context": "context.custom-design-bidding",
+        "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.proposal.design-deadline"
           }
         ],
-        "x-evidence-entity": "proposal.design",
+        "x-evidence-entity": "60761307-7ffd-5309-b368-86b574eaf818",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "propose",
         "x-evidence-service": "service.custom-design-bidding",
@@ -1440,17 +1440,17 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.design-bidder",
-          "role.design-client"
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+          "add85db1-ef8e-5043-95e0-8f73932cdf00"
         ],
-        "x-evidence-context": "context.custom-design-bidding",
+        "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.proposal.design-deadline"
           }
         ],
-        "x-evidence-entity": "proposal.design",
+        "x-evidence-entity": "60761307-7ffd-5309-b368-86b574eaf818",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.custom-design-bidding",
@@ -1478,19 +1478,19 @@
   "x-evidence-service": "service.custom-design-bidding",
   "x-evidence-services": [
     {
-      "contextRef": "context.custom-design-bidding",
+      "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
       "id": "service.custom-design-bidding",
       "kind": "channel",
       "routePrefixes": [
         "/houses"
       ],
       "routes": [
-        "route.list.proposal.design",
-        "route.list.rfp.design-brief",
-        "route.open.rfp.design-brief",
-        "route.propose.proposal.design",
-        "route.read.proposal.design",
-        "route.read.rfp.design-brief"
+        "route.list.60761307-7ffd-5309-b368-86b574eaf818",
+        "route.list.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+        "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+        "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9"
       ]
     }
   ],

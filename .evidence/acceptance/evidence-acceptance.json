@@ -5,7 +5,7 @@
         "id": "custom-design",
         "steps": [
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-01T09:00:00Z",
             "assertions": {
               "$[\"address\"]": "示例路 18 号",
@@ -14,7 +14,7 @@
             "captures": {
               "capture_1_0": "$.id"
             },
-            "contextRef": "context.property",
+            "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
             "dependencies": [],
             "inputs": {
               "address": "示例路 18 号",
@@ -187,7 +187,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.design-client",
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
             "asOf": "2026-04-01T09:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
@@ -198,7 +198,7 @@
             "captures": {
               "capture_2_0": "$.id"
             },
-            "contextRef": "context.custom-design-bidding",
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#register-house"
             ],
@@ -400,7 +400,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.design-bidder",
+            "actingRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
             "asOf": "2026-04-02T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
@@ -410,7 +410,7 @@
               "$[\"work_scope\"]": "厨房翻新"
             },
             "captures": {},
-            "contextRef": "context.custom-design-bidding",
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
             ],
@@ -651,7 +651,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.design-bidder",
+            "actingRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
             "asOf": "2026-04-02T16:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-05T16:00:00Z",
@@ -663,7 +663,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "context.custom-design-bidding",
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief",
               "custom-design#first-design"
@@ -905,7 +905,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$[\"design_brief_id\"]": "custom-design-brief",
@@ -917,7 +917,7 @@
             "captures": {
               "capture_5_0": "$.id"
             },
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "custom-design#brief",
               "custom-design#revised-design"
@@ -1163,7 +1163,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-04T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
@@ -1171,7 +1171,7 @@
               "$[\"started_at\"]": "2026-04-04T08:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "custom-design#sign"
             ],
@@ -1399,7 +1399,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
             "asOf": "2026-04-04T09:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
@@ -1407,7 +1407,7 @@
               "$[\"id\"]": "custom-design-started"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "custom-design#start"
             ],
@@ -1632,7 +1632,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
             "asOf": "2026-04-20T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
@@ -1640,7 +1640,7 @@
               "$[\"started_at\"]": "2026-04-20T08:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "custom-design#started"
             ],
@@ -1868,7 +1868,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-20T12:00:00Z",
             "assertions": {
               "$[\"accepted_scope\"]": "厨房与卫生间翻新",
@@ -1876,7 +1876,7 @@
               "$[\"id\"]": "custom-design-accepted"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "custom-design#handover"
             ],
@@ -2105,7 +2105,7 @@
         "id": "direct-signing",
         "steps": [
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$[\"id\"]": "direct-signing-sign",
@@ -2115,7 +2115,7 @@
             "captures": {
               "capture_1_0": "$.id"
             },
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [],
             "inputs": {
               "id": "direct-signing-sign",
@@ -2351,7 +2351,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-04T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
@@ -2359,7 +2359,7 @@
               "$[\"started_at\"]": "2026-04-04T08:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "direct-signing#sign"
             ],
@@ -2587,7 +2587,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
             "asOf": "2026-04-04T09:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
@@ -2595,7 +2595,7 @@
               "$[\"id\"]": "direct-signing-started"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "direct-signing#start"
             ],
@@ -2820,7 +2820,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
             "asOf": "2026-04-20T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
@@ -2828,7 +2828,7 @@
               "$[\"started_at\"]": "2026-04-20T08:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "direct-signing#started"
             ],
@@ -3056,7 +3056,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-20T12:00:00Z",
             "assertions": {
               "$[\"accepted_scope\"]": "客厅墙面翻新",
@@ -3064,7 +3064,7 @@
               "$[\"id\"]": "direct-signing-accepted"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "direct-signing#handover"
             ],
@@ -3293,7 +3293,7 @@
         "id": "standard-package",
         "steps": [
           {
-            "actingRoleRef": "role.package-provider",
+            "actingRoleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
             "asOf": "2026-04-01T09:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
@@ -3305,7 +3305,7 @@
             "captures": {
               "capture_1_0": "$.id"
             },
-            "contextRef": "context.package-offering",
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
             "dependencies": [],
             "inputs": {
               "id": "standard-package-offer",
@@ -3510,7 +3510,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$[\"id\"]": "standard-package-sign",
@@ -3521,7 +3521,7 @@
             "captures": {
               "capture_2_0": "$.id"
             },
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "standard-package#offer"
             ],
@@ -3763,7 +3763,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-04T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
@@ -3771,7 +3771,7 @@
               "$[\"started_at\"]": "2026-04-04T08:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "standard-package#sign"
             ],
@@ -3999,7 +3999,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
             "asOf": "2026-04-04T09:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
@@ -4007,7 +4007,7 @@
               "$[\"id\"]": "standard-package-started"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "standard-package#start"
             ],
@@ -4232,7 +4232,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.renovator",
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
             "asOf": "2026-04-20T08:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
@@ -4240,7 +4240,7 @@
               "$[\"started_at\"]": "2026-04-20T08:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "standard-package#started"
             ],
@@ -4468,7 +4468,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.homeowner",
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
             "asOf": "2026-04-20T12:00:00Z",
             "assertions": {
               "$[\"accepted_scope\"]": "整屋基础装修",
@@ -4476,7 +4476,7 @@
               "$[\"id\"]": "standard-package-accepted"
             },
             "captures": {},
-            "contextRef": "context.renovation-service",
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
               "standard-package#handover"
             ],
