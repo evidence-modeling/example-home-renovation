@@ -13,6 +13,6 @@
 ```sh
 pnpm nx build cli
 pnpm evidence check --workspace examples/home-renovation --scope fc2f0a19-d344-5226-a893-fb0f0bf1bb36
-pnpm evidence story --workspace examples/home-renovation --flow custom-design --no-ai
+pnpm evidence story --workspace examples/home-renovation --flow custom-design
 pnpm evidence export --workspace examples/home-renovation --verify
 ```
