@@ -1,27 +1,6 @@
 {
   "components": {
-    "examples": {
-      "route_read_thing_house_custom-design_register-house_1": {
-        "summary": "custom-design#register-house",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/houses/{houseId}",
-              "templated": true
-            }
-          },
-          "address": "示例路 18 号",
-          "id": "house-18"
-        }
-      }
-    },
+    "examples": {},
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -123,7 +102,7 @@
       },
       "thing_house": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "建档房屋",
         "examples": [
           {
             "_links": {
@@ -166,64 +145,6 @@
           "_links"
         ],
         "type": "object"
-      },
-      "thing_houseCollection": {
-        "additionalProperties": false,
-        "properties": {
-          "_embedded": {
-            "additionalProperties": false,
-            "properties": {
-              "ev:houses": {
-                "items": {
-                  "$ref": "#/components/schemas/thing_houseSummary"
-                },
-                "type": "array"
-              }
-            },
-            "required": [
-              "ev:houses"
-            ],
-            "type": "object"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "total": {
-            "minimum": 0,
-            "type": "integer"
-          }
-        },
-        "required": [
-          "_links",
-          "_embedded",
-          "total"
-        ],
-        "type": "object"
-      },
-      "thing_houseSummary": {
-        "additionalProperties": false,
-        "properties": {
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "address": {
-            "description": "房屋地址",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "id": {
-            "description": "房屋编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          }
-        },
-        "required": [
-          "_links",
-          "id"
-        ],
-        "type": "object"
       }
     }
   },
@@ -235,92 +156,6 @@
   "openapi": "3.1.0",
   "paths": {
     "/houses": {
-      "get": {
-        "operationId": "listThingHouse",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_list_thing_house_custom-design_register-house_1": {
-                    "summary": "custom-design#register-house",
-                    "value": {
-                      "_embedded": {
-                        "ev:houses": [
-                          {
-                            "_links": {
-                              "curies": [
-                                {
-                                  "href": "https://evidence.local/rels/{rel}",
-                                  "name": "ev",
-                                  "templated": true
-                                }
-                              ],
-                              "self": {
-                                "href": "/houses/{houseId}",
-                                "templated": true
-                              }
-                            },
-                            "address": "示例路 18 号",
-                            "id": "house-18"
-                          }
-                        ]
-                      },
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "self": {
-                          "href": "/houses"
-                        }
-                      },
-                      "total": 1
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/thing_houseCollection"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/houses"
-                  }
-                }
-              }
-            },
-            "description": "读取资源集合"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源集合",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
-        ],
-        "x-evidence-context": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.property",
-        "x-evidence-stamped": []
-      },
       "post": {
         "operationId": "registerThingHouse",
         "parameters": [],
@@ -446,93 +281,6 @@
           }
         ]
       }
-    },
-    "/houses/{houseId}": {
-      "get": {
-        "operationId": "readThingHouse",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "houseId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_thing_house_custom-design_register-house_1": {
-                    "summary": "custom-design#register-house",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:open-design-brief": {
-                          "href": "/houses/{houseId}/design-briefs",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/houses/{houseId}",
-                          "templated": true
-                        }
-                      },
-                      "address": "示例路 18 号",
-                      "id": "house-18"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/thing_house"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:open-design-brief": {
-                    "href": "/houses/{houseId}/design-briefs",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/houses/{houseId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
-        ],
-        "x-evidence-context": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.property",
-        "x-evidence-stamped": []
-      }
     }
   },
   "tags": [
@@ -540,11 +288,6 @@
       "description": "登记系统管理的主体与标的物。",
       "name": "flow:registration",
       "x-displayName": "领域资源建档"
-    },
-    {
-      "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
     }
   ],
   "x-evidence-hypermedia-format": "hal",
@@ -560,8 +303,6 @@
         "/houses"
       ],
       "routes": [
-        "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
-        "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
         "route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013"
       ]
     }
@@ -571,12 +312,6 @@
       "name": "正常业务流（Primary Flow）",
       "tags": [
         "flow:registration"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
       ]
     }
   ]
