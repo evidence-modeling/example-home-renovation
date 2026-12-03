@@ -5,7 +5,6 @@
   "kind": "pre_contract",
   "name": "Renovation Package Offering",
   "label": "装修套餐选购",
-  "parentContextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
   "rootRefs": [
     "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
   ],
