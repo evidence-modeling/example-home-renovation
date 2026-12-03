@@ -2,6 +2,7 @@
   "components": {
     "examples": {
       "route_read_proposal_package_standard-package_offer_1": {
+        "description": "套餐提供方向套餐意向方出具《装修服务套餐》，提出整屋基础装修的标准施工范围。这份套餐自发出起七天内有效，意向方可在有效期内核对标准内容并决定是否选用。若双方以套餐签约，可引用这份套餐凭据说明合同中的施工范围从何而来。",
         "summary": "standard-package#offer",
         "value": {
           "_links": {
@@ -302,6 +303,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_proposal_package_standard-package_offer_1": {
+                    "description": "套餐提供方向套餐意向方出具《装修服务套餐》，提出整屋基础装修的标准施工范围。这份套餐自发出起七天内有效，意向方可在有效期内核对标准内容并决定是否选用。若双方以套餐签约，可引用这份套餐凭据说明合同中的施工范围从何而来。",
                     "summary": "standard-package#offer",
                     "value": {
                       "_embedded": {
@@ -406,6 +408,7 @@
             "application/json": {
               "examples": {
                 "route_propose_proposal_package_standard-package_offer_1": {
+                  "description": "套餐提供方向套餐意向方出具《装修服务套餐》，提出整屋基础装修的标准施工范围。这份套餐自发出起七天内有效，意向方可在有效期内核对标准内容并决定是否选用。若双方以套餐签约，可引用这份套餐凭据说明合同中的施工范围从何而来。",
                   "summary": "standard-package#offer",
                   "value": {
                     "id": "standard-package-offer",
@@ -450,6 +453,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_propose_proposal_package_standard-package_offer_1": {
+                    "description": "套餐提供方向套餐意向方出具《装修服务套餐》，提出整屋基础装修的标准施工范围。这份套餐自发出起七天内有效，意向方可在有效期内核对标准内容并决定是否选用。若双方以套餐签约，可引用这份套餐凭据说明合同中的施工范围从何而来。",
                     "summary": "standard-package#offer",
                     "value": {
                       "_links": {
@@ -568,6 +572,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_proposal_package_standard-package_offer_1": {
+                    "description": "套餐提供方向套餐意向方出具《装修服务套餐》，提出整屋基础装修的标准施工范围。这份套餐自发出起七天内有效，意向方可在有效期内核对标准内容并决定是否选用。若双方以套餐签约，可引用这份套餐凭据说明合同中的施工范围从何而来。",
                     "summary": "standard-package#offer",
                     "value": {
                       "_links": {

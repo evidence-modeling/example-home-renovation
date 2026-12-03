@@ -2,6 +2,7 @@
   "components": {
     "examples": {
       "route_read_proposal_design_custom-design_first-design_1": {
+        "description": "设计投标方回应《装修方案征询》，提交第一轮《装修方案提案》，列出的施工范围是厨房翻新。原征询同时包含卫生间，委托设计方可以据此核对这轮方案覆盖了哪些工作。该提案自提交起三天内有效，后续如有修订，仍可回到同一份征询比较。",
         "summary": "custom-design#first-design",
         "value": {
           "_links": {
@@ -25,6 +26,7 @@
         }
       },
       "route_read_proposal_design_custom-design_revised-design_2": {
+        "description": "设计投标方依据原《装修方案征询》以及第一轮提案，向委托设计方提交第二轮《装修方案提案》，把施工范围修订为厨房与卫生间翻新。修订提案从提交起三天内有效。委托方若选用这一轮方案，可在签约时同时保留原征询和中选提案作为依据。",
         "summary": "custom-design#revised-design",
         "value": {
           "_links": {
@@ -48,6 +50,7 @@
         }
       },
       "route_read_rfp_design-brief_custom-design_brief_1": {
+        "description": "委托设计方以示例路十八号已经登记的房屋为对象，向设计投标方发出《装修方案征询》，明确需要翻新厨房与卫生间。征询自发出起七天内有效。设计投标方接续提交布局提案，委托方可对照房屋和原征询核对提案范围，并比较后续修订。",
         "summary": "custom-design#brief",
         "value": {
           "_links": {
@@ -539,6 +542,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_rfp_design-brief_custom-design_brief_1": {
+                    "description": "委托设计方以示例路十八号已经登记的房屋为对象，向设计投标方发出《装修方案征询》，明确需要翻新厨房与卫生间。征询自发出起七天内有效。设计投标方接续提交布局提案，委托方可对照房屋和原征询核对提案范围，并比较后续修订。",
                     "summary": "custom-design#brief",
                     "value": {
                       "_embedded": {
@@ -659,6 +663,7 @@
             "application/json": {
               "examples": {
                 "route_open_rfp_design-brief_custom-design_brief_1": {
+                  "description": "委托设计方以示例路十八号已经登记的房屋为对象，向设计投标方发出《装修方案征询》，明确需要翻新厨房与卫生间。征询自发出起七天内有效。设计投标方接续提交布局提案，委托方可对照房屋和原征询核对提案范围，并比较后续修订。",
                   "summary": "custom-design#brief",
                   "value": {
                     "id": "custom-design-brief",
@@ -696,6 +701,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_open_rfp_design-brief_custom-design_brief_1": {
+                    "description": "委托设计方以示例路十八号已经登记的房屋为对象，向设计投标方发出《装修方案征询》，明确需要翻新厨房与卫生间。征询自发出起七天内有效。设计投标方接续提交布局提案，委托方可对照房屋和原征询核对提案范围，并比较后续修订。",
                     "summary": "custom-design#brief",
                     "value": {
                       "_links": {
@@ -835,6 +841,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_rfp_design-brief_custom-design_brief_1": {
+                    "description": "委托设计方以示例路十八号已经登记的房屋为对象，向设计投标方发出《装修方案征询》，明确需要翻新厨房与卫生间。征询自发出起七天内有效。设计投标方接续提交布局提案，委托方可对照房屋和原征询核对提案范围，并比较后续修订。",
                     "summary": "custom-design#brief",
                     "value": {
                       "_links": {
@@ -960,6 +967,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_proposal_design_custom-design_first-design_1": {
+                    "description": "设计投标方回应《装修方案征询》，提交第一轮《装修方案提案》，列出的施工范围是厨房翻新。原征询同时包含卫生间，委托设计方可以据此核对这轮方案覆盖了哪些工作。该提案自提交起三天内有效，后续如有修订，仍可回到同一份征询比较。",
                     "summary": "custom-design#first-design",
                     "value": {
                       "_embedded": {
@@ -1007,6 +1015,7 @@
                     }
                   },
                   "route_list_proposal_design_custom-design_revised-design_2": {
+                    "description": "设计投标方依据原《装修方案征询》以及第一轮提案，向委托设计方提交第二轮《装修方案提案》，把施工范围修订为厨房与卫生间翻新。修订提案从提交起三天内有效。委托方若选用这一轮方案，可在签约时同时保留原征询和中选提案作为依据。",
                     "summary": "custom-design#revised-design",
                     "value": {
                       "_embedded": {
@@ -1130,6 +1139,7 @@
             "application/json": {
               "examples": {
                 "route_propose_proposal_design_custom-design_first-design_1": {
+                  "description": "设计投标方回应《装修方案征询》，提交第一轮《装修方案提案》，列出的施工范围是厨房翻新。原征询同时包含卫生间，委托设计方可以据此核对这轮方案覆盖了哪些工作。该提案自提交起三天内有效，后续如有修订，仍可回到同一份征询比较。",
                   "summary": "custom-design#first-design",
                   "value": {
                     "id": "custom-design-first-design",
@@ -1138,6 +1148,7 @@
                   }
                 },
                 "route_propose_proposal_design_custom-design_revised-design_2": {
+                  "description": "设计投标方依据原《装修方案征询》以及第一轮提案，向委托设计方提交第二轮《装修方案提案》，把施工范围修订为厨房与卫生间翻新。修订提案从提交起三天内有效。委托方若选用这一轮方案，可在签约时同时保留原征询和中选提案作为依据。",
                   "summary": "custom-design#revised-design",
                   "value": {
                     "id": "custom-design-revised-design",
@@ -1192,6 +1203,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_propose_proposal_design_custom-design_first-design_1": {
+                    "description": "设计投标方回应《装修方案征询》，提交第一轮《装修方案提案》，列出的施工范围是厨房翻新。原征询同时包含卫生间，委托设计方可以据此核对这轮方案覆盖了哪些工作。该提案自提交起三天内有效，后续如有修订，仍可回到同一份征询比较。",
                     "summary": "custom-design#first-design",
                     "value": {
                       "_links": {
@@ -1219,6 +1231,7 @@
                     }
                   },
                   "route_propose_proposal_design_custom-design_revised-design_2": {
+                    "description": "设计投标方依据原《装修方案征询》以及第一轮提案，向委托设计方提交第二轮《装修方案提案》，把施工范围修订为厨房与卫生间翻新。修订提案从提交起三天内有效。委托方若选用这一轮方案，可在签约时同时保留原征询和中选提案作为依据。",
                     "summary": "custom-design#revised-design",
                     "value": {
                       "_links": {
@@ -1353,6 +1366,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_proposal_design_custom-design_first-design_1": {
+                    "description": "设计投标方回应《装修方案征询》，提交第一轮《装修方案提案》，列出的施工范围是厨房翻新。原征询同时包含卫生间，委托设计方可以据此核对这轮方案覆盖了哪些工作。该提案自提交起三天内有效，后续如有修订，仍可回到同一份征询比较。",
                     "summary": "custom-design#first-design",
                     "value": {
                       "_links": {
@@ -1380,6 +1394,7 @@
                     }
                   },
                   "route_read_proposal_design_custom-design_revised-design_2": {
+                    "description": "设计投标方依据原《装修方案征询》以及第一轮提案，向委托设计方提交第二轮《装修方案提案》，把施工范围修订为厨房与卫生间翻新。修订提案从提交起三天内有效。委托方若选用这一轮方案，可在签约时同时保留原征询和中选提案作为依据。",
                     "summary": "custom-design#revised-design",
                     "value": {
                       "_links": {
