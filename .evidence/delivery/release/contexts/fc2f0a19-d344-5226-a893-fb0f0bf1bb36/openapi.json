@@ -165,23 +165,17 @@
           },
           "accepted_scope": {
             "description": "验收通过的施工范围",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -259,21 +253,15 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "crew_code": {
             "description": "进场班组编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -315,35 +303,25 @@
           },
           "design_brief_id": {
             "description": "定制征询编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "selected_offer_id": {
             "description": "选定方案或套餐编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "work_scope": {
             "description": "约定施工范围",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -421,25 +399,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.handover-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.handover-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -517,25 +487,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.start-work-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.start-work-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -604,23 +566,19 @@
                 "properties": {
                   "design_brief_id": {
                     "description": "定制征询编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "selected_offer_id": {
                     "description": "选定方案或套餐编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "work_scope": {
                     "description": "约定施工范围",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -673,27 +631,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_renovation"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-handover": {
-                    "href": "/renovations/{renovationId}/handover",
-                    "templated": true
-                  },
-                  "ev:request-start-work": {
-                    "href": "/renovations/{renovationId}/start-work",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/renovations/{renovationId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -705,8 +642,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/renovations/{renovationId}"
+                }
               }
             }
           },
@@ -720,27 +656,6 @@
         "summary": "接受装修方案提案并签署装修服务合同",
         "tags": [
           "flow:signing"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f72b5106-993d-5bec-aab9-4de5ca177d48",
-          "f04e157f-d101-52df-a9c2-512a3af90b15"
-        ],
-        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "sign",
-        "x-evidence-service": "service.renovation-service",
-        "x-evidence-stamped": [
-          "signed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "custom-design"
-          }
         ]
       }
     },
@@ -776,23 +691,19 @@
                 "properties": {
                   "design_brief_id": {
                     "description": "定制征询编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "selected_offer_id": {
                     "description": "选定方案或套餐编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "work_scope": {
                     "description": "约定施工范围",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -844,27 +755,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_renovation"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-handover": {
-                    "href": "/renovations/{renovationId}/handover",
-                    "templated": true
-                  },
-                  "ev:request-start-work": {
-                    "href": "/renovations/{renovationId}/start-work",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/renovations/{renovationId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -876,8 +766,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/renovations/{renovationId}"
+                }
               }
             }
           },
@@ -891,27 +780,6 @@
         "summary": "接受装修服务套餐并签署装修服务合同",
         "tags": [
           "flow:signing"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f72b5106-993d-5bec-aab9-4de5ca177d48",
-          "f04e157f-d101-52df-a9c2-512a3af90b15"
-        ],
-        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "sign",
-        "x-evidence-service": "service.renovation-service",
-        "x-evidence-stamped": [
-          "signed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "standard-package"
-          }
         ]
       }
     },
@@ -937,23 +805,19 @@
                 "properties": {
                   "design_brief_id": {
                     "description": "定制征询编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "selected_offer_id": {
                     "description": "选定方案或套餐编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "work_scope": {
                     "description": "约定施工范围",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1004,27 +868,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_renovation"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-handover": {
-                    "href": "/renovations/{renovationId}/handover",
-                    "templated": true
-                  },
-                  "ev:request-start-work": {
-                    "href": "/renovations/{renovationId}/start-work",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/renovations/{renovationId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1036,8 +879,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/renovations/{renovationId}"
+                }
               }
             }
           },
@@ -1051,27 +893,6 @@
         "summary": "签署装修服务合同，双方权责自此成立",
         "tags": [
           "flow:signing"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f72b5106-993d-5bec-aab9-4de5ca177d48",
-          "f04e157f-d101-52df-a9c2-512a3af90b15"
-        ],
-        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "sign",
-        "x-evidence-service": "service.renovation-service",
-        "x-evidence-stamped": [
-          "signed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-signing"
-          }
         ]
       }
     },
@@ -1119,8 +940,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1218,23 +1038,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_handover"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-handover": {
-                    "href": "/renovations/{renovationId}/handover/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/renovations/{renovationId}/handover",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1246,8 +1049,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/renovations/{renovationId}/handover"
+                }
               }
             }
           },
@@ -1261,42 +1063,6 @@
         "summary": "发起竣工交付申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15"
-        ],
-        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.handover-deadline"
-          }
-        ],
-        "x-evidence-entity": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.renovation-service",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "custom-design"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-signing"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "standard-package"
-          }
         ]
       }
     },
@@ -1347,13 +1113,11 @@
                 "properties": {
                   "accepted_scope": {
                     "description": "验收通过的施工范围",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1440,19 +1204,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_handover"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1464,8 +1215,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/renovations/{renovationId}/confirmations/handovers/{handoverId}"
+                }
               }
             }
           },
@@ -1479,38 +1229,6 @@
         "summary": "登记竣工验收确认",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
-        ],
-        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "4828368e-aefb-5f80-b41b-510dcdc31e99",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "4828368e-aefb-5f80-b41b-510dcdc31e99",
-        "x-evidence-fulfillment-request": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.renovation-service",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "custom-design"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-signing"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "standard-package"
-          }
         ]
       }
     },
@@ -1558,8 +1276,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1657,23 +1374,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_start-work"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-start-work": {
-                    "href": "/renovations/{renovationId}/start-work/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/renovations/{renovationId}/start-work",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1685,8 +1385,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/renovations/{renovationId}/start-work"
+                }
               }
             }
           },
@@ -1700,42 +1399,6 @@
         "summary": "发起开工申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
-        ],
-        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.start-work-deadline"
-          }
-        ],
-        "x-evidence-entity": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.renovation-service",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "custom-design"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-signing"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "standard-package"
-          }
         ]
       }
     },
@@ -1786,13 +1449,11 @@
                 "properties": {
                   "crew_code": {
                     "description": "进场班组编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1891,23 +1552,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_start-work"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-handover": {
-                    "href": "/renovations/{renovationId}/handover",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1919,8 +1563,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}"
+                }
               }
             }
           },
@@ -1934,38 +1577,6 @@
         "summary": "登记开工确认",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f04e157f-d101-52df-a9c2-512a3af90b15"
-        ],
-        "x-evidence-context": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-        "x-evidence-contract": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "119b560e-d346-59c0-9518-bb18f8922132",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "119b560e-d346-59c0-9518-bb18f8922132",
-        "x-evidence-fulfillment-request": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.renovation-service",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "custom-design"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-signing"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "standard-package"
-          }
         ]
       }
     }
@@ -1980,31 +1591,6 @@
       "description": "发起履约请求与登记确认凭证。",
       "name": "flow:fulfillment",
       "x-displayName": "正常履约"
-    }
-  ],
-  "x-evidence-hypermedia-format": "hal",
-  "x-evidence-model": "home-renovation",
-  "x-evidence-model-version": "1.0.0",
-  "x-evidence-service": "service.renovation-service",
-  "x-evidence-services": [
-    {
-      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-      "id": "service.renovation-service",
-      "kind": "fulfillment",
-      "routePrefixes": [
-        "/houses",
-        "/packages",
-        "/renovations"
-      ],
-      "routes": [
-        "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
-        "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
-        "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-        "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-        "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
-      ]
     }
   ],
   "x-tagGroups": [

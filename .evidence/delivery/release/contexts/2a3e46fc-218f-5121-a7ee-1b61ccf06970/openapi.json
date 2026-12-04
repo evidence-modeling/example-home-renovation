@@ -153,17 +153,11 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.proposal.design-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.proposal.design-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "revision": {
             "anyOf": [
@@ -177,23 +171,17 @@
                 "type": "string"
               }
             ],
-            "description": "方案轮次",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "方案轮次"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "work_scope": {
             "description": "约定施工范围",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -238,31 +226,21 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.rfp.design-brief-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.rfp.design-brief-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "work_scope": {
             "description": "约定施工范围",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -314,13 +292,11 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "work_scope": {
                     "description": "约定施工范围",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -371,26 +347,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/rfp_design-brief"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:propose-design": {
-                    "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
-                    "templated": true
-                  },
-                  "ev:sign-renovation": {
-                    "href": "/renovations"
-                  },
-                  "self": {
-                    "href": "/houses/{houseId}/design-briefs/{briefId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -402,8 +358,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/houses/{houseId}/design-briefs/{briefId}"
+                }
               }
             }
           }
@@ -411,30 +366,6 @@
         "summary": "发起装修方案征询，向对方征询方案",
         "tags": [
           "flow:pre_contract"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
-        ],
-        "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.rfp.design-brief-deadline"
-          }
-        ],
-        "x-evidence-entity": "cac2a808-316a-5b13-a943-8b414b06b0f9",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "open",
-        "x-evidence-service": "service.custom-design-bidding",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "custom-design"
-          }
         ]
       }
     },
@@ -487,8 +418,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "revision": {
                     "anyOf": [
@@ -502,13 +432,11 @@
                         "type": "string"
                       }
                     ],
-                    "description": "方案轮次",
-                    "x-evidence-caller-input": true
+                    "description": "方案轮次"
                   },
                   "work_scope": {
                     "description": "约定施工范围",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -586,23 +514,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/proposal_design"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:sign-renovation": {
-                    "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -614,8 +525,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}"
+                }
               }
             }
           },
@@ -629,30 +539,6 @@
         "summary": "提交装修方案提案，回应装修方案征询",
         "tags": [
           "flow:pre_contract"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "add85db1-ef8e-5043-95e0-8f73932cdf00"
-        ],
-        "x-evidence-context": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.proposal.design-deadline"
-          }
-        ],
-        "x-evidence-entity": "60761307-7ffd-5309-b368-86b574eaf818",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "propose",
-        "x-evidence-service": "service.custom-design-bidding",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "custom-design"
-          }
         ]
       }
     }
@@ -662,24 +548,6 @@
       "description": "发起征询与提交方案。",
       "name": "flow:pre_contract",
       "x-displayName": "签约前征询与提案"
-    }
-  ],
-  "x-evidence-hypermedia-format": "hal",
-  "x-evidence-model": "home-renovation",
-  "x-evidence-model-version": "1.0.0",
-  "x-evidence-service": "service.custom-design-bidding",
-  "x-evidence-services": [
-    {
-      "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
-      "id": "service.custom-design-bidding",
-      "kind": "channel",
-      "routePrefixes": [
-        "/houses"
-      ],
-      "routes": [
-        "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
-        "route.propose.60761307-7ffd-5309-b368-86b574eaf818"
-      ]
     }
   ],
   "x-tagGroups": [

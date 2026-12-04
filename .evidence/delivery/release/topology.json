@@ -1,0 +1,132 @@
+{
+  "contexts": [
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "60761307-7ffd-5309-b368-86b574eaf818",
+        "cac2a808-316a-5b13-a943-8b414b06b0f9"
+      ],
+      "id": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "kind": "channel",
+      "name": "定制装修磋商",
+      "notes": "合同前上下文：并发高、无需强一致；签约后单向触发核心履约，不回写渠道状态。",
+      "rootRefs": [
+        "cac2a808-316a-5b13-a943-8b414b06b0f9"
+      ],
+      "routePrefixes": [
+        "/houses"
+      ],
+      "routes": [
+        "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "route.propose.60761307-7ffd-5309-b368-86b574eaf818"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
+      "id": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "kind": "channel",
+      "name": "装修套餐选购",
+      "notes": "合同前上下文：并发高、无需强一致；签约后单向触发核心履约，不回写渠道状态。",
+      "rootRefs": [
+        "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
+      "routePrefixes": [
+        "/packages"
+      ],
+      "routes": [
+        "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [],
+      "id": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+      "kind": "domain",
+      "name": "房屋资料",
+      "notes": "领域上下文：管理持久化主体及标的物，可被多个业务上下文共享。",
+      "rootRefs": [
+        "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      ],
+      "routePrefixes": [
+        "/houses"
+      ],
+      "routes": [
+        "route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "119b560e-d346-59c0-9518-bb18f8922132",
+        "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "id": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "fulfillment",
+      "name": "家庭装修服务",
+      "notes": "合同上下文：拥有独立的履约账本，异常走补偿履约而非回滚。",
+      "rootRefs": [
+        "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "routePrefixes": [
+        "/houses",
+        "/packages",
+        "/renovations"
+      ],
+      "routes": [
+        "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+        "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "supplies": []
+    }
+  ],
+  "limitations": [
+    "派生属性 expired_at、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ],
+  "links": [
+    {
+      "from": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "id": "link.signs.2a3e46fc-218f-5121-a7ee-1b61ccf06970.fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "signs",
+      "label": "签约装修服务合同",
+      "mode": "sync",
+      "to": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "viaRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "from": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "id": "link.signs.40767036-68bf-5239-9f63-6e1e6300cd07.fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "signs",
+      "label": "签约装修服务合同",
+      "mode": "sync",
+      "to": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "viaRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "from": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "id": "link.subject.2a3e46fc-218f-5121-a7ee-1b61ccf06970.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+      "kind": "subject",
+      "label": "关联房屋",
+      "mode": "reference",
+      "to": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+      "viaRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+    }
+  ],
+  "modelId": "home-renovation",
+  "modelName": "家庭装修服务",
+  "modelVersion": "1.0.0",
+  "schemaVersion": "11.0"
+}

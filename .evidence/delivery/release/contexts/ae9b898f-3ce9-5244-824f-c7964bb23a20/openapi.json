@@ -128,15 +128,11 @@
           },
           "address": {
             "description": "房屋地址",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "id": {
             "description": "房屋编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -176,13 +172,11 @@
                 "properties": {
                   "address": {
                     "description": "房屋地址",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "房屋编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -223,19 +217,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/thing_house"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/houses/{houseId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -247,8 +228,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/houses/{houseId}"
+                }
               }
             }
           },
@@ -262,23 +242,6 @@
         "summary": "建档房屋",
         "tags": [
           "flow:registration"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "f72b5106-993d-5bec-aab9-4de5ca177d48"
-        ],
-        "x-evidence-context": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "register",
-        "x-evidence-service": "service.property",
-        "x-evidence-stamped": [],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "custom-design"
-          }
         ]
       }
     }
@@ -288,23 +251,6 @@
       "description": "登记系统管理的主体与标的物。",
       "name": "flow:registration",
       "x-displayName": "领域资源建档"
-    }
-  ],
-  "x-evidence-hypermedia-format": "hal",
-  "x-evidence-model": "home-renovation",
-  "x-evidence-model-version": "1.0.0",
-  "x-evidence-service": "service.property",
-  "x-evidence-services": [
-    {
-      "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-      "id": "service.property",
-      "kind": "domain",
-      "routePrefixes": [
-        "/houses"
-      ],
-      "routes": [
-        "route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013"
-      ]
     }
   ],
   "x-tagGroups": [

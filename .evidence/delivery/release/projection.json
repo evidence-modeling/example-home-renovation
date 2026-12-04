@@ -1,0 +1,4553 @@
+{
+  "affordances": [
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-handover",
+      "sourceRouteId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+      "target": "/renovations/{renovationId}/handover",
+      "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "templateKey": "request-handover",
+      "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "revision",
+          "prompt": "方案轮次",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        }
+      ],
+      "rel": "ev:propose-design",
+      "sourceRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "target": "/houses/{houseId}/design-briefs/{briefId}/designs",
+      "targetRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "templateKey": "propose-design",
+      "title": "提交装修方案提案，回应装修方案征询"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "rel": "ev:sign-renovation",
+      "sourceRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "target": "/renovations",
+      "targetRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "templateKey": "sign-renovation",
+      "title": "签署装修服务合同，双方权责自此成立"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "rel": "ev:sign-renovation",
+      "sourceRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "target": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
+      "targetRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "templateKey": "sign-renovation",
+      "title": "接受装修方案提案并签署装修服务合同"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "rel": "ev:sign-renovation",
+      "sourceRouteId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "target": "/packages/{packageId}/renovations",
+      "targetRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "templateKey": "sign-renovation",
+      "title": "接受装修服务套餐并签署装修服务合同"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "accepted_scope",
+          "prompt": "验收通过的施工范围",
+          "required": true
+        }
+      ],
+      "rel": "ev:confirm-handover",
+      "sourceRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "target": "/renovations/{renovationId}/handover/confirmation",
+      "targetRouteId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+      "templateKey": "confirm-handover",
+      "title": "登记竣工验收确认"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "crew_code",
+          "prompt": "进场班组编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:confirm-start-work",
+      "sourceRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "target": "/renovations/{renovationId}/start-work/confirmation",
+      "targetRouteId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+      "templateKey": "confirm-start-work",
+      "title": "登记开工确认"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-handover",
+      "sourceRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "target": "/renovations/{renovationId}/handover",
+      "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "templateKey": "request-handover",
+      "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-start-work",
+      "sourceRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "target": "/renovations/{renovationId}/start-work",
+      "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "templateKey": "request-start-work",
+      "title": "发起开工申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-handover",
+      "sourceRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "target": "/renovations/{renovationId}/handover",
+      "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "templateKey": "request-handover",
+      "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-start-work",
+      "sourceRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "target": "/renovations/{renovationId}/start-work",
+      "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "templateKey": "request-start-work",
+      "title": "发起开工申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-handover",
+      "sourceRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "target": "/renovations/{renovationId}/handover",
+      "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "templateKey": "request-handover",
+      "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-start-work",
+      "sourceRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "target": "/renovations/{renovationId}/start-work",
+      "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "templateKey": "request-start-work",
+      "title": "发起开工申请，开启一个有截止时间的履约窗口"
+    }
+  ],
+  "apiId": "default-api",
+  "contexts": [
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "60761307-7ffd-5309-b368-86b574eaf818",
+        "cac2a808-316a-5b13-a943-8b414b06b0f9"
+      ],
+      "id": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "kind": "channel",
+      "name": "定制装修磋商",
+      "notes": "合同前上下文：并发高、无需强一致；签约后单向触发核心履约，不回写渠道状态。",
+      "rootRefs": [
+        "cac2a808-316a-5b13-a943-8b414b06b0f9"
+      ],
+      "routePrefixes": [
+        "/houses"
+      ],
+      "routes": [
+        "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "route.propose.60761307-7ffd-5309-b368-86b574eaf818"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
+      "id": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "kind": "channel",
+      "name": "装修套餐选购",
+      "notes": "合同前上下文：并发高、无需强一致；签约后单向触发核心履约，不回写渠道状态。",
+      "rootRefs": [
+        "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
+      "routePrefixes": [
+        "/packages"
+      ],
+      "routes": [
+        "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [],
+      "id": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+      "kind": "domain",
+      "name": "房屋资料",
+      "notes": "领域上下文：管理持久化主体及标的物，可被多个业务上下文共享。",
+      "rootRefs": [
+        "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      ],
+      "routePrefixes": [
+        "/houses"
+      ],
+      "routes": [
+        "route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "119b560e-d346-59c0-9518-bb18f8922132",
+        "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "id": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "fulfillment",
+      "name": "家庭装修服务",
+      "notes": "合同上下文：拥有独立的履约账本，异常走补偿履约而非回滚。",
+      "rootRefs": [
+        "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "routePrefixes": [
+        "/houses",
+        "/packages",
+        "/renovations"
+      ],
+      "routes": [
+        "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+        "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "supplies": []
+    }
+  ],
+  "diagnostics": [],
+  "digests": {
+    "model": "sha256:a6a868354cd49162c77494cb7396c9c0d3f7bfe1b11d227d02cb2f73c21768e3"
+  },
+  "hypermedia": [],
+  "hypermediaFormat": "hal",
+  "journeys": [
+    {
+      "id": "step.route.confirm.119b560e-d346-59c0-9518-bb18f8922132.f04e157f-d101-52df-a9c2-512a3af90b15",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39.f04e157f-d101-52df-a9c2-512a3af90b15"
+      ],
+      "path": "/renovations/{renovationId}/start-work/confirmation",
+      "purpose": "confirm",
+      "roleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+      "routeId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132"
+    },
+    {
+      "id": "step.route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99.f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "method": "POST",
+      "nextPossibleSteps": [],
+      "path": "/renovations/{renovationId}/handover/confirmation",
+      "purpose": "confirm",
+      "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "routeId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99"
+    },
+    {
+      "id": "step.route.open.cac2a808-316a-5b13-a943-8b414b06b0f9.06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.propose.60761307-7ffd-5309-b368-86b574eaf818.add85db1-ef8e-5043-95e0-8f73932cdf00",
+        "step.route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/houses/{houseId}/design-briefs",
+      "purpose": "open",
+      "roleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+      "routeId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9"
+    },
+    {
+      "id": "step.route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e.f315701f-6c79-5701-aeaa-88e1ce972e56",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/packages",
+      "purpose": "propose",
+      "roleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
+      "routeId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+    },
+    {
+      "id": "step.route.propose.60761307-7ffd-5309-b368-86b574eaf818.add85db1-ef8e-5043-95e0-8f73932cdf00",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/houses/{houseId}/design-briefs/{briefId}/designs",
+      "purpose": "propose",
+      "roleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
+      "routeId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818"
+    },
+    {
+      "id": "step.route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013.f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "method": "POST",
+      "nextPossibleSteps": [],
+      "path": "/houses",
+      "purpose": "register",
+      "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "routeId": "route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+    },
+    {
+      "id": "step.route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39.f04e157f-d101-52df-a9c2-512a3af90b15",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/renovations/{renovationId}/handover",
+      "purpose": "request",
+      "roleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+      "routeId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+    },
+    {
+      "id": "step.route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb.f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.confirm.119b560e-d346-59c0-9518-bb18f8922132.f04e157f-d101-52df-a9c2-512a3af90b15"
+      ],
+      "path": "/renovations/{renovationId}/start-work",
+      "purpose": "request",
+      "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "routeId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+    },
+    {
+      "id": "step.route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935.f04e157f-d101-52df-a9c2-512a3af90b15",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/packages/{packageId}/renovations",
+      "purpose": "sign",
+      "roleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+      "routeId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "id": "step.route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935.f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/packages/{packageId}/renovations",
+      "purpose": "sign",
+      "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "routeId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "id": "step.route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935.f04e157f-d101-52df-a9c2-512a3af90b15",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
+      "purpose": "sign",
+      "roleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+      "routeId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "id": "step.route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935.f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
+      "purpose": "sign",
+      "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "routeId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "id": "step.route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935.f04e157f-d101-52df-a9c2-512a3af90b15",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/renovations",
+      "purpose": "sign",
+      "roleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+      "routeId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "id": "step.route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935.f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "method": "POST",
+      "nextPossibleSteps": [
+        "step.route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39.f04e157f-d101-52df-a9c2-512a3af90b15",
+        "step.route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb.f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "path": "/renovations",
+      "purpose": "sign",
+      "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "routeId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
+    }
+  ],
+  "limitations": [
+    "派生属性 expired_at、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ],
+  "links": [
+    {
+      "from": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "id": "link.signs.2a3e46fc-218f-5121-a7ee-1b61ccf06970.fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "signs",
+      "label": "签约装修服务合同",
+      "mode": "sync",
+      "to": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "viaRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "from": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "id": "link.signs.40767036-68bf-5239-9f63-6e1e6300cd07.fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "signs",
+      "label": "签约装修服务合同",
+      "mode": "sync",
+      "to": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "viaRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "from": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "id": "link.subject.2a3e46fc-218f-5121-a7ee-1b61ccf06970.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+      "kind": "subject",
+      "label": "关联房屋",
+      "mode": "reference",
+      "to": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+      "viaRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+    }
+  ],
+  "mode": "draft",
+  "modelId": "home-renovation",
+  "modelName": "家庭装修服务",
+  "modelVersion": "1.0.0",
+  "openapi": {
+    "components": {
+      "examples": {},
+      "schemas": {
+        "HALLink": {
+          "additionalProperties": false,
+          "properties": {
+            "deprecation": {
+              "type": "string"
+            },
+            "href": {
+              "type": "string"
+            },
+            "hreflang": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "profile": {
+              "type": "string"
+            },
+            "templated": {
+              "type": "boolean"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "href"
+          ],
+          "type": "object"
+        },
+        "HALLinks": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "properties": {
+            "curies": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "deprecation": {
+                    "type": "string"
+                  },
+                  "href": {
+                    "type": "string"
+                  },
+                  "hreflang": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "profile": {
+                    "type": "string"
+                  },
+                  "templated": {
+                    "enum": [
+                      true
+                    ],
+                    "type": "boolean"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "href",
+                  "templated",
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "self": {
+              "$ref": "#/components/schemas/HALLink"
+            }
+          },
+          "required": [
+            "self"
+          ],
+          "type": "object"
+        },
+        "confirmation_handover": {
+          "additionalProperties": false,
+          "description": "登记竣工验收确认",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                  "templated": true
+                }
+              },
+              "accepted_scope": "厨房与卫生间翻新",
+              "confirmed_at": "2026-04-20T12:00:00Z",
+              "id": "custom-design-accepted"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                  "templated": true
+                }
+              },
+              "accepted_scope": "客厅墙面翻新",
+              "confirmed_at": "2026-04-20T12:00:00Z",
+              "id": "direct-signing-accepted"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                  "templated": true
+                }
+              },
+              "accepted_scope": "整屋基础装修",
+              "confirmed_at": "2026-04-20T12:00:00Z",
+              "id": "standard-package-accepted"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "accepted_scope": {
+              "description": "验收通过的施工范围",
+              "type": "string"
+            },
+            "confirmed_at": {
+              "description": "确认时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "id": {
+              "description": "凭证编号",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "confirmed_at",
+            "accepted_scope",
+            "_links"
+          ],
+          "type": "object"
+        },
+        "confirmation_start-work": {
+          "additionalProperties": false,
+          "description": "登记开工确认",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                  "templated": true
+                }
+              },
+              "confirmed_at": "2026-04-04T09:00:00Z",
+              "crew_code": "crew-07",
+              "id": "custom-design-started"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                  "templated": true
+                }
+              },
+              "confirmed_at": "2026-04-04T09:00:00Z",
+              "crew_code": "crew-07",
+              "id": "direct-signing-started"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                  "templated": true
+                }
+              },
+              "confirmed_at": "2026-04-04T09:00:00Z",
+              "crew_code": "crew-07",
+              "id": "standard-package-started"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "confirmed_at": {
+              "description": "确认时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "crew_code": {
+              "description": "进场班组编号",
+              "type": "string"
+            },
+            "id": {
+              "description": "凭证编号",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "confirmed_at",
+            "crew_code",
+            "_links"
+          ],
+          "type": "object"
+        },
+        "contract_renovation": {
+          "additionalProperties": false,
+          "description": "接受装修方案提案并签署装修服务合同",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}",
+                  "templated": true
+                }
+              },
+              "design_brief_id": "custom-design-brief",
+              "id": "custom-design-sign",
+              "selected_offer_id": "custom-design-revised-design",
+              "signed_at": "2026-04-03T09:00:00Z",
+              "work_scope": "厨房与卫生间翻新"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "design_brief_id": {
+              "description": "定制征询编号",
+              "type": "string"
+            },
+            "id": {
+              "description": "凭证编号",
+              "type": "string"
+            },
+            "selected_offer_id": {
+              "description": "选定方案或套餐编号",
+              "type": "string"
+            },
+            "signed_at": {
+              "description": "签订时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "work_scope": {
+              "description": "约定施工范围",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "signed_at",
+            "work_scope",
+            "_links"
+          ],
+          "type": "object"
+        },
+        "proposal_design": {
+          "additionalProperties": false,
+          "description": "提交装修方案提案，回应装修方案征询",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-05T08:00:00Z",
+              "id": "custom-design-first-design",
+              "revision": 1,
+              "started_at": "2026-04-02T08:00:00Z",
+              "work_scope": "厨房翻新"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-05T16:00:00Z",
+              "id": "custom-design-revised-design",
+              "revision": 2,
+              "started_at": "2026-04-02T16:00:00Z",
+              "work_scope": "厨房与卫生间翻新"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "expired_at": {
+              "description": "截止时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "id": {
+              "description": "凭证编号",
+              "type": "string"
+            },
+            "revision": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                },
+                {
+                  "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                  "type": "string"
+                }
+              ],
+              "description": "方案轮次"
+            },
+            "started_at": {
+              "description": "发起时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "work_scope": {
+              "description": "约定施工范围",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "started_at",
+            "expired_at",
+            "revision",
+            "work_scope",
+            "_links"
+          ],
+          "type": "object"
+        },
+        "proposal_package": {
+          "additionalProperties": false,
+          "description": "提交装修服务套餐（模型未声明所属征询）",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/packages/{packageId}",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-08T09:00:00Z",
+              "id": "standard-package-offer",
+              "package_code": "standard-flat",
+              "started_at": "2026-04-01T09:00:00Z",
+              "work_scope": "整屋基础装修"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "expired_at": {
+              "description": "截止时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "id": {
+              "description": "凭证编号",
+              "type": "string"
+            },
+            "package_code": {
+              "description": "套餐编号",
+              "type": "string"
+            },
+            "started_at": {
+              "description": "发起时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "work_scope": {
+              "description": "约定施工范围",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "started_at",
+            "expired_at",
+            "package_code",
+            "work_scope",
+            "_links"
+          ],
+          "type": "object"
+        },
+        "request_handover": {
+          "additionalProperties": false,
+          "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/handover",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-21T08:00:00Z",
+              "id": "custom-design-handover",
+              "started_at": "2026-04-20T08:00:00Z"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/handover",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-21T08:00:00Z",
+              "id": "direct-signing-handover",
+              "started_at": "2026-04-20T08:00:00Z"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/handover",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-21T08:00:00Z",
+              "id": "standard-package-handover",
+              "started_at": "2026-04-20T08:00:00Z"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "expired_at": {
+              "description": "截止时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "id": {
+              "description": "凭证编号",
+              "type": "string"
+            },
+            "started_at": {
+              "description": "发起时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "started_at",
+            "expired_at",
+            "_links"
+          ],
+          "type": "object"
+        },
+        "request_start-work": {
+          "additionalProperties": false,
+          "description": "发起开工申请，开启一个有截止时间的履约窗口",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/start-work",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-05T08:00:00Z",
+              "id": "custom-design-start",
+              "started_at": "2026-04-04T08:00:00Z"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/start-work",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-05T08:00:00Z",
+              "id": "direct-signing-start",
+              "started_at": "2026-04-04T08:00:00Z"
+            },
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/renovations/{renovationId}/start-work",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-05T08:00:00Z",
+              "id": "standard-package-start",
+              "started_at": "2026-04-04T08:00:00Z"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "expired_at": {
+              "description": "截止时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "id": {
+              "description": "凭证编号",
+              "type": "string"
+            },
+            "started_at": {
+              "description": "发起时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "started_at",
+            "expired_at",
+            "_links"
+          ],
+          "type": "object"
+        },
+        "rfp_design-brief": {
+          "additionalProperties": false,
+          "description": "发起装修方案征询，向对方征询方案",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/houses/{houseId}/design-briefs/{briefId}",
+                  "templated": true
+                }
+              },
+              "expired_at": "2026-04-08T09:00:00Z",
+              "id": "custom-design-brief",
+              "started_at": "2026-04-01T09:00:00Z",
+              "work_scope": "厨房与卫生间翻新"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "expired_at": {
+              "description": "截止时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "id": {
+              "description": "凭证编号",
+              "type": "string"
+            },
+            "started_at": {
+              "description": "发起时间",
+              "format": "date-time",
+              "readOnly": true,
+              "type": "string"
+            },
+            "work_scope": {
+              "description": "约定施工范围",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "started_at",
+            "expired_at",
+            "work_scope",
+            "_links"
+          ],
+          "type": "object"
+        },
+        "thing_house": {
+          "additionalProperties": false,
+          "description": "建档房屋",
+          "examples": [
+            {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "self": {
+                  "href": "/houses/{houseId}",
+                  "templated": true
+                }
+              },
+              "address": "示例路 18 号",
+              "id": "house-18"
+            }
+          ],
+          "properties": {
+            "_links": {
+              "$ref": "#/components/schemas/HALLinks"
+            },
+            "address": {
+              "description": "房屋地址",
+              "type": "string"
+            },
+            "id": {
+              "description": "房屋编号",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "address",
+            "_links"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "info": {
+      "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文路径对应持久化主体与标的物聚合资源。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+      "title": "家庭装修服务",
+      "version": "1.0.0"
+    },
+    "openapi": "3.1.0",
+    "paths": {
+      "/houses": {
+        "post": {
+          "operationId": "registerThingHouse",
+          "parameters": [],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_register_thing_house_custom-design_register-house_1": {
+                    "summary": "custom-design#register-house",
+                    "value": {
+                      "address": "示例路 18 号",
+                      "id": "house-18"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "address": {
+                      "description": "房屋地址",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "房屋编号",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "address"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_register_thing_house_custom-design_register-house_1": {
+                      "summary": "custom-design#register-house",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/houses/{houseId}",
+                            "templated": true
+                          }
+                        },
+                        "address": "示例路 18 号",
+                        "id": "house-18"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/thing_house"
+                  }
+                }
+              },
+              "description": "建档房屋",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "建档房屋",
+          "tags": [
+            "flow:registration"
+          ]
+        }
+      },
+      "/houses/{houseId}/design-briefs": {
+        "post": {
+          "operationId": "openRfpDesignBrief",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "houseId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_open_rfp_design-brief_custom-design_brief_1": {
+                    "description": "委托设计方以示例路十八号已经登记的房屋为对象，向设计投标方发出《装修方案征询》，明确需要翻新厨房与卫生间。征询自发出起七天内有效。设计投标方接续提交布局提案，委托方可对照房屋和原征询核对提案范围，并比较后续修订。",
+                    "summary": "custom-design#brief",
+                    "value": {
+                      "id": "custom-design-brief",
+                      "work_scope": "厨房与卫生间翻新"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    },
+                    "work_scope": {
+                      "description": "约定施工范围",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "work_scope"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_open_rfp_design-brief_custom-design_brief_1": {
+                      "description": "委托设计方以示例路十八号已经登记的房屋为对象，向设计投标方发出《装修方案征询》，明确需要翻新厨房与卫生间。征询自发出起七天内有效。设计投标方接续提交布局提案，委托方可对照房屋和原征询核对提案范围，并比较后续修订。",
+                      "summary": "custom-design#brief",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:propose-design": {
+                            "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
+                            "templated": true
+                          },
+                          "ev:sign-renovation": {
+                            "href": "/renovations"
+                          },
+                          "self": {
+                            "href": "/houses/{houseId}/design-briefs/{briefId}",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-08T09:00:00Z",
+                        "id": "custom-design-brief",
+                        "started_at": "2026-04-01T09:00:00Z",
+                        "work_scope": "厨房与卫生间翻新"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/rfp_design-brief"
+                  }
+                }
+              },
+              "description": "发起装修方案征询，向对方征询方案",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "summary": "发起装修方案征询，向对方征询方案",
+          "tags": [
+            "flow:pre_contract"
+          ]
+        }
+      },
+      "/houses/{houseId}/design-briefs/{briefId}/designs": {
+        "post": {
+          "operationId": "proposeProposalDesign",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "houseId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "in": "path",
+              "name": "briefId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_propose_proposal_design_custom-design_first-design_1": {
+                    "description": "设计投标方回应《装修方案征询》，提交第一轮《装修方案提案》，列出的施工范围是厨房翻新。原征询同时包含卫生间，委托设计方可以据此核对这轮方案覆盖了哪些工作。该提案自提交起三天内有效，后续如有修订，仍可回到同一份征询比较。",
+                    "summary": "custom-design#first-design",
+                    "value": {
+                      "id": "custom-design-first-design",
+                      "revision": 1,
+                      "work_scope": "厨房翻新"
+                    }
+                  },
+                  "route_propose_proposal_design_custom-design_revised-design_2": {
+                    "description": "设计投标方依据原《装修方案征询》以及第一轮提案，向委托设计方提交第二轮《装修方案提案》，把施工范围修订为厨房与卫生间翻新。修订提案从提交起三天内有效。委托方若选用这一轮方案，可在签约时同时保留原征询和中选提案作为依据。",
+                    "summary": "custom-design#revised-design",
+                    "value": {
+                      "id": "custom-design-revised-design",
+                      "revision": 2,
+                      "work_scope": "厨房与卫生间翻新"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    },
+                    "revision": {
+                      "anyOf": [
+                        {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                          "type": "string"
+                        }
+                      ],
+                      "description": "方案轮次"
+                    },
+                    "work_scope": {
+                      "description": "约定施工范围",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "revision",
+                    "work_scope"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_propose_proposal_design_custom-design_first-design_1": {
+                      "description": "设计投标方回应《装修方案征询》，提交第一轮《装修方案提案》，列出的施工范围是厨房翻新。原征询同时包含卫生间，委托设计方可以据此核对这轮方案覆盖了哪些工作。该提案自提交起三天内有效，后续如有修订，仍可回到同一份征询比较。",
+                      "summary": "custom-design#first-design",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:sign-renovation": {
+                            "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-05T08:00:00Z",
+                        "id": "custom-design-first-design",
+                        "revision": 1,
+                        "started_at": "2026-04-02T08:00:00Z",
+                        "work_scope": "厨房翻新"
+                      }
+                    },
+                    "route_propose_proposal_design_custom-design_revised-design_2": {
+                      "description": "设计投标方依据原《装修方案征询》以及第一轮提案，向委托设计方提交第二轮《装修方案提案》，把施工范围修订为厨房与卫生间翻新。修订提案从提交起三天内有效。委托方若选用这一轮方案，可在签约时同时保留原征询和中选提案作为依据。",
+                      "summary": "custom-design#revised-design",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:sign-renovation": {
+                            "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-05T16:00:00Z",
+                        "id": "custom-design-revised-design",
+                        "revision": 2,
+                        "started_at": "2026-04-02T16:00:00Z",
+                        "work_scope": "厨房与卫生间翻新"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/proposal_design"
+                  }
+                }
+              },
+              "description": "提交装修方案提案，回应装修方案征询",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "提交装修方案提案，回应装修方案征询",
+          "tags": [
+            "flow:pre_contract"
+          ]
+        }
+      },
+      "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations": {
+        "post": {
+          "operationId": "sign-from-proposal.designContractRenovation",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "houseId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "in": "path",
+              "name": "briefId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "in": "path",
+              "name": "designId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
+                    "description": "业主选定第二轮设计，与装修服务商签署《装修服务合同》，约定施工范围为厨房与卫生间翻新。合同同时记录原《装修方案征询》和中选《装修方案提案》，双方可查明施工范围来自哪一轮。下一步由业主依合同提出开工，服务商据此安排进场。",
+                    "summary": "custom-design#sign",
+                    "value": {
+                      "design_brief_id": "custom-design-brief",
+                      "id": "custom-design-sign",
+                      "selected_offer_id": "custom-design-revised-design",
+                      "work_scope": "厨房与卫生间翻新"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "design_brief_id": {
+                      "description": "定制征询编号",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    },
+                    "selected_offer_id": {
+                      "description": "选定方案或套餐编号",
+                      "type": "string"
+                    },
+                    "work_scope": {
+                      "description": "约定施工范围",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "work_scope"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
+                      "description": "业主选定第二轮设计，与装修服务商签署《装修服务合同》，约定施工范围为厨房与卫生间翻新。合同同时记录原《装修方案征询》和中选《装修方案提案》，双方可查明施工范围来自哪一轮。下一步由业主依合同提出开工，服务商据此安排进场。",
+                      "summary": "custom-design#sign",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-handover": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          },
+                          "ev:request-start-work": {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}",
+                            "templated": true
+                          }
+                        },
+                        "design_brief_id": "custom-design-brief",
+                        "id": "custom-design-sign",
+                        "selected_offer_id": "custom-design-revised-design",
+                        "signed_at": "2026-04-03T09:00:00Z",
+                        "work_scope": "厨房与卫生间翻新"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/contract_renovation"
+                  }
+                }
+              },
+              "description": "接受装修方案提案并签署装修服务合同",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "接受装修方案提案并签署装修服务合同",
+          "tags": [
+            "flow:signing"
+          ]
+        }
+      },
+      "/packages": {
+        "post": {
+          "operationId": "proposeProposalPackage",
+          "parameters": [],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_propose_proposal_package_standard-package_offer_1": {
+                    "description": "套餐提供方向套餐意向方出具《装修服务套餐》，提出整屋基础装修的标准施工范围。这份套餐自发出起七天内有效，意向方可在有效期内核对标准内容并决定是否选用。若双方以套餐签约，可引用这份套餐凭据说明合同中的施工范围从何而来。",
+                    "summary": "standard-package#offer",
+                    "value": {
+                      "id": "standard-package-offer",
+                      "package_code": "standard-flat",
+                      "work_scope": "整屋基础装修"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    },
+                    "package_code": {
+                      "description": "套餐编号",
+                      "type": "string"
+                    },
+                    "work_scope": {
+                      "description": "约定施工范围",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "package_code",
+                    "work_scope"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_propose_proposal_package_standard-package_offer_1": {
+                      "description": "套餐提供方向套餐意向方出具《装修服务套餐》，提出整屋基础装修的标准施工范围。这份套餐自发出起七天内有效，意向方可在有效期内核对标准内容并决定是否选用。若双方以套餐签约，可引用这份套餐凭据说明合同中的施工范围从何而来。",
+                      "summary": "standard-package#offer",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:sign-renovation": {
+                            "href": "/packages/{packageId}/renovations",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/packages/{packageId}",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-08T09:00:00Z",
+                        "id": "standard-package-offer",
+                        "package_code": "standard-flat",
+                        "started_at": "2026-04-01T09:00:00Z",
+                        "work_scope": "整屋基础装修"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/proposal_package"
+                  }
+                }
+              },
+              "description": "提交装修服务套餐（模型未声明所属征询）",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "提交装修服务套餐（模型未声明所属征询）",
+          "tags": [
+            "flow:pre_contract"
+          ]
+        }
+      },
+      "/packages/{packageId}/renovations": {
+        "post": {
+          "operationId": "sign-from-proposal.packageContractRenovation",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "packageId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_sign-from-proposal_package_contract_renovation_standard-package_sign_1": {
+                    "description": "业主选定《装修服务套餐》，与装修服务商签署《装修服务合同》，确认本次施工为整屋基础装修。合同保留所选套餐的凭据，双方可把实际约定的施工范围与套餐内容核对。签署之后由业主按合同发出开工通知，服务商接续安排人员进场。",
+                    "summary": "standard-package#sign",
+                    "value": {
+                      "id": "standard-package-sign",
+                      "selected_offer_id": "standard-package-offer",
+                      "work_scope": "整屋基础装修"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "design_brief_id": {
+                      "description": "定制征询编号",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    },
+                    "selected_offer_id": {
+                      "description": "选定方案或套餐编号",
+                      "type": "string"
+                    },
+                    "work_scope": {
+                      "description": "约定施工范围",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "work_scope"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_sign-from-proposal_package_contract_renovation_standard-package_sign_1": {
+                      "description": "业主选定《装修服务套餐》，与装修服务商签署《装修服务合同》，确认本次施工为整屋基础装修。合同保留所选套餐的凭据，双方可把实际约定的施工范围与套餐内容核对。签署之后由业主按合同发出开工通知，服务商接续安排人员进场。",
+                      "summary": "standard-package#sign",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-handover": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          },
+                          "ev:request-start-work": {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}",
+                            "templated": true
+                          }
+                        },
+                        "id": "standard-package-sign",
+                        "selected_offer_id": "standard-package-offer",
+                        "signed_at": "2026-04-03T09:00:00Z",
+                        "work_scope": "整屋基础装修"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/contract_renovation"
+                  }
+                }
+              },
+              "description": "接受装修服务套餐并签署装修服务合同",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "接受装修服务套餐并签署装修服务合同",
+          "tags": [
+            "flow:signing"
+          ]
+        }
+      },
+      "/renovations": {
+        "post": {
+          "operationId": "signContractRenovation",
+          "parameters": [],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_sign_contract_renovation_direct-signing_sign_1": {
+                    "description": "业主与装修服务商按双方确定的施工范围直接签署《装修服务合同》，将客厅墙面翻新列为本次施工内容。合同为后续核对工作范围、安排进场和交付验收留下共同依据。下一步由业主发出《开工申请》，服务商接续安排施工班组进场。",
+                    "summary": "direct-signing#sign",
+                    "value": {
+                      "id": "direct-signing-sign",
+                      "work_scope": "客厅墙面翻新"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "design_brief_id": {
+                      "description": "定制征询编号",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    },
+                    "selected_offer_id": {
+                      "description": "选定方案或套餐编号",
+                      "type": "string"
+                    },
+                    "work_scope": {
+                      "description": "约定施工范围",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "work_scope"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_sign_contract_renovation_direct-signing_sign_1": {
+                      "description": "业主与装修服务商按双方确定的施工范围直接签署《装修服务合同》，将客厅墙面翻新列为本次施工内容。合同为后续核对工作范围、安排进场和交付验收留下共同依据。下一步由业主发出《开工申请》，服务商接续安排施工班组进场。",
+                      "summary": "direct-signing#sign",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-handover": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          },
+                          "ev:request-start-work": {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}",
+                            "templated": true
+                          }
+                        },
+                        "id": "direct-signing-sign",
+                        "signed_at": "2026-04-03T09:00:00Z",
+                        "work_scope": "客厅墙面翻新"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/contract_renovation"
+                  }
+                }
+              },
+              "description": "签署装修服务合同，双方权责自此成立",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "签署装修服务合同，双方权责自此成立",
+          "tags": [
+            "flow:signing"
+          ]
+        }
+      },
+      "/renovations/{renovationId}/handover": {
+        "post": {
+          "operationId": "requestRequestHandover",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "renovationId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_request_request_handover_custom-design_handover_1": {
+                    "description": "装修服务商根据《开工确认》对应的厨卫翻新工程向业主提交《竣工交付申请》，请业主现场核对厨房与卫生间的施工范围。申请自提交起二十四小时内有效。业主接续办理现场验收，并以《竣工验收确认》记录自己实际签收的范围和时间。",
+                    "summary": "custom-design#handover",
+                    "value": {
+                      "id": "custom-design-handover"
+                    }
+                  },
+                  "route_request_request_handover_direct-signing_handover_2": {
+                    "description": "装修服务商在已开工的客厅墙面翻新工程上向业主提交《竣工交付申请》，请业主按直签合同列明的施工范围检查工程。申请自提交起二十四小时内有效。接下来由业主核对现场并出具验收凭据，双方可据此区分提交交付与实际签收的时间。",
+                    "summary": "direct-signing#handover",
+                    "value": {
+                      "id": "direct-signing-handover"
+                    }
+                  },
+                  "route_request_request_handover_standard-package_handover_3": {
+                    "description": "装修服务商承接已经登记的开工事项，向业主提交《竣工交付申请》，请对方按《装修服务合同》核对整屋基础装修。申请自提出起二十四小时内有效。业主接续在现场检查约定的施工内容，并签发验收确认，记录实际验收范围和签收时点。",
+                    "summary": "standard-package#handover",
+                    "value": {
+                      "id": "standard-package-handover"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_request_request_handover_custom-design_handover_1": {
+                      "description": "装修服务商根据《开工确认》对应的厨卫翻新工程向业主提交《竣工交付申请》，请业主现场核对厨房与卫生间的施工范围。申请自提交起二十四小时内有效。业主接续办理现场验收，并以《竣工验收确认》记录自己实际签收的范围和时间。",
+                      "summary": "custom-design#handover",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-handover": {
+                            "href": "/renovations/{renovationId}/handover/confirmation",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-21T08:00:00Z",
+                        "id": "custom-design-handover",
+                        "started_at": "2026-04-20T08:00:00Z"
+                      }
+                    },
+                    "route_request_request_handover_direct-signing_handover_2": {
+                      "description": "装修服务商在已开工的客厅墙面翻新工程上向业主提交《竣工交付申请》，请业主按直签合同列明的施工范围检查工程。申请自提交起二十四小时内有效。接下来由业主核对现场并出具验收凭据，双方可据此区分提交交付与实际签收的时间。",
+                      "summary": "direct-signing#handover",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-handover": {
+                            "href": "/renovations/{renovationId}/handover/confirmation",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-21T08:00:00Z",
+                        "id": "direct-signing-handover",
+                        "started_at": "2026-04-20T08:00:00Z"
+                      }
+                    },
+                    "route_request_request_handover_standard-package_handover_3": {
+                      "description": "装修服务商承接已经登记的开工事项，向业主提交《竣工交付申请》，请对方按《装修服务合同》核对整屋基础装修。申请自提出起二十四小时内有效。业主接续在现场检查约定的施工内容，并签发验收确认，记录实际验收范围和签收时点。",
+                      "summary": "standard-package#handover",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-handover": {
+                            "href": "/renovations/{renovationId}/handover/confirmation",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-21T08:00:00Z",
+                        "id": "standard-package-handover",
+                        "started_at": "2026-04-20T08:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_handover"
+                  }
+                }
+              },
+              "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "发起竣工交付申请，开启一个有截止时间的履约窗口",
+          "tags": [
+            "flow:fulfillment"
+          ]
+        }
+      },
+      "/renovations/{renovationId}/handover/confirmation": {
+        "post": {
+          "operationId": "confirmConfirmationHandover",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "renovationId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_confirm_confirmation_handover_custom-design_accepted_1": {
+                    "description": "业主收到《竣工交付申请》后现场核对工程，向装修服务商签发《竣工验收确认》，记录签收的范围为厨房与卫生间翻新。双方可把验收记录与交付申请、装修合同及签约引用的第二轮提案对照，核对现场验收的是当初约定的那一项工程。",
+                    "summary": "custom-design#accepted",
+                    "value": {
+                      "accepted_scope": "厨房与卫生间翻新",
+                      "id": "custom-design-accepted"
+                    }
+                  },
+                  "route_confirm_confirmation_handover_direct-signing_accepted_2": {
+                    "description": "业主应《竣工交付申请》现场核对施工范围，向装修服务商签发《竣工验收确认》，记录客厅墙面翻新已经签收。这份确认把现场验收的范围和时点归入本次工程。双方复核时可对照直接签署的合同和对应的交付申请，查明实际完成验收的内容。",
+                    "summary": "direct-signing#accepted",
+                    "value": {
+                      "accepted_scope": "客厅墙面翻新",
+                      "id": "direct-signing-accepted"
+                    }
+                  },
+                  "route_confirm_confirmation_handover_standard-package_accepted_3": {
+                    "description": "业主依据《竣工交付申请》现场核对工程，向装修服务商签发《竣工验收确认》，将整屋基础装修登记为本次验收范围。双方可把这份回执与装修合同和中选套餐放在一起核对，从标准套餐的施工内容一路追溯到服务商实际提交并由业主签收的工程。",
+                    "summary": "standard-package#accepted",
+                    "value": {
+                      "accepted_scope": "整屋基础装修",
+                      "id": "standard-package-accepted"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "accepted_scope": {
+                      "description": "验收通过的施工范围",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "accepted_scope"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_confirm_confirmation_handover_custom-design_accepted_1": {
+                      "description": "业主收到《竣工交付申请》后现场核对工程，向装修服务商签发《竣工验收确认》，记录签收的范围为厨房与卫生间翻新。双方可把验收记录与交付申请、装修合同及签约引用的第二轮提案对照，核对现场验收的是当初约定的那一项工程。",
+                      "summary": "custom-design#accepted",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                            "templated": true
+                          }
+                        },
+                        "accepted_scope": "厨房与卫生间翻新",
+                        "confirmed_at": "2026-04-20T12:00:00Z",
+                        "id": "custom-design-accepted"
+                      }
+                    },
+                    "route_confirm_confirmation_handover_direct-signing_accepted_2": {
+                      "description": "业主应《竣工交付申请》现场核对施工范围，向装修服务商签发《竣工验收确认》，记录客厅墙面翻新已经签收。这份确认把现场验收的范围和时点归入本次工程。双方复核时可对照直接签署的合同和对应的交付申请，查明实际完成验收的内容。",
+                      "summary": "direct-signing#accepted",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                            "templated": true
+                          }
+                        },
+                        "accepted_scope": "客厅墙面翻新",
+                        "confirmed_at": "2026-04-20T12:00:00Z",
+                        "id": "direct-signing-accepted"
+                      }
+                    },
+                    "route_confirm_confirmation_handover_standard-package_accepted_3": {
+                      "description": "业主依据《竣工交付申请》现场核对工程，向装修服务商签发《竣工验收确认》，将整屋基础装修登记为本次验收范围。双方可把这份回执与装修合同和中选套餐放在一起核对，从标准套餐的施工内容一路追溯到服务商实际提交并由业主签收的工程。",
+                      "summary": "standard-package#accepted",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                            "templated": true
+                          }
+                        },
+                        "accepted_scope": "整屋基础装修",
+                        "confirmed_at": "2026-04-20T12:00:00Z",
+                        "id": "standard-package-accepted"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_handover"
+                  }
+                }
+              },
+              "description": "登记竣工验收确认",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "登记竣工验收确认",
+          "tags": [
+            "flow:fulfillment"
+          ]
+        }
+      },
+      "/renovations/{renovationId}/start-work": {
+        "post": {
+          "operationId": "requestRequestStartWork",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "renovationId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_request_request_start-work_custom-design_start_1": {
+                    "description": "业主凭约定厨卫翻新的《装修服务合同》向装修服务商发出《开工申请》，通知服务商按约进场。申请自发出起二十四小时内有效。装修服务商接续落实进场安排，并以《开工确认》登记实际到场的班组和时点，方便双方核对发出通知后何时开工。",
+                    "summary": "custom-design#start",
+                    "value": {
+                      "id": "custom-design-start"
+                    }
+                  },
+                  "route_request_request_start-work_direct-signing_start_2": {
+                    "description": "业主依据《装修服务合同》向装修服务商发出《开工申请》，通知服务商进场办理客厅墙面翻新。申请自发出起二十四小时内有效。装修服务商接续登记实际进场班组，并以《开工确认》向业主反馈进场情况，后续交付仍以该合同的施工范围为依据。",
+                    "summary": "direct-signing#start",
+                    "value": {
+                      "id": "direct-signing-start"
+                    }
+                  },
+                  "route_request_request_start-work_standard-package_start_3": {
+                    "description": "业主按引用整屋基础装修套餐的《装修服务合同》提交《开工申请》，通知装修服务商办理进场施工。申请自发出起二十四小时内有效。装修服务商在落实班组后以《开工确认》登记实际进场情况，双方可沿本次开工记录回查合同及所选套餐。",
+                    "summary": "standard-package#start",
+                    "value": {
+                      "id": "standard-package-start"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_request_request_start-work_custom-design_start_1": {
+                      "description": "业主凭约定厨卫翻新的《装修服务合同》向装修服务商发出《开工申请》，通知服务商按约进场。申请自发出起二十四小时内有效。装修服务商接续落实进场安排，并以《开工确认》登记实际到场的班组和时点，方便双方核对发出通知后何时开工。",
+                      "summary": "custom-design#start",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-start-work": {
+                            "href": "/renovations/{renovationId}/start-work/confirmation",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-05T08:00:00Z",
+                        "id": "custom-design-start",
+                        "started_at": "2026-04-04T08:00:00Z"
+                      }
+                    },
+                    "route_request_request_start-work_direct-signing_start_2": {
+                      "description": "业主依据《装修服务合同》向装修服务商发出《开工申请》，通知服务商进场办理客厅墙面翻新。申请自发出起二十四小时内有效。装修服务商接续登记实际进场班组，并以《开工确认》向业主反馈进场情况，后续交付仍以该合同的施工范围为依据。",
+                      "summary": "direct-signing#start",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-start-work": {
+                            "href": "/renovations/{renovationId}/start-work/confirmation",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-05T08:00:00Z",
+                        "id": "direct-signing-start",
+                        "started_at": "2026-04-04T08:00:00Z"
+                      }
+                    },
+                    "route_request_request_start-work_standard-package_start_3": {
+                      "description": "业主按引用整屋基础装修套餐的《装修服务合同》提交《开工申请》，通知装修服务商办理进场施工。申请自发出起二十四小时内有效。装修服务商在落实班组后以《开工确认》登记实际进场情况，双方可沿本次开工记录回查合同及所选套餐。",
+                      "summary": "standard-package#start",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-start-work": {
+                            "href": "/renovations/{renovationId}/start-work/confirmation",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/start-work",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-04-05T08:00:00Z",
+                        "id": "standard-package-start",
+                        "started_at": "2026-04-04T08:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_start-work"
+                  }
+                }
+              },
+              "description": "发起开工申请，开启一个有截止时间的履约窗口",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "发起开工申请，开启一个有截止时间的履约窗口",
+          "tags": [
+            "flow:fulfillment"
+          ]
+        }
+      },
+      "/renovations/{renovationId}/start-work/confirmation": {
+        "post": {
+          "operationId": "confirmConfirmationStartWork",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "renovationId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_confirm_confirmation_start-work_custom-design_started_1": {
+                    "description": "装修服务商响应业主的《开工申请》，向业主出具《开工确认》，登记进场时点和实际到场的施工班组。双方可用这张确认核对厨卫工程已经安排谁进场，施工范围仍以合同为准。待施工完毕，由装修服务商提交竣工交付申请，请业主验收。",
+                    "summary": "custom-design#started",
+                    "value": {
+                      "crew_code": "crew-07",
+                      "id": "custom-design-started"
+                    }
+                  },
+                  "route_confirm_confirmation_start-work_direct-signing_started_2": {
+                    "description": "装修服务商依业主发出的《开工申请》安排班组进场，并向业主签发《开工确认》，记录实际进场的班组和时间。业主可凭确认核对接洽的施工安排已落实到这项客厅墙面工程。装修服务商在完成施工后接续提交竣工交付申请，由业主现场核对。",
+                    "summary": "direct-signing#started",
+                    "value": {
+                      "crew_code": "crew-07",
+                      "id": "direct-signing-started"
+                    }
+                  },
+                  "route_confirm_confirmation_start-work_standard-package_started_3": {
+                    "description": "装修服务商收到《开工申请》后，向业主出具整屋基础装修的《开工确认》，登记本次实际进场班组和时间。该确认供双方核对进场是否已经落实，施工范围由选用套餐后签署的合同确定。工程完成后，服务商接续发起交付，请业主按约验收。",
+                    "summary": "standard-package#started",
+                    "value": {
+                      "crew_code": "crew-07",
+                      "id": "standard-package-started"
+                    }
+                  }
+                },
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "crew_code": {
+                      "description": "进场班组编号",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "凭证编号",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "crew_code"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_confirm_confirmation_start-work_custom-design_started_1": {
+                      "description": "装修服务商响应业主的《开工申请》，向业主出具《开工确认》，登记进场时点和实际到场的施工班组。双方可用这张确认核对厨卫工程已经安排谁进场，施工范围仍以合同为准。待施工完毕，由装修服务商提交竣工交付申请，请业主验收。",
+                      "summary": "custom-design#started",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-handover": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-04-04T09:00:00Z",
+                        "crew_code": "crew-07",
+                        "id": "custom-design-started"
+                      }
+                    },
+                    "route_confirm_confirmation_start-work_direct-signing_started_2": {
+                      "description": "装修服务商依业主发出的《开工申请》安排班组进场，并向业主签发《开工确认》，记录实际进场的班组和时间。业主可凭确认核对接洽的施工安排已落实到这项客厅墙面工程。装修服务商在完成施工后接续提交竣工交付申请，由业主现场核对。",
+                      "summary": "direct-signing#started",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-handover": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-04-04T09:00:00Z",
+                        "crew_code": "crew-07",
+                        "id": "direct-signing-started"
+                      }
+                    },
+                    "route_confirm_confirmation_start-work_standard-package_started_3": {
+                      "description": "装修服务商收到《开工申请》后，向业主出具整屋基础装修的《开工确认》，登记本次实际进场班组和时间。该确认供双方核对进场是否已经落实，施工范围由选用套餐后签署的合同确定。工程完成后，服务商接续发起交付，请业主按约验收。",
+                      "summary": "standard-package#started",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-handover": {
+                            "href": "/renovations/{renovationId}/handover",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-04-04T09:00:00Z",
+                        "crew_code": "crew-07",
+                        "id": "standard-package-started"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_start-work"
+                  }
+                }
+              },
+              "description": "登记开工确认",
+              "headers": {
+                "Location": {
+                  "description": "新凭证地址",
+                  "required": true,
+                  "schema": {
+                    "format": "uri-reference",
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "409": {
+              "description": "业务窗口已关闭或资源状态冲突"
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
+            }
+          },
+          "summary": "登记开工确认",
+          "tags": [
+            "flow:fulfillment"
+          ]
+        }
+      }
+    },
+    "tags": [
+      {
+        "description": "登记系统管理的主体与标的物。",
+        "name": "flow:registration",
+        "x-displayName": "领域资源建档"
+      },
+      {
+        "description": "发起征询与提交方案。",
+        "name": "flow:pre_contract",
+        "x-displayName": "签约前征询与提案"
+      },
+      {
+        "description": "签署契约，确立双方权责。",
+        "name": "flow:signing",
+        "x-displayName": "契约签署"
+      },
+      {
+        "description": "发起履约请求与登记确认凭证。",
+        "name": "flow:fulfillment",
+        "x-displayName": "正常履约"
+      }
+    ],
+    "x-tagGroups": [
+      {
+        "name": "正常业务流（Primary Flow）",
+        "tags": [
+          "flow:registration",
+          "flow:pre_contract",
+          "flow:signing",
+          "flow:fulfillment"
+        ]
+      }
+    ]
+  },
+  "routes": [
+    {
+      "allowedPartyRoleRefs": [
+        "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+      ],
+      "confirmationRef": null,
+      "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "contractRef": null,
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"168h\")",
+          "ruleRef": "rule.rfp.design-brief-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "rfp.design-brief",
+      "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "examples": [
+        {
+          "description": "委托设计方以示例路十八号已经登记的房屋为对象，向设计投标方发出《装修方案征询》，明确需要翻新厨房与卫生间。征询自发出起七天内有效。设计投标方接续提交布局提案，委托方可对照房屋和原征询核对提案范围，并比较后续修订。",
+          "expectedStatus": 201,
+          "label": "custom-design#brief",
+          "stepId": "brief",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-08T09:00:00Z",
+            "id": "custom-design-brief",
+            "started_at": "2026-04-01T09:00:00Z",
+            "work_scope": "厨房与卫生间翻新"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "id": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "itemPath": "/houses/{houseId}/design-briefs/{briefId}",
+      "method": "POST",
+      "namingId": "route.open.rfp.design-brief",
+      "operationId": "openRfpDesignBrief",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"168h\")",
+          "ruleRef": "rule.rfp.design-brief-deadline",
+          "valueType": "timestamp"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "parameterEntityRefs": {
+        "briefId": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "houseId": "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      },
+      "path": "/houses/{houseId}/design-briefs",
+      "purpose": "open",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "发起装修方案征询，向对方征询方案",
+          "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "status": 201
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "cac2a808-316a-5b13-a943-8b414b06b0f9"
+            }
+          },
+          "expression": "self.started_at + duration(\"168h\")",
+          "id": "rule.rfp.design-brief-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9"
+          }
+        }
+      ],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "发起装修方案征询，向对方征询方案"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "add85db1-ef8e-5043-95e0-8f73932cdf00"
+      ],
+      "confirmationRef": null,
+      "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "contractRef": null,
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"72h\")",
+          "ruleRef": "rule.proposal.design-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "proposal.design",
+      "entityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+      "examples": [
+        {
+          "description": "设计投标方回应《装修方案征询》，提交第一轮《装修方案提案》，列出的施工范围是厨房翻新。原征询同时包含卫生间，委托设计方可以据此核对这轮方案覆盖了哪些工作。该提案自提交起三天内有效，后续如有修订，仍可回到同一份征询比较。",
+          "expectedStatus": 201,
+          "label": "custom-design#first-design",
+          "stepId": "first-design",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-05T08:00:00Z",
+            "id": "custom-design-first-design",
+            "revision": 1,
+            "started_at": "2026-04-02T08:00:00Z",
+            "work_scope": "厨房翻新"
+          }
+        },
+        {
+          "description": "设计投标方依据原《装修方案征询》以及第一轮提案，向委托设计方提交第二轮《装修方案提案》，把施工范围修订为厨房与卫生间翻新。修订提案从提交起三天内有效。委托方若选用这一轮方案，可在签约时同时保留原征询和中选提案作为依据。",
+          "expectedStatus": 201,
+          "label": "custom-design#revised-design",
+          "stepId": "revised-design",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-05T16:00:00Z",
+            "id": "custom-design-revised-design",
+            "revision": 2,
+            "started_at": "2026-04-02T16:00:00Z",
+            "work_scope": "厨房与卫生间翻新"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "方案轮次",
+          "meaning": "方案轮次",
+          "name": "revision",
+          "reason": "caller",
+          "required": true,
+          "valueType": "int"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "id": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "itemPath": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+      "method": "POST",
+      "namingId": "route.propose.proposal.design",
+      "operationId": "proposeProposalDesign",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"72h\")",
+          "ruleRef": "rule.proposal.design-deadline",
+          "valueType": "timestamp"
+        },
+        {
+          "label": "方案轮次",
+          "meaning": "方案轮次",
+          "name": "revision",
+          "reason": "caller",
+          "required": true,
+          "valueType": "int"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "parameterEntityRefs": {
+        "briefId": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "designId": "60761307-7ffd-5309-b368-86b574eaf818",
+        "houseId": "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      },
+      "path": "/houses/{houseId}/design-briefs/{briefId}/designs",
+      "purpose": "propose",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "提交装修方案提案，回应装修方案征询",
+          "entityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "60761307-7ffd-5309-b368-86b574eaf818"
+            }
+          },
+          "expression": "self.started_at + duration(\"72h\")",
+          "id": "rule.proposal.design-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "60761307-7ffd-5309-b368-86b574eaf818"
+          }
+        }
+      ],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "提交装修方案提案，回应装修方案征询"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f315701f-6c79-5701-aeaa-88e1ce972e56"
+      ],
+      "confirmationRef": null,
+      "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "contractRef": null,
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"168h\")",
+          "ruleRef": "rule.proposal.package-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "proposal.package",
+      "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "examples": [
+        {
+          "description": "套餐提供方向套餐意向方出具《装修服务套餐》，提出整屋基础装修的标准施工范围。这份套餐自发出起七天内有效，意向方可在有效期内核对标准内容并决定是否选用。若双方以套餐签约，可引用这份套餐凭据说明合同中的施工范围从何而来。",
+          "expectedStatus": 201,
+          "label": "standard-package#offer",
+          "stepId": "offer",
+          "storyId": "standard-package",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-08T09:00:00Z",
+            "id": "standard-package-offer",
+            "package_code": "standard-flat",
+            "started_at": "2026-04-01T09:00:00Z",
+            "work_scope": "整屋基础装修"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "套餐编号",
+          "meaning": "套餐编号",
+          "name": "package_code",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "id": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "itemPath": "/packages/{packageId}",
+      "method": "POST",
+      "namingId": "route.propose.proposal.package",
+      "operationId": "proposeProposalPackage",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"168h\")",
+          "ruleRef": "rule.proposal.package-deadline",
+          "valueType": "timestamp"
+        },
+        {
+          "label": "套餐编号",
+          "meaning": "套餐编号",
+          "name": "package_code",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "parameterEntityRefs": {
+        "packageId": "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      },
+      "path": "/packages",
+      "purpose": "propose",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "提交装修服务套餐（模型未声明所属征询）",
+          "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+            }
+          },
+          "expression": "self.started_at + duration(\"168h\")",
+          "id": "rule.proposal.package-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+          }
+        }
+      ],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "提交装修服务套餐（模型未声明所属征询）"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "confirmationRef": null,
+      "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+      "contractRef": null,
+      "derived": [],
+      "entityKey": "thing.house",
+      "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+      "examples": [
+        {
+          "expectedStatus": 201,
+          "label": "custom-design#register-house",
+          "stepId": "register-house",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "address": "示例路 18 号",
+            "id": "house-18"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "房屋编号",
+          "meaning": "房屋编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "房屋地址",
+          "meaning": "房屋地址",
+          "name": "address",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "id": "route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+      "itemPath": "/houses/{houseId}",
+      "method": "POST",
+      "namingId": "route.register.thing.house",
+      "operationId": "registerThingHouse",
+      "outputFields": [
+        {
+          "label": "房屋编号",
+          "meaning": "房屋编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "房屋地址",
+          "meaning": "房屋地址",
+          "name": "address",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "parameterEntityRefs": {
+        "houseId": "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      },
+      "path": "/houses",
+      "purpose": "register",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "建档房屋",
+          "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [],
+      "shape": "collection",
+      "stamped": [],
+      "summary": "建档房屋"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "confirmationRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contractRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "derived": [],
+      "entityKey": "confirmation.handover",
+      "entityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+      "examples": [
+        {
+          "description": "业主收到《竣工交付申请》后现场核对工程，向装修服务商签发《竣工验收确认》，记录签收的范围为厨房与卫生间翻新。双方可把验收记录与交付申请、装修合同及签约引用的第二轮提案对照，核对现场验收的是当初约定的那一项工程。",
+          "expectedStatus": 201,
+          "label": "custom-design#accepted",
+          "stepId": "accepted",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "accepted_scope": "厨房与卫生间翻新",
+            "confirmed_at": "2026-04-20T12:00:00Z",
+            "id": "custom-design-accepted"
+          }
+        },
+        {
+          "description": "业主应《竣工交付申请》现场核对施工范围，向装修服务商签发《竣工验收确认》，记录客厅墙面翻新已经签收。这份确认把现场验收的范围和时点归入本次工程。双方复核时可对照直接签署的合同和对应的交付申请，查明实际完成验收的内容。",
+          "expectedStatus": 201,
+          "label": "direct-signing#accepted",
+          "stepId": "accepted",
+          "storyId": "direct-signing",
+          "storyKind": "primary",
+          "value": {
+            "accepted_scope": "客厅墙面翻新",
+            "confirmed_at": "2026-04-20T12:00:00Z",
+            "id": "direct-signing-accepted"
+          }
+        },
+        {
+          "description": "业主依据《竣工交付申请》现场核对工程，向装修服务商签发《竣工验收确认》，将整屋基础装修登记为本次验收范围。双方可把这份回执与装修合同和中选套餐放在一起核对，从标准套餐的施工内容一路追溯到服务商实际提交并由业主签收的工程。",
+          "expectedStatus": 201,
+          "label": "standard-package#accepted",
+          "stepId": "accepted",
+          "storyId": "standard-package",
+          "storyKind": "primary",
+          "value": {
+            "accepted_scope": "整屋基础装修",
+            "confirmed_at": "2026-04-20T12:00:00Z",
+            "id": "standard-package-accepted"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "验收通过的施工范围",
+          "meaning": "验收通过的施工范围",
+          "name": "accepted_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "id": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+      "itemPath": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+      "method": "POST",
+      "namingId": "route.confirm.confirmation.handover",
+      "operationId": "confirmConfirmationHandover",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "验收通过的施工范围",
+          "meaning": "验收通过的施工范围",
+          "name": "accepted_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
+      "parameterEntityRefs": {
+        "handoverId": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "renovationId": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      "path": "/renovations/{renovationId}/handover/confirmation",
+      "purpose": "confirm",
+      "requestRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "登记竣工验收确认",
+          "entityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "登记竣工验收确认"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f04e157f-d101-52df-a9c2-512a3af90b15"
+      ],
+      "confirmationRef": "119b560e-d346-59c0-9518-bb18f8922132",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contractRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "derived": [],
+      "entityKey": "confirmation.start-work",
+      "entityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+      "examples": [
+        {
+          "description": "装修服务商响应业主的《开工申请》，向业主出具《开工确认》，登记进场时点和实际到场的施工班组。双方可用这张确认核对厨卫工程已经安排谁进场，施工范围仍以合同为准。待施工完毕，由装修服务商提交竣工交付申请，请业主验收。",
+          "expectedStatus": 201,
+          "label": "custom-design#started",
+          "stepId": "started",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-04-04T09:00:00Z",
+            "crew_code": "crew-07",
+            "id": "custom-design-started"
+          }
+        },
+        {
+          "description": "装修服务商依业主发出的《开工申请》安排班组进场，并向业主签发《开工确认》，记录实际进场的班组和时间。业主可凭确认核对接洽的施工安排已落实到这项客厅墙面工程。装修服务商在完成施工后接续提交竣工交付申请，由业主现场核对。",
+          "expectedStatus": 201,
+          "label": "direct-signing#started",
+          "stepId": "started",
+          "storyId": "direct-signing",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-04-04T09:00:00Z",
+            "crew_code": "crew-07",
+            "id": "direct-signing-started"
+          }
+        },
+        {
+          "description": "装修服务商收到《开工申请》后，向业主出具整屋基础装修的《开工确认》，登记本次实际进场班组和时间。该确认供双方核对进场是否已经落实，施工范围由选用套餐后签署的合同确定。工程完成后，服务商接续发起交付，请业主按约验收。",
+          "expectedStatus": 201,
+          "label": "standard-package#started",
+          "stepId": "started",
+          "storyId": "standard-package",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-04-04T09:00:00Z",
+            "crew_code": "crew-07",
+            "id": "standard-package-started"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "进场班组编号",
+          "meaning": "进场班组编号",
+          "name": "crew_code",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "id": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+      "itemPath": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+      "method": "POST",
+      "namingId": "route.confirm.confirmation.start-work",
+      "operationId": "confirmConfirmationStartWork",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "进场班组编号",
+          "meaning": "进场班组编号",
+          "name": "crew_code",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "parameterEntityRefs": {
+        "renovationId": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "startWorkId": "119b560e-d346-59c0-9518-bb18f8922132"
+      },
+      "path": "/renovations/{renovationId}/start-work/confirmation",
+      "purpose": "confirm",
+      "requestRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "登记开工确认",
+          "entityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "登记开工确认"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f04e157f-d101-52df-a9c2-512a3af90b15"
+      ],
+      "confirmationRef": null,
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contractRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"24h\")",
+          "ruleRef": "rule.request.handover-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "request.handover",
+      "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "examples": [
+        {
+          "description": "装修服务商根据《开工确认》对应的厨卫翻新工程向业主提交《竣工交付申请》，请业主现场核对厨房与卫生间的施工范围。申请自提交起二十四小时内有效。业主接续办理现场验收，并以《竣工验收确认》记录自己实际签收的范围和时间。",
+          "expectedStatus": 201,
+          "label": "custom-design#handover",
+          "stepId": "handover",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-21T08:00:00Z",
+            "id": "custom-design-handover",
+            "started_at": "2026-04-20T08:00:00Z"
+          }
+        },
+        {
+          "description": "装修服务商在已开工的客厅墙面翻新工程上向业主提交《竣工交付申请》，请业主按直签合同列明的施工范围检查工程。申请自提交起二十四小时内有效。接下来由业主核对现场并出具验收凭据，双方可据此区分提交交付与实际签收的时间。",
+          "expectedStatus": 201,
+          "label": "direct-signing#handover",
+          "stepId": "handover",
+          "storyId": "direct-signing",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-21T08:00:00Z",
+            "id": "direct-signing-handover",
+            "started_at": "2026-04-20T08:00:00Z"
+          }
+        },
+        {
+          "description": "装修服务商承接已经登记的开工事项，向业主提交《竣工交付申请》，请对方按《装修服务合同》核对整屋基础装修。申请自提出起二十四小时内有效。业主接续在现场检查约定的施工内容，并签发验收确认，记录实际验收范围和签收时点。",
+          "expectedStatus": 201,
+          "label": "standard-package#handover",
+          "stepId": "handover",
+          "storyId": "standard-package",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-21T08:00:00Z",
+            "id": "standard-package-handover",
+            "started_at": "2026-04-20T08:00:00Z"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "id": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "itemPath": "/renovations/{renovationId}/handover",
+      "method": "POST",
+      "namingId": "route.request.request.handover",
+      "operationId": "requestRequestHandover",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"24h\")",
+          "ruleRef": "rule.request.handover-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "parameterEntityRefs": {
+        "renovationId": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      "path": "/renovations/{renovationId}/handover",
+      "purpose": "request",
+      "requestRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
+          "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+            }
+          },
+          "expression": "self.started_at + duration(\"24h\")",
+          "id": "rule.request.handover-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+          }
+        }
+      ],
+      "shape": "singleton",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f72b5106-993d-5bec-aab9-4de5ca177d48"
+      ],
+      "confirmationRef": null,
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contractRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"24h\")",
+          "ruleRef": "rule.request.start-work-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "request.start-work",
+      "entityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "examples": [
+        {
+          "description": "业主凭约定厨卫翻新的《装修服务合同》向装修服务商发出《开工申请》，通知服务商按约进场。申请自发出起二十四小时内有效。装修服务商接续落实进场安排，并以《开工确认》登记实际到场的班组和时点，方便双方核对发出通知后何时开工。",
+          "expectedStatus": 201,
+          "label": "custom-design#start",
+          "stepId": "start",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-05T08:00:00Z",
+            "id": "custom-design-start",
+            "started_at": "2026-04-04T08:00:00Z"
+          }
+        },
+        {
+          "description": "业主依据《装修服务合同》向装修服务商发出《开工申请》，通知服务商进场办理客厅墙面翻新。申请自发出起二十四小时内有效。装修服务商接续登记实际进场班组，并以《开工确认》向业主反馈进场情况，后续交付仍以该合同的施工范围为依据。",
+          "expectedStatus": 201,
+          "label": "direct-signing#start",
+          "stepId": "start",
+          "storyId": "direct-signing",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-05T08:00:00Z",
+            "id": "direct-signing-start",
+            "started_at": "2026-04-04T08:00:00Z"
+          }
+        },
+        {
+          "description": "业主按引用整屋基础装修套餐的《装修服务合同》提交《开工申请》，通知装修服务商办理进场施工。申请自发出起二十四小时内有效。装修服务商在落实班组后以《开工确认》登记实际进场情况，双方可沿本次开工记录回查合同及所选套餐。",
+          "expectedStatus": 201,
+          "label": "standard-package#start",
+          "stepId": "start",
+          "storyId": "standard-package",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-04-05T08:00:00Z",
+            "id": "standard-package-start",
+            "started_at": "2026-04-04T08:00:00Z"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "id": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "itemPath": "/renovations/{renovationId}/start-work",
+      "method": "POST",
+      "namingId": "route.request.request.start-work",
+      "operationId": "requestRequestStartWork",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"24h\")",
+          "ruleRef": "rule.request.start-work-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "parameterEntityRefs": {
+        "renovationId": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      "path": "/renovations/{renovationId}/start-work",
+      "purpose": "request",
+      "requestRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "发起开工申请，开启一个有截止时间的履约窗口",
+          "entityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+            }
+          },
+          "expression": "self.started_at + duration(\"24h\")",
+          "id": "rule.request.start-work-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+          }
+        }
+      ],
+      "shape": "singleton",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "发起开工申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f72b5106-993d-5bec-aab9-4de5ca177d48",
+        "f04e157f-d101-52df-a9c2-512a3af90b15"
+      ],
+      "confirmationRef": null,
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contractRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "derived": [],
+      "entityKey": "contract.renovation",
+      "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "examples": [
+        {
+          "description": "业主选定第二轮设计，与装修服务商签署《装修服务合同》，约定施工范围为厨房与卫生间翻新。合同同时记录原《装修方案征询》和中选《装修方案提案》，双方可查明施工范围来自哪一轮。下一步由业主依合同提出开工，服务商据此安排进场。",
+          "expectedStatus": 201,
+          "label": "custom-design#sign",
+          "stepId": "sign",
+          "storyId": "custom-design",
+          "storyKind": "primary",
+          "value": {
+            "design_brief_id": "custom-design-brief",
+            "id": "custom-design-sign",
+            "selected_offer_id": "custom-design-revised-design",
+            "signed_at": "2026-04-03T09:00:00Z",
+            "work_scope": "厨房与卫生间翻新"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        },
+        {
+          "label": "定制征询编号",
+          "meaning": "定制征询编号",
+          "name": "design_brief_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        },
+        {
+          "label": "选定方案或套餐编号",
+          "meaning": "选定方案或套餐编号",
+          "name": "selected_offer_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        }
+      ],
+      "id": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "itemPath": "/renovations/{renovationId}",
+      "method": "POST",
+      "namingId": "route.sign-from-proposal.design.contract.renovation",
+      "operationId": "sign-from-proposal.designContractRenovation",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "签订时间",
+          "meaning": "签订时间",
+          "name": "signed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        },
+        {
+          "label": "定制征询编号",
+          "meaning": "定制征询编号",
+          "name": "design_brief_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        },
+        {
+          "label": "选定方案或套餐编号",
+          "meaning": "选定方案或套餐编号",
+          "name": "selected_offer_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        }
+      ],
+      "parameterEntityRefs": {
+        "briefId": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "designId": "60761307-7ffd-5309-b368-86b574eaf818",
+        "houseId": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "renovationId": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      "path": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
+      "purpose": "sign",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "接受装修方案提案并签署装修服务合同",
+          "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "签订时间",
+          "meaning": "签订时间",
+          "name": "signed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "接受装修方案提案并签署装修服务合同"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f72b5106-993d-5bec-aab9-4de5ca177d48",
+        "f04e157f-d101-52df-a9c2-512a3af90b15"
+      ],
+      "confirmationRef": null,
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contractRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "derived": [],
+      "entityKey": "contract.renovation",
+      "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "examples": [
+        {
+          "description": "业主选定《装修服务套餐》，与装修服务商签署《装修服务合同》，确认本次施工为整屋基础装修。合同保留所选套餐的凭据，双方可把实际约定的施工范围与套餐内容核对。签署之后由业主按合同发出开工通知，服务商接续安排人员进场。",
+          "expectedStatus": 201,
+          "label": "standard-package#sign",
+          "stepId": "sign",
+          "storyId": "standard-package",
+          "storyKind": "primary",
+          "value": {
+            "id": "standard-package-sign",
+            "selected_offer_id": "standard-package-offer",
+            "signed_at": "2026-04-03T09:00:00Z",
+            "work_scope": "整屋基础装修"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        },
+        {
+          "label": "定制征询编号",
+          "meaning": "定制征询编号",
+          "name": "design_brief_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        },
+        {
+          "label": "选定方案或套餐编号",
+          "meaning": "选定方案或套餐编号",
+          "name": "selected_offer_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        }
+      ],
+      "id": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "itemPath": "/renovations/{renovationId}",
+      "method": "POST",
+      "namingId": "route.sign-from-proposal.package.contract.renovation",
+      "operationId": "sign-from-proposal.packageContractRenovation",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "签订时间",
+          "meaning": "签订时间",
+          "name": "signed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        },
+        {
+          "label": "定制征询编号",
+          "meaning": "定制征询编号",
+          "name": "design_brief_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        },
+        {
+          "label": "选定方案或套餐编号",
+          "meaning": "选定方案或套餐编号",
+          "name": "selected_offer_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        }
+      ],
+      "parameterEntityRefs": {
+        "packageId": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "renovationId": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      "path": "/packages/{packageId}/renovations",
+      "purpose": "sign",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "接受装修服务套餐并签署装修服务合同",
+          "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "签订时间",
+          "meaning": "签订时间",
+          "name": "signed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "接受装修服务套餐并签署装修服务合同"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "f72b5106-993d-5bec-aab9-4de5ca177d48",
+        "f04e157f-d101-52df-a9c2-512a3af90b15"
+      ],
+      "confirmationRef": null,
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contractRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "derived": [],
+      "entityKey": "contract.renovation",
+      "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "examples": [
+        {
+          "description": "业主与装修服务商按双方确定的施工范围直接签署《装修服务合同》，将客厅墙面翻新列为本次施工内容。合同为后续核对工作范围、安排进场和交付验收留下共同依据。下一步由业主发出《开工申请》，服务商接续安排施工班组进场。",
+          "expectedStatus": 201,
+          "label": "direct-signing#sign",
+          "stepId": "sign",
+          "storyId": "direct-signing",
+          "storyKind": "primary",
+          "value": {
+            "id": "direct-signing-sign",
+            "signed_at": "2026-04-03T09:00:00Z",
+            "work_scope": "客厅墙面翻新"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        },
+        {
+          "label": "定制征询编号",
+          "meaning": "定制征询编号",
+          "name": "design_brief_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        },
+        {
+          "label": "选定方案或套餐编号",
+          "meaning": "选定方案或套餐编号",
+          "name": "selected_offer_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        }
+      ],
+      "id": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "itemPath": "/renovations/{renovationId}",
+      "method": "POST",
+      "namingId": "route.sign.contract.renovation",
+      "operationId": "signContractRenovation",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "签订时间",
+          "meaning": "签订时间",
+          "name": "signed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "约定施工范围",
+          "meaning": "约定施工范围",
+          "name": "work_scope",
+          "reason": "caller",
+          "required": true,
+          "valueType": "string"
+        },
+        {
+          "label": "定制征询编号",
+          "meaning": "定制征询编号",
+          "name": "design_brief_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        },
+        {
+          "label": "选定方案或套餐编号",
+          "meaning": "选定方案或套餐编号",
+          "name": "selected_offer_id",
+          "reason": "caller",
+          "required": false,
+          "valueType": "id"
+        }
+      ],
+      "parameterEntityRefs": {
+        "renovationId": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      "path": "/renovations",
+      "purpose": "sign",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "签署装修服务合同，双方权责自此成立",
+          "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "status": 201
+        },
+        {
+          "description": "业务窗口已关闭或资源状态冲突",
+          "status": 409
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
+        }
+      ],
+      "rules": [],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "签订时间",
+          "meaning": "签订时间",
+          "name": "signed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "签署装修服务合同，双方权责自此成立"
+    }
+  ],
+  "schemaVersion": "11.0"
+}
