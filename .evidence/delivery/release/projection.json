@@ -1139,6 +1139,15 @@
               "description": "凭证编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1225,6 +1234,15 @@
             },
             "id": {
               "description": "凭证编号",
+              "type": "string"
+            },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
               "type": "string"
             },
             "started_at": {
@@ -2994,6 +3012,15 @@
       "itemPath": "/houses/{houseId}/design-briefs/{briefId}",
       "method": "POST",
       "namingId": "route.open.rfp.design-brief",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.rfp.design-brief-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "openRfpDesignBrief",
       "outputFields": [
         {
@@ -3063,6 +3090,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3160,6 +3188,15 @@
       "itemPath": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
       "method": "POST",
       "namingId": "route.propose.proposal.design",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.proposal.design-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "proposeProposalDesign",
       "outputFields": [
         {
@@ -3246,6 +3283,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3328,6 +3366,15 @@
       "itemPath": "/packages/{packageId}",
       "method": "POST",
       "namingId": "route.propose.proposal.package",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.proposal.package-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "proposeProposalPackage",
       "outputFields": [
         {
@@ -3412,6 +3459,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3471,6 +3519,13 @@
       "itemPath": "/houses/{houseId}",
       "method": "POST",
       "namingId": "route.register.thing.house",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "registerThingHouse",
       "outputFields": [
         {
@@ -3513,6 +3568,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [],
       "summary": "建档房屋"
@@ -3591,6 +3647,13 @@
       "itemPath": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.handover",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationHandover",
       "outputFields": [
         {
@@ -3642,6 +3705,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3729,6 +3793,13 @@
       "itemPath": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.start-work",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationStartWork",
       "outputFields": [
         {
@@ -3780,6 +3851,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3870,6 +3942,15 @@
       "itemPath": "/renovations/{renovationId}/handover",
       "method": "POST",
       "namingId": "route.request.request.handover",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.handover-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestHandover",
       "outputFields": [
         {
@@ -3938,6 +4019,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -4028,6 +4110,15 @@
       "itemPath": "/renovations/{renovationId}/start-work",
       "method": "POST",
       "namingId": "route.request.request.start-work",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.start-work-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestStartWork",
       "outputFields": [
         {
@@ -4096,6 +4187,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -4176,6 +4268,13 @@
       "itemPath": "/renovations/{renovationId}",
       "method": "POST",
       "namingId": "route.sign-from-proposal.design.contract.renovation",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "sign-from-proposal.designContractRenovation",
       "outputFields": [
         {
@@ -4245,6 +4344,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4324,6 +4424,13 @@
       "itemPath": "/renovations/{renovationId}",
       "method": "POST",
       "namingId": "route.sign-from-proposal.package.contract.renovation",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "sign-from-proposal.packageContractRenovation",
       "outputFields": [
         {
@@ -4391,6 +4498,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4469,6 +4577,13 @@
       "itemPath": "/renovations/{renovationId}",
       "method": "POST",
       "namingId": "route.sign.contract.renovation",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "signContractRenovation",
       "outputFields": [
         {
@@ -4535,6 +4650,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {

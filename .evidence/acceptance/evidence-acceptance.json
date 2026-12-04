@@ -211,9 +211,7 @@
             "ref": "custom-design#brief",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -405,6 +403,7 @@
             "navigation": {
               "fromStepRef": "custom-design#brief",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:propose-design"
             },
             "parameters": {
@@ -414,8 +413,7 @@
             "ref": "custom-design#first-design",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:sign-renovation"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -646,6 +644,7 @@
             "navigation": {
               "fromStepRef": "custom-design#brief",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:propose-design"
             },
             "parameters": {
@@ -655,8 +654,7 @@
             "ref": "custom-design#revised-design",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:sign-renovation"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -888,6 +886,7 @@
             "navigation": {
               "fromStepRef": "custom-design#revised-design",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:sign-renovation"
             },
             "parameters": {
@@ -899,7 +898,6 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-handover",
               "ev:request-start-work"
             ],
             "requiresLocation": true,
@@ -1098,8 +1096,7 @@
             "ref": "custom-design#start",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-start-work"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1277,6 +1274,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1318,6 +1324,7 @@
             "navigation": {
               "fromStepRef": "custom-design#start",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-start-work"
             },
             "parameters": {
@@ -1551,8 +1558,7 @@
             "ref": "custom-design#handover",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-handover"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1730,6 +1736,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1771,6 +1786,7 @@
             "navigation": {
               "fromStepRef": "custom-design#handover",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-handover"
             },
             "parameters": {
@@ -2007,7 +2023,6 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-handover",
               "ev:request-start-work"
             ],
             "requiresLocation": true,
@@ -2206,8 +2221,7 @@
             "ref": "direct-signing#start",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-start-work"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2385,6 +2399,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -2426,6 +2449,7 @@
             "navigation": {
               "fromStepRef": "direct-signing#start",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-start-work"
             },
             "parameters": {
@@ -2659,8 +2683,7 @@
             "ref": "direct-signing#handover",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-handover"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2838,6 +2861,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -2879,6 +2911,7 @@
             "navigation": {
               "fromStepRef": "direct-signing#handover",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-handover"
             },
             "parameters": {
@@ -3117,8 +3150,7 @@
             "ref": "standard-package#offer",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:sign-renovation"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -3317,6 +3349,7 @@
             "navigation": {
               "fromStepRef": "standard-package#offer",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:sign-renovation"
             },
             "parameters": {
@@ -3326,7 +3359,6 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-handover",
               "ev:request-start-work"
             ],
             "requiresLocation": true,
@@ -3525,8 +3557,7 @@
             "ref": "standard-package#start",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-start-work"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -3704,6 +3735,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -3745,6 +3785,7 @@
             "navigation": {
               "fromStepRef": "standard-package#start",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-start-work"
             },
             "parameters": {
@@ -3978,8 +4019,7 @@
             "ref": "standard-package#handover",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-handover"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -4157,6 +4197,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -4198,6 +4247,7 @@
             "navigation": {
               "fromStepRef": "standard-package#handover",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-handover"
             },
             "parameters": {

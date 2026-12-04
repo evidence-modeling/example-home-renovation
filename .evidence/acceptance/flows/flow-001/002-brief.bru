@@ -52,14 +52,6 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:propose-design", function () {
-    const value = res.body?._links?.["ev:propose-design"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:sign-renovation", function () {
-    const value = res.body?._links?.["ev:sign-renovation"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");
   });

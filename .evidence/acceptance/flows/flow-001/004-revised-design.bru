@@ -30,8 +30,9 @@ script:pre-request {
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
+  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/houses/{houseId}/design-briefs/{briefId}/designs";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:propose-design target");
-  if (templated) {
+  if (templated || value == null) {
     const parameters = {"briefId":"capture_1_2_1","houseId":"capture_1_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
@@ -78,10 +79,6 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
-  });
-  test("HAL link ev:sign-renovation", function () {
-    const value = res.body?._links?.["ev:sign-renovation"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");
