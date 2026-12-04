@@ -14,6 +14,10 @@
 
 `custom-design` 先登记房屋，从 `/houses/{houseId}/design-briefs` 发起定制征询，再使用第二轮设计的响应编号填写签约路径中的 `designId`。三种签署入口都返回指向 `/renovations/{renovationId}` 的 `201 Location`，后续开工和验收都在这份合同下办理。
 
+## 产物流转与探索入口
+
+- [完整故事报告](.evidence/stories/story.md) · [OpenAPI 3.1 契约](.evidence/delivery/release/openapi.json) · [HTTP 验收套件](.evidence/acceptance/evidence-acceptance.json)
+
 ## 运行案例
 
 先在仓库根目录完成 `pnpm install` 和 `pnpm nx build cli`，然后执行以下三条命令。
@@ -26,4 +30,4 @@ pnpm evidence export --workspace examples/home-renovation --verify
 
 ## 在桌面端体验
 
-打开 `examples/home-renovation`，按 `Cmd/Ctrl+3` 进入业务流。播放 `custom-design`，定位第二轮设计的确认。切换 `standard-package` 与 `direct-signing` 对照签约入口，再选交付申请讨论未通过验收的分支。 卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
+打开 `examples/home-renovation`，按 `Cmd/Ctrl+3` 进入业务流。播放 `custom-design`，定位第二轮设计的确认。切换 `standard-package` 与 `direct-signing` 对照签约入口，再选交付申请讨论未通过验收的分支。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
