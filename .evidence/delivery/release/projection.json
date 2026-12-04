@@ -372,7 +372,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:235698f9e6fe03c9467ca641fb7afa125822305c4fd3da730897f149946a11b3"
+    "model": "sha256:752b48d5d32f5adcdc44c2601059ecc439b46e7cbbd5d4173bdc1af16ede7703"
   },
   "hypermedia": [],
   "hypermediaFormat": "hal",
@@ -1463,7 +1463,7 @@
               "application/json": {
                 "examples": {
                   "route_open_rfp_design-brief_custom-design_brief_1": {
-                    "description": "委托设计方向设计投标方发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
+                    "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
                     "summary": "custom-design#brief",
                     "value": {
                       "id": "custom-design-brief",
@@ -1499,7 +1499,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_open_rfp_design-brief_custom-design_brief_1": {
-                      "description": "委托设计方向设计投标方发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
+                      "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
                       "summary": "custom-design#brief",
                       "value": {
                         "_links": {
@@ -1760,7 +1760,7 @@
               "application/json": {
                 "examples": {
                   "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
-                    "description": "业主与装修服务商依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
+                    "description": "业主（委托家庭）与装修服务商（装修工作室）依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
                     "summary": "custom-design#sign",
                     "value": {
                       "design_brief_id": "custom-design-brief",
@@ -1806,7 +1806,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
-                      "description": "业主与装修服务商依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
+                      "description": "业主（委托家庭）与装修服务商（装修工作室）依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
                       "summary": "custom-design#sign",
                       "value": {
                         "_links": {
@@ -1877,7 +1877,7 @@
               "application/json": {
                 "examples": {
                   "route_propose_proposal_package_standard-package_offer_1": {
-                    "description": "套餐提供方向套餐意向方提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
+                    "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
                     "summary": "standard-package#offer",
                     "value": {
                       "id": "standard-package-offer",
@@ -1919,7 +1919,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_propose_proposal_package_standard-package_offer_1": {
-                      "description": "套餐提供方向套餐意向方提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
+                      "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
                       "summary": "standard-package#offer",
                       "value": {
                         "_links": {
@@ -1995,7 +1995,7 @@
               "application/json": {
                 "examples": {
                   "route_sign-from-proposal_package_contract_renovation_standard-package_sign_1": {
-                    "description": "业主与装修服务商按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
+                    "description": "业主（委托家庭）与装修服务商（装修工作室）按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
                     "summary": "standard-package#sign",
                     "value": {
                       "id": "standard-package-sign",
@@ -2040,7 +2040,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_sign-from-proposal_package_contract_renovation_standard-package_sign_1": {
-                      "description": "业主与装修服务商按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
+                      "description": "业主（委托家庭）与装修服务商（装修工作室）按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
                       "summary": "standard-package#sign",
                       "value": {
                         "_links": {
@@ -2110,7 +2110,7 @@
               "application/json": {
                 "examples": {
                   "route_sign_contract_renovation_direct-signing_sign_1": {
-                    "description": "业主与装修服务商直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
+                    "description": "业主（委托家庭）与装修服务商（装修工作室）直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
                     "summary": "direct-signing#sign",
                     "value": {
                       "id": "direct-signing-sign",
@@ -2154,7 +2154,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_sign_contract_renovation_direct-signing_sign_1": {
-                      "description": "业主与装修服务商直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
+                      "description": "业主（委托家庭）与装修服务商（装修工作室）直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
                       "summary": "direct-signing#sign",
                       "value": {
                         "_links": {
@@ -2957,7 +2957,7 @@
       "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
       "examples": [
         {
-          "description": "委托设计方向设计投标方发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
+          "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
           "expectedStatus": 201,
           "label": "custom-design#brief",
           "stepId": "brief",
@@ -3282,7 +3282,7 @@
       "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
       "examples": [
         {
-          "description": "套餐提供方向套餐意向方提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
+          "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
           "expectedStatus": 201,
           "label": "standard-package#offer",
           "stepId": "offer",
@@ -4122,7 +4122,7 @@
       "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
       "examples": [
         {
-          "description": "业主与装修服务商依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
+          "description": "业主（委托家庭）与装修服务商（装修工作室）依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
           "expectedStatus": 201,
           "label": "custom-design#sign",
           "stepId": "sign",
@@ -4271,7 +4271,7 @@
       "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
       "examples": [
         {
-          "description": "业主与装修服务商按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
+          "description": "业主（委托家庭）与装修服务商（装修工作室）按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
           "expectedStatus": 201,
           "label": "standard-package#sign",
           "stepId": "sign",
@@ -4417,7 +4417,7 @@
       "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
       "examples": [
         {
-          "description": "业主与装修服务商直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
+          "description": "业主（委托家庭）与装修服务商（装修工作室）直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
           "expectedStatus": 201,
           "label": "direct-signing#sign",
           "stepId": "sign",

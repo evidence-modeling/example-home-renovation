@@ -551,7 +551,7 @@
             "application/json": {
               "examples": {
                 "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
-                  "description": "业主与装修服务商依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
+                  "description": "业主（委托家庭）与装修服务商（装修工作室）依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
                   "summary": "custom-design#sign",
                   "value": {
                     "design_brief_id": "custom-design-brief",
@@ -597,7 +597,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
-                    "description": "业主与装修服务商依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
+                    "description": "业主（委托家庭）与装修服务商（装修工作室）依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
                     "summary": "custom-design#sign",
                     "value": {
                       "_links": {
@@ -677,7 +677,7 @@
             "application/json": {
               "examples": {
                 "route_sign-from-proposal_package_contract_renovation_standard-package_sign_1": {
-                  "description": "业主与装修服务商按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
+                  "description": "业主（委托家庭）与装修服务商（装修工作室）按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
                   "summary": "standard-package#sign",
                   "value": {
                     "id": "standard-package-sign",
@@ -722,7 +722,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign-from-proposal_package_contract_renovation_standard-package_sign_1": {
-                    "description": "业主与装修服务商按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
+                    "description": "业主（委托家庭）与装修服务商（装修工作室）按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
                     "summary": "standard-package#sign",
                     "value": {
                       "_links": {
@@ -792,7 +792,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_renovation_direct-signing_sign_1": {
-                  "description": "业主与装修服务商直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
+                  "description": "业主（委托家庭）与装修服务商（装修工作室）直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
                   "summary": "direct-signing#sign",
                   "value": {
                     "id": "direct-signing-sign",
@@ -836,7 +836,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_renovation_direct-signing_sign_1": {
-                    "description": "业主与装修服务商直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
+                    "description": "业主（委托家庭）与装修服务商（装修工作室）直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
                     "summary": "direct-signing#sign",
                     "value": {
                       "_links": {

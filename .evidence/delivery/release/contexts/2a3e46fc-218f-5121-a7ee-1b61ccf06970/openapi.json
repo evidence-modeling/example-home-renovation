@@ -279,7 +279,7 @@
             "application/json": {
               "examples": {
                 "route_open_rfp_design-brief_custom-design_brief_1": {
-                  "description": "委托设计方向设计投标方发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
+                  "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
                   "summary": "custom-design#brief",
                   "value": {
                     "id": "custom-design-brief",
@@ -315,7 +315,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_open_rfp_design-brief_custom-design_brief_1": {
-                    "description": "委托设计方向设计投标方发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
+                    "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
                     "summary": "custom-design#brief",
                     "value": {
                       "_links": {

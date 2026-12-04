@@ -182,7 +182,7 @@
             "application/json": {
               "examples": {
                 "route_propose_proposal_package_standard-package_offer_1": {
-                  "description": "套餐提供方向套餐意向方提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
+                  "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
                   "summary": "standard-package#offer",
                   "value": {
                     "id": "standard-package-offer",
@@ -224,7 +224,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_propose_proposal_package_standard-package_offer_1": {
-                    "description": "套餐提供方向套餐意向方提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
+                    "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
                     "summary": "standard-package#offer",
                     "value": {
                       "_links": {
