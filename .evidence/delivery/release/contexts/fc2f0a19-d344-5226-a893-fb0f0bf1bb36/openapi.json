@@ -551,7 +551,7 @@
             "application/json": {
               "examples": {
                 "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
-                  "description": "业主选定第二轮设计，与装修服务商签署《装修服务合同》，约定施工范围为厨房与卫生间翻新。合同同时记录原《装修方案征询》和中选《装修方案提案》，双方可查明施工范围来自哪一轮。下一步由业主依合同提出开工，服务商据此安排进场。",
+                  "description": "业主与装修服务商依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
                   "summary": "custom-design#sign",
                   "value": {
                     "design_brief_id": "custom-design-brief",
@@ -597,7 +597,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
-                    "description": "业主选定第二轮设计，与装修服务商签署《装修服务合同》，约定施工范围为厨房与卫生间翻新。合同同时记录原《装修方案征询》和中选《装修方案提案》，双方可查明施工范围来自哪一轮。下一步由业主依合同提出开工，服务商据此安排进场。",
+                    "description": "业主与装修服务商依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
                     "summary": "custom-design#sign",
                     "value": {
                       "_links": {
@@ -677,7 +677,7 @@
             "application/json": {
               "examples": {
                 "route_sign-from-proposal_package_contract_renovation_standard-package_sign_1": {
-                  "description": "业主选定《装修服务套餐》，与装修服务商签署《装修服务合同》，确认本次施工为整屋基础装修。合同保留所选套餐的凭据，双方可把实际约定的施工范围与套餐内容核对。签署之后由业主按合同发出开工通知，服务商接续安排人员进场。",
+                  "description": "业主与装修服务商按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
                   "summary": "standard-package#sign",
                   "value": {
                     "id": "standard-package-sign",
@@ -722,7 +722,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign-from-proposal_package_contract_renovation_standard-package_sign_1": {
-                    "description": "业主选定《装修服务套餐》，与装修服务商签署《装修服务合同》，确认本次施工为整屋基础装修。合同保留所选套餐的凭据，双方可把实际约定的施工范围与套餐内容核对。签署之后由业主按合同发出开工通知，服务商接续安排人员进场。",
+                    "description": "业主与装修服务商按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
                     "summary": "standard-package#sign",
                     "value": {
                       "_links": {
@@ -792,7 +792,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_renovation_direct-signing_sign_1": {
-                  "description": "业主与装修服务商按双方确定的施工范围直接签署《装修服务合同》，将客厅墙面翻新列为本次施工内容。合同为后续核对工作范围、安排进场和交付验收留下共同依据。下一步由业主发出《开工申请》，服务商接续安排施工班组进场。",
+                  "description": "业主与装修服务商直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
                   "summary": "direct-signing#sign",
                   "value": {
                     "id": "direct-signing-sign",
@@ -836,7 +836,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_renovation_direct-signing_sign_1": {
-                    "description": "业主与装修服务商按双方确定的施工范围直接签署《装修服务合同》，将客厅墙面翻新列为本次施工内容。合同为后续核对工作范围、安排进场和交付验收留下共同依据。下一步由业主发出《开工申请》，服务商接续安排施工班组进场。",
+                    "description": "业主与装修服务商直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
                     "summary": "direct-signing#sign",
                     "value": {
                       "_links": {
@@ -914,21 +914,21 @@
             "application/json": {
               "examples": {
                 "route_request_request_handover_custom-design_handover_1": {
-                  "description": "装修服务商根据《开工确认》对应的厨卫翻新工程向业主提交《竣工交付申请》，请业主现场核对厨房与卫生间的施工范围。申请自提交起二十四小时内有效。业主接续办理现场验收，并以《竣工验收确认》记录自己实际签收的范围和时间。",
+                  "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                   "summary": "custom-design#handover",
                   "value": {
                     "id": "custom-design-handover"
                   }
                 },
                 "route_request_request_handover_direct-signing_handover_2": {
-                  "description": "装修服务商在已开工的客厅墙面翻新工程上向业主提交《竣工交付申请》，请业主按直签合同列明的施工范围检查工程。申请自提交起二十四小时内有效。接下来由业主核对现场并出具验收凭据，双方可据此区分提交交付与实际签收的时间。",
+                  "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                   "summary": "direct-signing#handover",
                   "value": {
                     "id": "direct-signing-handover"
                   }
                 },
                 "route_request_request_handover_standard-package_handover_3": {
-                  "description": "装修服务商承接已经登记的开工事项，向业主提交《竣工交付申请》，请对方按《装修服务合同》核对整屋基础装修。申请自提出起二十四小时内有效。业主接续在现场检查约定的施工内容，并签发验收确认，记录实际验收范围和签收时点。",
+                  "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                   "summary": "standard-package#handover",
                   "value": {
                     "id": "standard-package-handover"
@@ -958,7 +958,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_handover_custom-design_handover_1": {
-                    "description": "装修服务商根据《开工确认》对应的厨卫翻新工程向业主提交《竣工交付申请》，请业主现场核对厨房与卫生间的施工范围。申请自提交起二十四小时内有效。业主接续办理现场验收，并以《竣工验收确认》记录自己实际签收的范围和时间。",
+                    "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                     "summary": "custom-design#handover",
                     "value": {
                       "_links": {
@@ -984,7 +984,7 @@
                     }
                   },
                   "route_request_request_handover_direct-signing_handover_2": {
-                    "description": "装修服务商在已开工的客厅墙面翻新工程上向业主提交《竣工交付申请》，请业主按直签合同列明的施工范围检查工程。申请自提交起二十四小时内有效。接下来由业主核对现场并出具验收凭据，双方可据此区分提交交付与实际签收的时间。",
+                    "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                     "summary": "direct-signing#handover",
                     "value": {
                       "_links": {
@@ -1010,7 +1010,7 @@
                     }
                   },
                   "route_request_request_handover_standard-package_handover_3": {
-                    "description": "装修服务商承接已经登记的开工事项，向业主提交《竣工交付申请》，请对方按《装修服务合同》核对整屋基础装修。申请自提出起二十四小时内有效。业主接续在现场检查约定的施工内容，并签发验收确认，记录实际验收范围和签收时点。",
+                    "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                     "summary": "standard-package#handover",
                     "value": {
                       "_links": {
@@ -1084,7 +1084,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_handover_custom-design_accepted_1": {
-                  "description": "业主收到《竣工交付申请》后现场核对工程，向装修服务商签发《竣工验收确认》，记录签收的范围为厨房与卫生间翻新。双方可把验收记录与交付申请、装修合同及签约引用的第二轮提案对照，核对现场验收的是当初约定的那一项工程。",
+                  "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为厨房与卫生间翻新。",
                   "summary": "custom-design#accepted",
                   "value": {
                     "accepted_scope": "厨房与卫生间翻新",
@@ -1092,7 +1092,7 @@
                   }
                 },
                 "route_confirm_confirmation_handover_direct-signing_accepted_2": {
-                  "description": "业主应《竣工交付申请》现场核对施工范围，向装修服务商签发《竣工验收确认》，记录客厅墙面翻新已经签收。这份确认把现场验收的范围和时点归入本次工程。双方复核时可对照直接签署的合同和对应的交付申请，查明实际完成验收的内容。",
+                  "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为客厅墙面翻新。",
                   "summary": "direct-signing#accepted",
                   "value": {
                     "accepted_scope": "客厅墙面翻新",
@@ -1100,7 +1100,7 @@
                   }
                 },
                 "route_confirm_confirmation_handover_standard-package_accepted_3": {
-                  "description": "业主依据《竣工交付申请》现场核对工程，向装修服务商签发《竣工验收确认》，将整屋基础装修登记为本次验收范围。双方可把这份回执与装修合同和中选套餐放在一起核对，从标准套餐的施工内容一路追溯到服务商实际提交并由业主签收的工程。",
+                  "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为整屋基础装修。",
                   "summary": "standard-package#accepted",
                   "value": {
                     "accepted_scope": "整屋基础装修",
@@ -1136,7 +1136,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_handover_custom-design_accepted_1": {
-                    "description": "业主收到《竣工交付申请》后现场核对工程，向装修服务商签发《竣工验收确认》，记录签收的范围为厨房与卫生间翻新。双方可把验收记录与交付申请、装修合同及签约引用的第二轮提案对照，核对现场验收的是当初约定的那一项工程。",
+                    "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为厨房与卫生间翻新。",
                     "summary": "custom-design#accepted",
                     "value": {
                       "_links": {
@@ -1158,7 +1158,7 @@
                     }
                   },
                   "route_confirm_confirmation_handover_direct-signing_accepted_2": {
-                    "description": "业主应《竣工交付申请》现场核对施工范围，向装修服务商签发《竣工验收确认》，记录客厅墙面翻新已经签收。这份确认把现场验收的范围和时点归入本次工程。双方复核时可对照直接签署的合同和对应的交付申请，查明实际完成验收的内容。",
+                    "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为客厅墙面翻新。",
                     "summary": "direct-signing#accepted",
                     "value": {
                       "_links": {
@@ -1180,7 +1180,7 @@
                     }
                   },
                   "route_confirm_confirmation_handover_standard-package_accepted_3": {
-                    "description": "业主依据《竣工交付申请》现场核对工程，向装修服务商签发《竣工验收确认》，将整屋基础装修登记为本次验收范围。双方可把这份回执与装修合同和中选套餐放在一起核对，从标准套餐的施工内容一路追溯到服务商实际提交并由业主签收的工程。",
+                    "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为整屋基础装修。",
                     "summary": "standard-package#accepted",
                     "value": {
                       "_links": {
@@ -1250,21 +1250,21 @@
             "application/json": {
               "examples": {
                 "route_request_request_start-work_custom-design_start_1": {
-                  "description": "业主凭约定厨卫翻新的《装修服务合同》向装修服务商发出《开工申请》，通知服务商按约进场。申请自发出起二十四小时内有效。装修服务商接续落实进场安排，并以《开工确认》登记实际到场的班组和时点，方便双方核对发出通知后何时开工。",
+                  "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                   "summary": "custom-design#start",
                   "value": {
                     "id": "custom-design-start"
                   }
                 },
                 "route_request_request_start-work_direct-signing_start_2": {
-                  "description": "业主依据《装修服务合同》向装修服务商发出《开工申请》，通知服务商进场办理客厅墙面翻新。申请自发出起二十四小时内有效。装修服务商接续登记实际进场班组，并以《开工确认》向业主反馈进场情况，后续交付仍以该合同的施工范围为依据。",
+                  "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                   "summary": "direct-signing#start",
                   "value": {
                     "id": "direct-signing-start"
                   }
                 },
                 "route_request_request_start-work_standard-package_start_3": {
-                  "description": "业主按引用整屋基础装修套餐的《装修服务合同》提交《开工申请》，通知装修服务商办理进场施工。申请自发出起二十四小时内有效。装修服务商在落实班组后以《开工确认》登记实际进场情况，双方可沿本次开工记录回查合同及所选套餐。",
+                  "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                   "summary": "standard-package#start",
                   "value": {
                     "id": "standard-package-start"
@@ -1294,7 +1294,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_start-work_custom-design_start_1": {
-                    "description": "业主凭约定厨卫翻新的《装修服务合同》向装修服务商发出《开工申请》，通知服务商按约进场。申请自发出起二十四小时内有效。装修服务商接续落实进场安排，并以《开工确认》登记实际到场的班组和时点，方便双方核对发出通知后何时开工。",
+                    "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                     "summary": "custom-design#start",
                     "value": {
                       "_links": {
@@ -1320,7 +1320,7 @@
                     }
                   },
                   "route_request_request_start-work_direct-signing_start_2": {
-                    "description": "业主依据《装修服务合同》向装修服务商发出《开工申请》，通知服务商进场办理客厅墙面翻新。申请自发出起二十四小时内有效。装修服务商接续登记实际进场班组，并以《开工确认》向业主反馈进场情况，后续交付仍以该合同的施工范围为依据。",
+                    "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                     "summary": "direct-signing#start",
                     "value": {
                       "_links": {
@@ -1346,7 +1346,7 @@
                     }
                   },
                   "route_request_request_start-work_standard-package_start_3": {
-                    "description": "业主按引用整屋基础装修套餐的《装修服务合同》提交《开工申请》，通知装修服务商办理进场施工。申请自发出起二十四小时内有效。装修服务商在落实班组后以《开工确认》登记实际进场情况，双方可沿本次开工记录回查合同及所选套餐。",
+                    "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                     "summary": "standard-package#start",
                     "value": {
                       "_links": {
@@ -1420,7 +1420,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_start-work_custom-design_started_1": {
-                  "description": "装修服务商响应业主的《开工申请》，向业主出具《开工确认》，登记进场时点和实际到场的施工班组。双方可用这张确认核对厨卫工程已经安排谁进场，施工范围仍以合同为准。待施工完毕，由装修服务商提交竣工交付申请，请业主验收。",
+                  "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                   "summary": "custom-design#started",
                   "value": {
                     "crew_code": "crew-07",
@@ -1428,7 +1428,7 @@
                   }
                 },
                 "route_confirm_confirmation_start-work_direct-signing_started_2": {
-                  "description": "装修服务商依业主发出的《开工申请》安排班组进场，并向业主签发《开工确认》，记录实际进场的班组和时间。业主可凭确认核对接洽的施工安排已落实到这项客厅墙面工程。装修服务商在完成施工后接续提交竣工交付申请，由业主现场核对。",
+                  "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                   "summary": "direct-signing#started",
                   "value": {
                     "crew_code": "crew-07",
@@ -1436,7 +1436,7 @@
                   }
                 },
                 "route_confirm_confirmation_start-work_standard-package_started_3": {
-                  "description": "装修服务商收到《开工申请》后，向业主出具整屋基础装修的《开工确认》，登记本次实际进场班组和时间。该确认供双方核对进场是否已经落实，施工范围由选用套餐后签署的合同确定。工程完成后，服务商接续发起交付，请业主按约验收。",
+                  "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                   "summary": "standard-package#started",
                   "value": {
                     "crew_code": "crew-07",
@@ -1472,7 +1472,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_start-work_custom-design_started_1": {
-                    "description": "装修服务商响应业主的《开工申请》，向业主出具《开工确认》，登记进场时点和实际到场的施工班组。双方可用这张确认核对厨卫工程已经安排谁进场，施工范围仍以合同为准。待施工完毕，由装修服务商提交竣工交付申请，请业主验收。",
+                    "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                     "summary": "custom-design#started",
                     "value": {
                       "_links": {
@@ -1498,7 +1498,7 @@
                     }
                   },
                   "route_confirm_confirmation_start-work_direct-signing_started_2": {
-                    "description": "装修服务商依业主发出的《开工申请》安排班组进场，并向业主签发《开工确认》，记录实际进场的班组和时间。业主可凭确认核对接洽的施工安排已落实到这项客厅墙面工程。装修服务商在完成施工后接续提交竣工交付申请，由业主现场核对。",
+                    "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                     "summary": "direct-signing#started",
                     "value": {
                       "_links": {
@@ -1524,7 +1524,7 @@
                     }
                   },
                   "route_confirm_confirmation_start-work_standard-package_started_3": {
-                    "description": "装修服务商收到《开工申请》后，向业主出具整屋基础装修的《开工确认》，登记本次实际进场班组和时间。该确认供双方核对进场是否已经落实，施工范围由选用套餐后签署的合同确定。工程完成后，服务商接续发起交付，请业主按约验收。",
+                    "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                     "summary": "standard-package#started",
                     "value": {
                       "_links": {
