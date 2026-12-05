@@ -15,6 +15,7 @@
       ],
       "routePrefixes": [
         "/design-briefs",
+        "/designs",
         "/houses"
       ],
       "routes": [
@@ -82,9 +83,13 @@
         "e6be410d-cc32-5ea6-9173-bde42eec7935"
       ],
       "routePrefixes": [
-        "/design-briefs",
+        "/designs",
+        "/handover-confirmations",
+        "/handover-requests",
         "/packages",
-        "/renovations"
+        "/renovations",
+        "/start-work-confirmations",
+        "/start-work-requests"
       ],
       "routes": [
         "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",

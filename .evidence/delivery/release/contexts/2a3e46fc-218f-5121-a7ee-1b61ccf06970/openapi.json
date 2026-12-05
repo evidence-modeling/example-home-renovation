@@ -14,7 +14,7 @@
               }
             ],
             "self": {
-              "href": "/design-briefs/{briefId}/designs/{designId}",
+              "href": "/designs/{designId}",
               "templated": true
             }
           },
@@ -38,7 +38,7 @@
               }
             ],
             "self": {
-              "href": "/design-briefs/{briefId}/designs/{designId}",
+              "href": "/designs/{designId}",
               "templated": true
             }
           },
@@ -186,7 +186,7 @@
                 }
               ],
               "self": {
-                "href": "/design-briefs/{briefId}/designs/{designId}",
+                "href": "/designs/{designId}",
                 "templated": true
               }
             },
@@ -206,7 +206,7 @@
                 }
               ],
               "self": {
-                "href": "/design-briefs/{briefId}/designs/{designId}",
+                "href": "/designs/{designId}",
                 "templated": true
               }
             },
@@ -497,11 +497,11 @@
                           }
                         ],
                         "ev:sign-renovation": {
-                          "href": "/design-briefs/{briefId}/designs/{designId}/renovations",
+                          "href": "/designs/{designId}/renovations",
                           "templated": true
                         },
                         "self": {
-                          "href": "/design-briefs/{briefId}/designs/{designId}",
+                          "href": "/designs/{designId}",
                           "templated": true
                         }
                       },
@@ -525,11 +525,11 @@
                           }
                         ],
                         "ev:sign-renovation": {
-                          "href": "/design-briefs/{briefId}/designs/{designId}/renovations",
+                          "href": "/designs/{designId}/renovations",
                           "templated": true
                         },
                         "self": {
-                          "href": "/design-briefs/{briefId}/designs/{designId}",
+                          "href": "/designs/{designId}",
                           "templated": true
                         }
                       },
@@ -571,18 +571,10 @@
         ]
       }
     },
-    "/design-briefs/{briefId}/designs/{designId}": {
+    "/designs/{designId}": {
       "get": {
         "operationId": "readProposalDesign",
         "parameters": [
-          {
-            "in": "path",
-            "name": "briefId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
           {
             "in": "path",
             "name": "designId",
@@ -609,12 +601,16 @@
                             "templated": true
                           }
                         ],
+                        "ev:rfp": {
+                          "href": "/design-briefs/{briefId}",
+                          "templated": true
+                        },
                         "ev:sign-renovation": {
-                          "href": "/design-briefs/{briefId}/designs/{designId}/renovations",
+                          "href": "/designs/{designId}/renovations",
                           "templated": true
                         },
                         "self": {
-                          "href": "/design-briefs/{briefId}/designs/{designId}",
+                          "href": "/designs/{designId}",
                           "templated": true
                         }
                       },
@@ -637,12 +633,16 @@
                             "templated": true
                           }
                         ],
+                        "ev:rfp": {
+                          "href": "/design-briefs/{briefId}",
+                          "templated": true
+                        },
                         "ev:sign-renovation": {
-                          "href": "/design-briefs/{briefId}/designs/{designId}/renovations",
+                          "href": "/designs/{designId}/renovations",
                           "templated": true
                         },
                         "self": {
-                          "href": "/design-briefs/{briefId}/designs/{designId}",
+                          "href": "/designs/{designId}",
                           "templated": true
                         }
                       },
