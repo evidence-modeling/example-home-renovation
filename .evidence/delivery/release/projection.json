@@ -1004,7 +1004,7 @@
     }
   ],
   "limitations": [
-    "派生属性 expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 rfp.design-brief.expired_at、proposal.design.expired_at、proposal.package.expired_at、request.handover.expired_at、request.start-work.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {
