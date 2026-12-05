@@ -2,185 +2,23 @@
   "projection": {
     "flows": [
       {
-        "id": "custom-design",
-        "steps": [
+        "domainSeeds": [
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
-            "asOf": "2026-04-01T09:00:00Z",
-            "assertions": {
-              "$[\"address\"]": "示例路 18 号",
-              "$[\"id\"]": "house-18"
-            },
             "captures": {
-              "capture_1_0": "$.id"
+              "seed_custom-design#register-house_0": "$.id"
             },
-            "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-            "dependencies": [],
-            "inputs": {
+            "dependsOn": [],
+            "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+            "path": "/houses/house-18",
+            "ref": "custom-design#register-house",
+            "values": {
               "address": "示例路 18 号",
               "id": "house-18"
-            },
-            "navigation": {
-              "kind": "entry",
-              "path": "/houses"
-            },
-            "parameters": {},
-            "ref": "custom-design#register-house",
-            "requiredLinkRels": [
-              "self",
-              "curies"
-            ],
-            "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "建档房屋",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/houses/{houseId}",
-                      "templated": true
-                    }
-                  },
-                  "address": "示例路 18 号",
-                  "id": "house-18"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "address": {
-                  "description": "房屋地址",
-                  "type": "string"
-                },
-                "id": {
-                  "description": "房屋编号",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "address",
-                "_links"
-              ],
-              "type": "object"
-            },
-            "route": {
-              "method": "POST",
-              "path": "/houses"
-            },
-            "status": 201
-          },
+            }
+          }
+        ],
+        "id": "custom-design",
+        "steps": [
           {
             "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
             "asOf": "2026-04-01T09:00:00Z",
@@ -191,7 +29,7 @@
               "$[\"work_scope\"]": "厨房与卫生间翻新"
             },
             "captures": {
-              "capture_2_0": "$.id"
+              "capture_1_0": "$.id"
             },
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
@@ -206,12 +44,13 @@
               "path": "/houses/{houseId}/design-briefs"
             },
             "parameters": {
-              "houseId": "capture_1_0"
+              "houseId": "seed_custom-design#register-house_0"
             },
             "ref": "custom-design#brief",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -407,8 +246,8 @@
               "rel": "ev:propose-design"
             },
             "parameters": {
-              "briefId": "capture_2_0",
-              "houseId": "capture_1_0"
+              "briefId": "capture_1_0",
+              "houseId": "seed_custom-design#register-house_0"
             },
             "ref": "custom-design#first-design",
             "requiredLinkRels": [
@@ -629,7 +468,7 @@
               "$[\"work_scope\"]": "厨房与卫生间翻新"
             },
             "captures": {
-              "capture_4_0": "$.id"
+              "capture_3_0": "$.id"
             },
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
@@ -648,8 +487,8 @@
               "rel": "ev:propose-design"
             },
             "parameters": {
-              "briefId": "capture_2_0",
-              "houseId": "capture_1_0"
+              "briefId": "capture_1_0",
+              "houseId": "seed_custom-design#register-house_0"
             },
             "ref": "custom-design#revised-design",
             "requiredLinkRels": [
@@ -870,7 +709,7 @@
               "$[\"work_scope\"]": "厨房与卫生间翻新"
             },
             "captures": {
-              "capture_5_0": "$.id"
+              "capture_4_0": "$.id"
             },
             "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [
@@ -890,9 +729,9 @@
               "rel": "ev:sign-renovation"
             },
             "parameters": {
-              "briefId": "capture_2_0",
-              "designId": "capture_4_0",
-              "houseId": "capture_1_0"
+              "briefId": "capture_1_0",
+              "designId": "capture_3_0",
+              "houseId": "seed_custom-design#register-house_0"
             },
             "ref": "custom-design#sign",
             "requiredLinkRels": [
@@ -1091,7 +930,7 @@
               "rel": "ev:request-start-work"
             },
             "parameters": {
-              "renovationId": "capture_5_0"
+              "renovationId": "capture_4_0"
             },
             "ref": "custom-design#start",
             "requiredLinkRels": [
@@ -1328,7 +1167,7 @@
               "rel": "ev:confirm-start-work"
             },
             "parameters": {
-              "renovationId": "capture_5_0"
+              "renovationId": "capture_4_0"
             },
             "ref": "custom-design#started",
             "requiredLinkRels": [
@@ -1553,7 +1392,7 @@
               "rel": "ev:request-handover"
             },
             "parameters": {
-              "renovationId": "capture_5_0"
+              "renovationId": "capture_4_0"
             },
             "ref": "custom-design#handover",
             "requiredLinkRels": [
@@ -1790,7 +1629,7 @@
               "rel": "ev:confirm-handover"
             },
             "parameters": {
-              "renovationId": "capture_5_0"
+              "renovationId": "capture_4_0"
             },
             "ref": "custom-design#accepted",
             "requiredLinkRels": [
@@ -1995,6 +1834,7 @@
         ]
       },
       {
+        "domainSeeds": [],
         "id": "direct-signing",
         "steps": [
           {
@@ -3120,6 +2960,7 @@
         ]
       },
       {
+        "domainSeeds": [],
         "id": "standard-package",
         "steps": [
           {
@@ -4459,5 +4300,5 @@
     "hypermediaFormat": "hal",
     "modelId": "home-renovation"
   },
-  "version": 11
+  "version": 12
 }

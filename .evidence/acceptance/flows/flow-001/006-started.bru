@@ -1,7 +1,7 @@
 meta {
   name: custom-design#started
   type: http
-  seq: 7
+  seq: 6
 }
 
 post {
@@ -25,21 +25,21 @@ body:json {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_1_6_1");
+  const value = bru.getVar("address_1_5_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/renovations/{renovationId}/start-work/confirmation";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-start-work target");
   if (templated || value == null) {
-    const parameters = {"renovationId":"capture_1_5_1"};
+    const parameters = {"renovationId":"capture_1_4_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_1_6");
+  const base = bru.getVar("address_1_5");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -51,8 +51,8 @@ script:pre-request {
 }
 
 vars:post-response {
-  address_1_7: req.getUrl()
-  address_1_7_1: res.body?._links?.["ev:request-handover"]
+  address_1_6: req.getUrl()
+  address_1_6_1: res.body?._links?.["ev:request-handover"]
 }
 
 assert {

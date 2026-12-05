@@ -56,7 +56,8 @@
         "/houses"
       ],
       "routes": [
-        "route.register.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+        "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013"
       ],
       "supplies": []
     },
@@ -128,5 +129,5 @@
   "modelId": "home-renovation",
   "modelName": "家庭装修服务",
   "modelVersion": "1.0.0",
-  "schemaVersion": "11.0"
+  "schemaVersion": "12.0"
 }

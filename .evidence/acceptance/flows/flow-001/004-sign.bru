@@ -1,7 +1,7 @@
 meta {
-  name: custom-design#accepted
+  name: custom-design#sign
   type: http
-  seq: 9
+  seq: 4
 }
 
 post {
@@ -14,32 +14,35 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
-  x-evidence-asof: {{asOf_8}}
+  x-evidence-asof: {{asOf_4}}
 }
 
 body:json {
   {
-    "accepted_scope": "厨房与卫生间翻新",
-    "id": "custom-design-accepted"
+    "design_brief_id": "custom-design-brief",
+    "id": "custom-design-sign",
+    "selected_offer_id": "custom-design-revised-design",
+    "work_scope": "厨房与卫生间翻新"
   }
 }
 
 script:pre-request {
-  const value = bru.getVar("address_1_8_1");
+  const value = bru.getVar("address_1_3_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
-  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/renovations/{renovationId}/handover/confirmation";
-  if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-handover target");
+  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations";
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:sign-renovation target");
   if (templated || value == null) {
-    const parameters = {"renovationId":"capture_1_5_1"};
+    const parameters = {"briefId":"capture_1_1_1","designId":"capture_1_3_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
-      const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
+    const seeds = {"houseId":"house-18"};
+      const value = Object.hasOwn(seeds, name) ? seeds[name] : bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_1_8");
+  const base = bru.getVar("address_1_3");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -50,10 +53,18 @@ script:pre-request {
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
 }
 
+vars:post-response {
+  capture_1_4_1: res.body?.id
+  address_1_4: req.getUrl()
+  address_1_4_1: res.body?._links?.["ev:request-start-work"]
+}
+
 assert {
   res.status: eq 201
-  res.body?.confirmed_at: eq "2026-04-20T12:00:00Z"
-  res.body?.id: eq "custom-design-accepted"
+  res.body?.design_brief_id: eq "custom-design-brief"
+  res.body?.id: eq "custom-design-sign"
+  res.body?.selected_offer_id: eq "custom-design-revised-design"
+  res.body?.signed_at: eq "2026-04-03T09:00:00Z"
 }
 
 tests {
@@ -71,8 +82,12 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("$[\"accepted_scope\"]", function () {
-    expect(res.body?.accepted_scope).to.equal("厨房与卫生间翻新");
+  test("HAL link ev:request-start-work", function () {
+    const value = res.body?._links?.["ev:request-start-work"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("$[\"work_scope\"]", function () {
+    expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");
   });
 }
 

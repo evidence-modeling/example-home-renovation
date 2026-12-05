@@ -10,9 +10,7 @@
       "values": {
         "id": "house-18",
         "address": "示例路 18 号"
-      },
-      "actorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
-      "asOf": "2026-04-01T09:00:00Z"
+      }
     }
   ],
   "steps": [

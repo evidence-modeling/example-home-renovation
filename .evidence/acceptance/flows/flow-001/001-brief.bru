@@ -1,11 +1,11 @@
 meta {
   name: custom-design#brief
   type: http
-  seq: 2
+  seq: 1
 }
 
 post {
-  url: {{host}}/houses/{{capture_1_1_1}}/design-briefs
+  url: {{host}}/houses/house-18/design-briefs
   body: json
   auth: none
 }
@@ -25,9 +25,9 @@ body:json {
 }
 
 vars:post-response {
-  capture_1_2_1: res.body?.id
-  address_1_2: req.getUrl()
-  address_1_2_1: res.body?._links?.["ev:propose-design"]
+  capture_1_1_1: res.body?.id
+  address_1_1: req.getUrl()
+  address_1_1_1: res.body?._links?.["ev:propose-design"]
 }
 
 assert {
@@ -51,6 +51,10 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");

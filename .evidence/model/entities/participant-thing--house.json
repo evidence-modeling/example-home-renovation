@@ -6,7 +6,6 @@
   "name": "House",
   "label": "房屋",
   "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-  "lifecycle": "creatable",
   "attributes": [
     {
       "name": "id",
