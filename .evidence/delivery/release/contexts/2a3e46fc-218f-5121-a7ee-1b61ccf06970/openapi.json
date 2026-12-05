@@ -1,6 +1,78 @@
 {
   "components": {
-    "examples": {},
+    "examples": {
+      "route_read_proposal_design_custom-design_first-design_1": {
+        "description": "设计投标方响应《装修方案征询》，向委托设计方提交第一版《装修方案提案》。这一版只覆盖厨房翻新，有效至4月5日 08:00（UTC）。",
+        "summary": "custom-design#first-design",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/design-briefs/{briefId}/designs/{designId}",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-04-05T08:00:00Z",
+          "id": "custom-design-first-design",
+          "revision": 1,
+          "started_at": "2026-04-02T08:00:00Z",
+          "work_scope": "厨房翻新"
+        }
+      },
+      "route_read_proposal_design_custom-design_revised-design_2": {
+        "description": "设计投标方对照《装修方案征询》修订第一版提案，向委托设计方提交第二版《装修方案提案》。施工范围从厨房扩大到厨房与卫生间，提案有效至4月5日 16:00（UTC）。",
+        "summary": "custom-design#revised-design",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/design-briefs/{briefId}/designs/{designId}",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-04-05T16:00:00Z",
+          "id": "custom-design-revised-design",
+          "revision": 2,
+          "started_at": "2026-04-02T16:00:00Z",
+          "work_scope": "厨房与卫生间翻新"
+        }
+      },
+      "route_read_rfp_design-brief_custom-design_brief_1": {
+        "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
+        "summary": "custom-design#brief",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/design-briefs/{briefId}",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-04-08T09:00:00Z",
+          "id": "custom-design-brief",
+          "started_at": "2026-04-01T09:00:00Z",
+          "work_scope": "厨房与卫生间翻新"
+        }
+      }
+    },
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -102,7 +174,7 @@
       },
       "proposal_design": {
         "additionalProperties": false,
-        "description": "提交装修方案提案，回应装修方案征询",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -114,7 +186,7 @@
                 }
               ],
               "self": {
-                "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                "href": "/design-briefs/{briefId}/designs/{designId}",
                 "templated": true
               }
             },
@@ -134,7 +206,7 @@
                 }
               ],
               "self": {
-                "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                "href": "/design-briefs/{briefId}/designs/{designId}",
                 "templated": true
               }
             },
@@ -196,7 +268,7 @@
       },
       "rfp_design-brief": {
         "additionalProperties": false,
-        "description": "发起装修方案征询，向对方征询方案",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -208,7 +280,7 @@
                 }
               ],
               "self": {
-                "href": "/houses/{houseId}/design-briefs/{briefId}",
+                "href": "/design-briefs/{briefId}",
                 "templated": true
               }
             },
@@ -261,60 +333,25 @@
   },
   "openapi": "3.1.0",
   "paths": {
-    "/houses/{houseId}/design-briefs": {
-      "post": {
-        "operationId": "openRfpDesignBrief",
+    "/design-briefs/{briefId}": {
+      "get": {
+        "operationId": "readRfpDesignBrief",
         "parameters": [
           {
             "in": "path",
-            "name": "houseId",
+            "name": "briefId",
             "required": true,
             "schema": {
               "type": "string"
             }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "examples": {
-                "route_open_rfp_design-brief_custom-design_brief_1": {
-                  "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
-                  "summary": "custom-design#brief",
-                  "value": {
-                    "id": "custom-design-brief",
-                    "work_scope": "厨房与卫生间翻新"
-                  }
-                }
-              },
-              "schema": {
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
-                  "work_scope": {
-                    "description": "约定施工范围",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "work_scope"
-                ],
-                "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
-          "201": {
+          "200": {
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_open_rfp_design-brief_custom-design_brief_1": {
+                  "route_read_rfp_design-brief_custom-design_brief_1": {
                     "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
                     "summary": "custom-design#brief",
                     "value": {
@@ -327,7 +364,7 @@
                           }
                         ],
                         "ev:propose-design": {
-                          "href": "/houses/{houseId}/design-briefs/{briefId}/designs",
+                          "href": "/design-briefs/{briefId}/designs",
                           "templated": true
                         },
                         "ev:sign-renovation": {
@@ -341,7 +378,7 @@
                           }
                         ],
                         "self": {
-                          "href": "/houses/{houseId}/design-briefs/{briefId}",
+                          "href": "/design-briefs/{briefId}",
                           "templated": true
                         }
                       },
@@ -357,37 +394,22 @@
                 }
               }
             },
-            "description": "发起装修方案征询，向对方征询方案",
-            "headers": {
-              "Location": {
-                "description": "新凭证地址",
-                "required": true,
-                "schema": {
-                  "format": "uri-reference",
-                  "type": "string"
-                }
-              }
-            }
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
           }
         },
-        "summary": "发起装修方案征询，向对方征询方案",
+        "summary": "读取资源详情",
         "tags": [
-          "flow:pre_contract"
+          "flow:queries"
         ]
       }
     },
-    "/houses/{houseId}/design-briefs/{briefId}/designs": {
+    "/design-briefs/{briefId}/designs": {
       "post": {
         "operationId": "proposeProposalDesign",
         "parameters": [
-          {
-            "in": "path",
-            "name": "houseId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
           {
             "in": "path",
             "name": "briefId",
@@ -475,11 +497,11 @@
                           }
                         ],
                         "ev:sign-renovation": {
-                          "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
+                          "href": "/design-briefs/{briefId}/designs/{designId}/renovations",
                           "templated": true
                         },
                         "self": {
-                          "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                          "href": "/design-briefs/{briefId}/designs/{designId}",
                           "templated": true
                         }
                       },
@@ -503,11 +525,11 @@
                           }
                         ],
                         "ev:sign-renovation": {
-                          "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations",
+                          "href": "/design-briefs/{briefId}/designs/{designId}/renovations",
                           "templated": true
                         },
                         "self": {
-                          "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                          "href": "/design-briefs/{briefId}/designs/{designId}",
                           "templated": true
                         }
                       },
@@ -548,6 +570,221 @@
           "flow:pre_contract"
         ]
       }
+    },
+    "/design-briefs/{briefId}/designs/{designId}": {
+      "get": {
+        "operationId": "readProposalDesign",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "briefId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "designId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_proposal_design_custom-design_first-design_1": {
+                    "description": "设计投标方响应《装修方案征询》，向委托设计方提交第一版《装修方案提案》。这一版只覆盖厨房翻新，有效至4月5日 08:00（UTC）。",
+                    "summary": "custom-design#first-design",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
+                          "href": "/design-briefs/{briefId}/designs/{designId}/renovations",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/design-briefs/{briefId}/designs/{designId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-04-05T08:00:00Z",
+                      "id": "custom-design-first-design",
+                      "revision": 1,
+                      "started_at": "2026-04-02T08:00:00Z",
+                      "work_scope": "厨房翻新"
+                    }
+                  },
+                  "route_read_proposal_design_custom-design_revised-design_2": {
+                    "description": "设计投标方对照《装修方案征询》修订第一版提案，向委托设计方提交第二版《装修方案提案》。施工范围从厨房扩大到厨房与卫生间，提案有效至4月5日 16:00（UTC）。",
+                    "summary": "custom-design#revised-design",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
+                          "href": "/design-briefs/{briefId}/designs/{designId}/renovations",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/design-briefs/{briefId}/designs/{designId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-04-05T16:00:00Z",
+                      "id": "custom-design-revised-design",
+                      "revision": 2,
+                      "started_at": "2026-04-02T16:00:00Z",
+                      "work_scope": "厨房与卫生间翻新"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/proposal_design"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/houses/{houseId}/design-briefs": {
+      "post": {
+        "operationId": "openRfpDesignBrief",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "houseId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_open_rfp_design-brief_custom-design_brief_1": {
+                  "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
+                  "summary": "custom-design#brief",
+                  "value": {
+                    "id": "custom-design-brief",
+                    "work_scope": "厨房与卫生间翻新"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "凭证编号",
+                    "type": "string"
+                  },
+                  "work_scope": {
+                    "description": "约定施工范围",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "work_scope"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_open_rfp_design-brief_custom-design_brief_1": {
+                    "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
+                    "summary": "custom-design#brief",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:propose-design": {
+                          "href": "/design-briefs/{briefId}/designs",
+                          "templated": true
+                        },
+                        "ev:sign-renovation": {
+                          "href": "/renovations"
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/houses/{houseId}",
+                            "name": "thing.house",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/design-briefs/{briefId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-04-08T09:00:00Z",
+                      "id": "custom-design-brief",
+                      "started_at": "2026-04-01T09:00:00Z",
+                      "work_scope": "厨房与卫生间翻新"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/rfp_design-brief"
+                }
+              }
+            },
+            "description": "发起装修方案征询，向对方征询方案",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "发起装修方案征询，向对方征询方案",
+        "tags": [
+          "flow:pre_contract"
+        ]
+      }
     }
   },
   "tags": [
@@ -555,6 +792,11 @@
       "description": "发起征询与提交方案。",
       "name": "flow:pre_contract",
       "x-displayName": "签约前征询与提案"
+    },
+    {
+      "description": "读取凭证与领域资源详情、集合及关联台账。",
+      "name": "flow:queries",
+      "x-displayName": "台账与详情查询"
     }
   ],
   "x-tagGroups": [
@@ -562,6 +804,12 @@
       "name": "正常业务流（Primary Flow）",
       "tags": [
         "flow:pre_contract"
+      ]
+    },
+    {
+      "name": "查询与台账（Queries）",
+      "tags": [
+        "flow:queries"
       ]
     }
   ]

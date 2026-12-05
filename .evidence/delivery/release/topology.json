@@ -14,11 +14,14 @@
         "cac2a808-316a-5b13-a943-8b414b06b0f9"
       ],
       "routePrefixes": [
+        "/design-briefs",
         "/houses"
       ],
       "routes": [
         "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
-        "route.propose.60761307-7ffd-5309-b368-86b574eaf818"
+        "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+        "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+        "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9"
       ],
       "supplies": []
     },
@@ -38,7 +41,8 @@
         "/packages"
       ],
       "routes": [
-        "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+        "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
       ],
       "supplies": []
     },
@@ -78,13 +82,18 @@
         "e6be410d-cc32-5ea6-9173-bde42eec7935"
       ],
       "routePrefixes": [
-        "/houses",
+        "/design-briefs",
         "/packages",
         "/renovations"
       ],
       "routes": [
         "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
         "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+        "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
         "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
         "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
@@ -95,7 +104,7 @@
     }
   ],
   "limitations": [
-    "派生属性 expired_at、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {

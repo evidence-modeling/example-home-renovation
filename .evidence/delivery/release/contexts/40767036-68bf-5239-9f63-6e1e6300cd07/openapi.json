@@ -1,6 +1,31 @@
 {
   "components": {
-    "examples": {},
+    "examples": {
+      "route_read_proposal_package_standard-package_offer_1": {
+        "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
+        "summary": "standard-package#offer",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/packages/{packageId}",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-04-08T09:00:00Z",
+          "id": "standard-package-offer",
+          "package_code": "standard-flat",
+          "started_at": "2026-04-01T09:00:00Z",
+          "work_scope": "整屋基础装修"
+        }
+      }
+    },
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -102,7 +127,7 @@
       },
       "proposal_package": {
         "additionalProperties": false,
-        "description": "提交装修服务套餐（模型未声明所属征询）",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -281,6 +306,70 @@
           "flow:pre_contract"
         ]
       }
+    },
+    "/packages/{packageId}": {
+      "get": {
+        "operationId": "readProposalPackage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "packageId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_proposal_package_standard-package_offer_1": {
+                    "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
+                    "summary": "standard-package#offer",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-renovation": {
+                          "href": "/packages/{packageId}/renovations",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/packages/{packageId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-04-08T09:00:00Z",
+                      "id": "standard-package-offer",
+                      "package_code": "standard-flat",
+                      "started_at": "2026-04-01T09:00:00Z",
+                      "work_scope": "整屋基础装修"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/proposal_package"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
     }
   },
   "tags": [
@@ -288,6 +377,11 @@
       "description": "发起征询与提交方案。",
       "name": "flow:pre_contract",
       "x-displayName": "签约前征询与提案"
+    },
+    {
+      "description": "读取凭证与领域资源详情、集合及关联台账。",
+      "name": "flow:queries",
+      "x-displayName": "台账与详情查询"
     }
   ],
   "x-tagGroups": [
@@ -295,6 +389,12 @@
       "name": "正常业务流（Primary Flow）",
       "tags": [
         "flow:pre_contract"
+      ]
+    },
+    {
+      "name": "查询与台账（Queries）",
+      "tags": [
+        "flow:queries"
       ]
     }
   ]

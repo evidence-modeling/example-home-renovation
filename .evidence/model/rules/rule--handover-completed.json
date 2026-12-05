@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.handover-completed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+    "requestRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+  },
+  "label": "在交付窗口内确认验收",
+  "description": "业主在竣工交付申请的有效期内确认验收时，交付申请完成。",
+  "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+  "bindings": {
+    "request": { "ref": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39" },
+    "confirmation": { "ref": "4828368e-aefb-5f80-b41b-510dcdc31e99" }
+  },
+  "expression": "confirmation.confirmed_at >= request.started_at && confirmation.confirmed_at <= request.expired_at",
+  "resultType": "bool"
+}

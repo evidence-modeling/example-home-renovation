@@ -157,7 +157,7 @@
                   }
                 }
               },
-              "description": "发起装修方案征询，向对方征询方案",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -169,7 +169,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}",
+                      "href": "/design-briefs/{briefId}",
                       "templated": true
                     }
                   },
@@ -246,8 +246,7 @@
               "rel": "ev:propose-design"
             },
             "parameters": {
-              "briefId": "capture_1_0",
-              "houseId": "seed_custom-design#register-house_0"
+              "briefId": "capture_1_0"
             },
             "ref": "custom-design#first-design",
             "requiredLinkRels": [
@@ -359,7 +358,7 @@
                   }
                 }
               },
-              "description": "提交装修方案提案，回应装修方案征询",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -371,7 +370,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                      "href": "/design-briefs/{briefId}/designs/{designId}",
                       "templated": true
                     }
                   },
@@ -391,7 +390,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                      "href": "/design-briefs/{briefId}/designs/{designId}",
                       "templated": true
                     }
                   },
@@ -453,7 +452,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/houses/{houseId}/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs"
             },
             "status": 201
           },
@@ -487,8 +486,7 @@
               "rel": "ev:propose-design"
             },
             "parameters": {
-              "briefId": "capture_1_0",
-              "houseId": "seed_custom-design#register-house_0"
+              "briefId": "capture_1_0"
             },
             "ref": "custom-design#revised-design",
             "requiredLinkRels": [
@@ -600,7 +598,7 @@
                   }
                 }
               },
-              "description": "提交装修方案提案，回应装修方案征询",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -612,7 +610,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                      "href": "/design-briefs/{briefId}/designs/{designId}",
                       "templated": true
                     }
                   },
@@ -632,7 +630,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}",
+                      "href": "/design-briefs/{briefId}/designs/{designId}",
                       "templated": true
                     }
                   },
@@ -694,7 +692,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/houses/{houseId}/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs"
             },
             "status": 201
           },
@@ -730,8 +728,7 @@
             },
             "parameters": {
               "briefId": "capture_1_0",
-              "designId": "capture_3_0",
-              "houseId": "seed_custom-design#register-house_0"
+              "designId": "capture_3_0"
             },
             "ref": "custom-design#sign",
             "requiredLinkRels": [
@@ -844,7 +841,7 @@
                   }
                 }
               },
-              "description": "接受装修方案提案并签署装修服务合同",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -856,7 +853,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}",
+                      "href": "/renovations/{contractId}",
                       "templated": true
                     }
                   },
@@ -865,6 +862,43 @@
                   "selected_offer_id": "custom-design-revised-design",
                   "signed_at": "2026-04-03T09:00:00Z",
                   "work_scope": "厨房与卫生间翻新"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/renovations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "id": "direct-signing-sign",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "客厅墙面翻新"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/renovations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "id": "standard-package-sign",
+                  "selected_offer_id": "standard-package-offer",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "整屋基础装修"
                 }
               ],
               "properties": {
@@ -904,7 +938,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/houses/{houseId}/design-briefs/{briefId}/designs/{designId}/renovations"
+              "path": "/design-briefs/{briefId}/designs/{designId}/renovations"
             },
             "status": 201
           },
@@ -930,7 +964,7 @@
               "rel": "ev:request-start-work"
             },
             "parameters": {
-              "renovationId": "capture_4_0"
+              "contractId": "capture_4_0"
             },
             "ref": "custom-design#start",
             "requiredLinkRels": [
@@ -1042,7 +1076,7 @@
                   }
                 }
               },
-              "description": "发起开工申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1054,7 +1088,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -1072,7 +1106,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -1090,7 +1124,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -1139,7 +1173,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/start-work"
+              "path": "/renovations/{contractId}/start-work"
             },
             "status": 201
           },
@@ -1167,7 +1201,7 @@
               "rel": "ev:confirm-start-work"
             },
             "parameters": {
-              "renovationId": "capture_4_0"
+              "contractId": "capture_4_0"
             },
             "ref": "custom-design#started",
             "requiredLinkRels": [
@@ -1280,7 +1314,7 @@
                   }
                 }
               },
-              "description": "登记开工确认",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1292,7 +1326,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -1310,7 +1344,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -1328,7 +1362,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -1366,7 +1400,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation"
             },
             "status": 201
           },
@@ -1392,7 +1426,7 @@
               "rel": "ev:request-handover"
             },
             "parameters": {
-              "renovationId": "capture_4_0"
+              "contractId": "capture_4_0"
             },
             "ref": "custom-design#handover",
             "requiredLinkRels": [
@@ -1504,7 +1538,7 @@
                   }
                 }
               },
-              "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1516,7 +1550,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -1534,7 +1568,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -1552,7 +1586,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -1601,7 +1635,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/handover"
+              "path": "/renovations/{contractId}/handover"
             },
             "status": 201
           },
@@ -1629,7 +1663,7 @@
               "rel": "ev:confirm-handover"
             },
             "parameters": {
-              "renovationId": "capture_4_0"
+              "contractId": "capture_4_0"
             },
             "ref": "custom-design#accepted",
             "requiredLinkRels": [
@@ -1741,7 +1775,7 @@
                   }
                 }
               },
-              "description": "登记竣工验收确认",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1753,7 +1787,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -1771,7 +1805,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -1789,7 +1823,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -1827,7 +1861,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation"
             },
             "status": 201
           }
@@ -1970,7 +2004,7 @@
                   }
                 }
               },
-              "description": "接受装修方案提案并签署装修服务合同",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1982,7 +2016,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}",
+                      "href": "/renovations/{contractId}",
                       "templated": true
                     }
                   },
@@ -1991,6 +2025,43 @@
                   "selected_offer_id": "custom-design-revised-design",
                   "signed_at": "2026-04-03T09:00:00Z",
                   "work_scope": "厨房与卫生间翻新"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/renovations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "id": "direct-signing-sign",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "客厅墙面翻新"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/renovations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "id": "standard-package-sign",
+                  "selected_offer_id": "standard-package-offer",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "整屋基础装修"
                 }
               ],
               "properties": {
@@ -2056,7 +2127,7 @@
               "rel": "ev:request-start-work"
             },
             "parameters": {
-              "renovationId": "capture_1_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-signing#start",
             "requiredLinkRels": [
@@ -2168,7 +2239,7 @@
                   }
                 }
               },
-              "description": "发起开工申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -2180,7 +2251,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -2198,7 +2269,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -2216,7 +2287,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -2265,7 +2336,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/start-work"
+              "path": "/renovations/{contractId}/start-work"
             },
             "status": 201
           },
@@ -2293,7 +2364,7 @@
               "rel": "ev:confirm-start-work"
             },
             "parameters": {
-              "renovationId": "capture_1_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-signing#started",
             "requiredLinkRels": [
@@ -2406,7 +2477,7 @@
                   }
                 }
               },
-              "description": "登记开工确认",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -2418,7 +2489,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -2436,7 +2507,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -2454,7 +2525,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -2492,7 +2563,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation"
             },
             "status": 201
           },
@@ -2518,7 +2589,7 @@
               "rel": "ev:request-handover"
             },
             "parameters": {
-              "renovationId": "capture_1_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-signing#handover",
             "requiredLinkRels": [
@@ -2630,7 +2701,7 @@
                   }
                 }
               },
-              "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -2642,7 +2713,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -2660,7 +2731,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -2678,7 +2749,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -2727,7 +2798,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/handover"
+              "path": "/renovations/{contractId}/handover"
             },
             "status": 201
           },
@@ -2755,7 +2826,7 @@
               "rel": "ev:confirm-handover"
             },
             "parameters": {
-              "renovationId": "capture_1_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-signing#accepted",
             "requiredLinkRels": [
@@ -2867,7 +2938,7 @@
                   }
                 }
               },
-              "description": "登记竣工验收确认",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -2879,7 +2950,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -2897,7 +2968,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -2915,7 +2986,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -2953,7 +3024,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation"
             },
             "status": 201
           }
@@ -3098,7 +3169,7 @@
                   }
                 }
               },
-              "description": "提交装修服务套餐（模型未声明所属征询）",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -3307,7 +3378,7 @@
                   }
                 }
               },
-              "description": "接受装修方案提案并签署装修服务合同",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -3319,7 +3390,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}",
+                      "href": "/renovations/{contractId}",
                       "templated": true
                     }
                   },
@@ -3328,6 +3399,43 @@
                   "selected_offer_id": "custom-design-revised-design",
                   "signed_at": "2026-04-03T09:00:00Z",
                   "work_scope": "厨房与卫生间翻新"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/renovations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "id": "direct-signing-sign",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "客厅墙面翻新"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/renovations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "id": "standard-package-sign",
+                  "selected_offer_id": "standard-package-offer",
+                  "signed_at": "2026-04-03T09:00:00Z",
+                  "work_scope": "整屋基础装修"
                 }
               ],
               "properties": {
@@ -3393,7 +3501,7 @@
               "rel": "ev:request-start-work"
             },
             "parameters": {
-              "renovationId": "capture_2_0"
+              "contractId": "capture_2_0"
             },
             "ref": "standard-package#start",
             "requiredLinkRels": [
@@ -3505,7 +3613,7 @@
                   }
                 }
               },
-              "description": "发起开工申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -3517,7 +3625,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -3535,7 +3643,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -3553,7 +3661,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/start-work",
+                      "href": "/renovations/{contractId}/start-work",
                       "templated": true
                     }
                   },
@@ -3602,7 +3710,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/start-work"
+              "path": "/renovations/{contractId}/start-work"
             },
             "status": 201
           },
@@ -3630,7 +3738,7 @@
               "rel": "ev:confirm-start-work"
             },
             "parameters": {
-              "renovationId": "capture_2_0"
+              "contractId": "capture_2_0"
             },
             "ref": "standard-package#started",
             "requiredLinkRels": [
@@ -3743,7 +3851,7 @@
                   }
                 }
               },
-              "description": "登记开工确认",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -3755,7 +3863,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -3773,7 +3881,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -3791,7 +3899,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/start-works/{startWorkId}",
+                      "href": "/renovations/{contractId}/confirmations/start-works/{startWorkId}",
                       "templated": true
                     }
                   },
@@ -3829,7 +3937,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation"
             },
             "status": 201
           },
@@ -3855,7 +3963,7 @@
               "rel": "ev:request-handover"
             },
             "parameters": {
-              "renovationId": "capture_2_0"
+              "contractId": "capture_2_0"
             },
             "ref": "standard-package#handover",
             "requiredLinkRels": [
@@ -3967,7 +4075,7 @@
                   }
                 }
               },
-              "description": "发起竣工交付申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -3979,7 +4087,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -3997,7 +4105,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -4015,7 +4123,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/handover",
+                      "href": "/renovations/{contractId}/handover",
                       "templated": true
                     }
                   },
@@ -4064,7 +4172,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/handover"
+              "path": "/renovations/{contractId}/handover"
             },
             "status": 201
           },
@@ -4092,7 +4200,7 @@
               "rel": "ev:confirm-handover"
             },
             "parameters": {
-              "renovationId": "capture_2_0"
+              "contractId": "capture_2_0"
             },
             "ref": "standard-package#accepted",
             "requiredLinkRels": [
@@ -4204,7 +4312,7 @@
                   }
                 }
               },
-              "description": "登记竣工验收确认",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -4216,7 +4324,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -4234,7 +4342,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -4252,7 +4360,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/renovations/{renovationId}/confirmations/handovers/{handoverId}",
+                      "href": "/renovations/{contractId}/confirmations/handovers/{handoverId}",
                       "templated": true
                     }
                   },
@@ -4290,7 +4398,7 @@
             },
             "route": {
               "method": "POST",
-              "path": "/renovations/{renovationId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation"
             },
             "status": 201
           }
