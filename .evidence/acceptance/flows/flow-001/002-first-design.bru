@@ -19,7 +19,6 @@ headers {
 
 body:json {
   {
-    "id": "custom-design-first-design",
     "revision": 1,
     "work_scope": "厨房翻新"
   }
@@ -51,10 +50,13 @@ script:pre-request {
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
 }
 
+vars:post-response {
+  identity_1_2: res.body?.id
+}
+
 assert {
   res.status: eq 201
   res.body?.expired_at: eq "2026-04-05T08:00:00Z"
-  res.body?.id: eq "custom-design-first-design"
   res.body?.revision: eq 1
   res.body?.started_at: eq "2026-04-02T08:00:00Z"
 }
@@ -65,6 +67,13 @@ tests {
   });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
   });
   test("HAL link self", function () {
     const value = res.body?._links?.["self"];

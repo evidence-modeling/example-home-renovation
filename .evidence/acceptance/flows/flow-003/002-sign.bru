@@ -19,13 +19,13 @@ headers {
 
 body:json {
   {
-    "id": "standard-package-sign",
     "selected_offer_id": "standard-package-offer",
     "work_scope": "整屋基础装修"
   }
 }
 
 script:pre-request {
+  req.setBody(Object.fromEntries([["selected_offer_id", bru.getVar("identity_3_1")], ["work_scope", JSON.parse("\"整屋基础装修\"")]]));
   const value = bru.getVar("address_3_1_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
@@ -55,12 +55,11 @@ vars:post-response {
   capture_3_2_1: res.body?.id
   address_3_2: req.getUrl()
   address_3_2_1: res.body?._links?.["ev:request-start-work"]
+  identity_3_2: res.body?.id
 }
 
 assert {
   res.status: eq 201
-  res.body?.id: eq "standard-package-sign"
-  res.body?.selected_offer_id: eq "standard-package-offer"
   res.body?.signed_at: eq "2026-04-03T09:00:00Z"
 }
 
@@ -70,6 +69,13 @@ tests {
   });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
   });
   test("HAL link self", function () {
     const value = res.body?._links?.["self"];
@@ -82,6 +88,9 @@ tests {
   test("HAL link ev:request-start-work", function () {
     const value = res.body?._links?.["ev:request-start-work"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("$[\"selected_offer_id\"]", function () {
+    expect(res.body?.selected_offer_id).to.deep.equal(bru.getVar("identity_3_1"));
   });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("整屋基础装修");

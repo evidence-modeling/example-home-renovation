@@ -162,6 +162,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "package_code": {
@@ -192,7 +193,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "装修套餐选购",
     "version": "1.0.0"
   },
@@ -210,7 +211,6 @@
                   "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
                   "summary": "standard-package#offer",
                   "value": {
-                    "id": "standard-package-offer",
                     "package_code": "standard-flat",
                     "work_scope": "整屋基础装修"
                   }
@@ -219,10 +219,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "package_code": {
                     "description": "套餐编号",
                     "type": "string"
@@ -233,7 +229,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "package_code",
                   "work_scope"
                 ],

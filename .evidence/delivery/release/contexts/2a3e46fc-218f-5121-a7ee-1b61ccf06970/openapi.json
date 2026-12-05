@@ -229,6 +229,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "revision": {
@@ -302,6 +303,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "started_at": {
@@ -327,7 +329,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "定制装修磋商",
     "version": "1.0.0"
   },
@@ -427,7 +429,6 @@
                   "description": "设计投标方响应《装修方案征询》，向委托设计方提交第一版《装修方案提案》。这一版只覆盖厨房翻新，有效至4月5日 08:00（UTC）。",
                   "summary": "custom-design#first-design",
                   "value": {
-                    "id": "custom-design-first-design",
                     "revision": 1,
                     "work_scope": "厨房翻新"
                   }
@@ -436,7 +437,6 @@
                   "description": "设计投标方对照《装修方案征询》修订第一版提案，向委托设计方提交第二版《装修方案提案》。施工范围从厨房扩大到厨房与卫生间，提案有效至4月5日 16:00（UTC）。",
                   "summary": "custom-design#revised-design",
                   "value": {
-                    "id": "custom-design-revised-design",
                     "revision": 2,
                     "work_scope": "厨房与卫生间翻新"
                   }
@@ -445,10 +445,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "revision": {
                     "anyOf": [
                       {
@@ -469,7 +465,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "revision",
                   "work_scope"
                 ],
@@ -692,7 +687,6 @@
                   "description": "委托设计方（委托家庭）向设计投标方（装修工作室）发出《装修方案征询》，请为已登记房屋的厨房与卫生间提出翻新方案。征询截止时间为4月8日 09:00（UTC）。",
                   "summary": "custom-design#brief",
                   "value": {
-                    "id": "custom-design-brief",
                     "work_scope": "厨房与卫生间翻新"
                   }
                 }
@@ -700,17 +694,12 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "work_scope": {
                     "description": "约定施工范围",
                     "type": "string"
                   }
                 },
                 "required": [
-                  "id",
                   "work_scope"
                 ],
                 "type": "object"
@@ -778,6 +767,9 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
           }
         },
         "summary": "发起装修方案征询，向对方征询方案",

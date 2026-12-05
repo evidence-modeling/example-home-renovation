@@ -19,8 +19,7 @@ headers {
 
 body:json {
   {
-    "crew_code": "crew-07",
-    "id": "direct-signing-started"
+    "crew_code": "crew-07"
   }
 }
 
@@ -53,13 +52,13 @@ script:pre-request {
 vars:post-response {
   address_2_3: req.getUrl()
   address_2_3_1: res.body?._links?.["ev:request-handover"]
+  identity_2_3: res.body?.id
 }
 
 assert {
   res.status: eq 201
   res.body?.confirmed_at: eq "2026-04-04T09:00:00Z"
   res.body?.crew_code: eq "crew-07"
-  res.body?.id: eq "direct-signing-started"
 }
 
 tests {
@@ -68,6 +67,13 @@ tests {
   });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
   });
   test("HAL link self", function () {
     const value = res.body?._links?.["self"];

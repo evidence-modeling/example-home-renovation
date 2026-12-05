@@ -35,8 +35,8 @@
             "dependencies": [
               "custom-design#register-house"
             ],
+            "generatedId": "custom-design-brief",
             "inputs": {
-              "id": "custom-design-brief",
               "work_scope": "厨房与卫生间翻新"
             },
             "navigation": {
@@ -191,6 +191,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "started_at": {
@@ -234,8 +235,8 @@
             "dependencies": [
               "custom-design#brief"
             ],
+            "generatedId": "custom-design-first-design",
             "inputs": {
-              "id": "custom-design-first-design",
               "revision": 1,
               "work_scope": "厨房翻新"
             },
@@ -413,6 +414,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "revision": {
@@ -474,8 +476,8 @@
               "custom-design#brief",
               "custom-design#first-design"
             ],
+            "generatedId": "custom-design-revised-design",
             "inputs": {
-              "id": "custom-design-revised-design",
               "revision": 2,
               "work_scope": "厨房与卫生间翻新"
             },
@@ -653,6 +655,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "revision": {
@@ -714,9 +717,9 @@
               "custom-design#brief",
               "custom-design#revised-design"
             ],
+            "generatedId": "custom-design-sign",
             "inputs": {
               "design_brief_id": "custom-design-brief",
-              "id": "custom-design-sign",
               "selected_offer_id": "custom-design-revised-design",
               "work_scope": "厨房与卫生间翻新"
             },
@@ -910,6 +913,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "selected_offer_id": {
@@ -954,9 +958,8 @@
             "dependencies": [
               "custom-design#sign"
             ],
-            "inputs": {
-              "id": "custom-design-start"
-            },
+            "generatedId": "custom-design-start",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "custom-design#sign",
               "kind": "follow-hal",
@@ -1144,6 +1147,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -1189,9 +1193,9 @@
             "dependencies": [
               "custom-design#start"
             ],
+            "generatedId": "custom-design-started",
             "inputs": {
-              "crew_code": "crew-07",
-              "id": "custom-design-started"
+              "crew_code": "crew-07"
             },
             "navigation": {
               "fromStepRef": "custom-design#start",
@@ -1386,6 +1390,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -1416,9 +1421,8 @@
             "dependencies": [
               "custom-design#started"
             ],
-            "inputs": {
-              "id": "custom-design-handover"
-            },
+            "generatedId": "custom-design-handover",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "custom-design#started",
               "kind": "follow-hal",
@@ -1606,6 +1610,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -1651,9 +1656,9 @@
             "dependencies": [
               "custom-design#handover"
             ],
+            "generatedId": "custom-design-accepted",
             "inputs": {
-              "accepted_scope": "厨房与卫生间翻新",
-              "id": "custom-design-accepted"
+              "accepted_scope": "厨房与卫生间翻新"
             },
             "navigation": {
               "fromStepRef": "custom-design#handover",
@@ -1847,6 +1852,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -1883,8 +1889,8 @@
             },
             "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
             "dependencies": [],
+            "generatedId": "direct-signing-sign",
             "inputs": {
-              "id": "direct-signing-sign",
               "work_scope": "客厅墙面翻新"
             },
             "navigation": {
@@ -2073,6 +2079,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "selected_offer_id": {
@@ -2117,9 +2124,8 @@
             "dependencies": [
               "direct-signing#sign"
             ],
-            "inputs": {
-              "id": "direct-signing-start"
-            },
+            "generatedId": "direct-signing-start",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "direct-signing#sign",
               "kind": "follow-hal",
@@ -2307,6 +2313,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -2352,9 +2359,9 @@
             "dependencies": [
               "direct-signing#start"
             ],
+            "generatedId": "direct-signing-started",
             "inputs": {
-              "crew_code": "crew-07",
-              "id": "direct-signing-started"
+              "crew_code": "crew-07"
             },
             "navigation": {
               "fromStepRef": "direct-signing#start",
@@ -2549,6 +2556,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -2579,9 +2587,8 @@
             "dependencies": [
               "direct-signing#started"
             ],
-            "inputs": {
-              "id": "direct-signing-handover"
-            },
+            "generatedId": "direct-signing-handover",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "direct-signing#started",
               "kind": "follow-hal",
@@ -2769,6 +2776,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -2814,9 +2822,9 @@
             "dependencies": [
               "direct-signing#handover"
             ],
+            "generatedId": "direct-signing-accepted",
             "inputs": {
-              "accepted_scope": "客厅墙面翻新",
-              "id": "direct-signing-accepted"
+              "accepted_scope": "客厅墙面翻新"
             },
             "navigation": {
               "fromStepRef": "direct-signing#handover",
@@ -3010,6 +3018,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -3048,8 +3057,8 @@
             },
             "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
             "dependencies": [],
+            "generatedId": "standard-package-offer",
             "inputs": {
-              "id": "standard-package-offer",
               "package_code": "standard-flat",
               "work_scope": "整屋基础装修"
             },
@@ -3203,6 +3212,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "package_code": {
@@ -3252,8 +3262,8 @@
             "dependencies": [
               "standard-package#offer"
             ],
+            "generatedId": "standard-package-sign",
             "inputs": {
-              "id": "standard-package-sign",
               "selected_offer_id": "standard-package-offer",
               "work_scope": "整屋基础装修"
             },
@@ -3447,6 +3457,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "selected_offer_id": {
@@ -3491,9 +3502,8 @@
             "dependencies": [
               "standard-package#sign"
             ],
-            "inputs": {
-              "id": "standard-package-start"
-            },
+            "generatedId": "standard-package-start",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "standard-package#sign",
               "kind": "follow-hal",
@@ -3681,6 +3691,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -3726,9 +3737,9 @@
             "dependencies": [
               "standard-package#start"
             ],
+            "generatedId": "standard-package-started",
             "inputs": {
-              "crew_code": "crew-07",
-              "id": "standard-package-started"
+              "crew_code": "crew-07"
             },
             "navigation": {
               "fromStepRef": "standard-package#start",
@@ -3923,6 +3934,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -3953,9 +3965,8 @@
             "dependencies": [
               "standard-package#started"
             ],
-            "inputs": {
-              "id": "standard-package-handover"
-            },
+            "generatedId": "standard-package-handover",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "standard-package#started",
               "kind": "follow-hal",
@@ -4143,6 +4154,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -4188,9 +4200,9 @@
             "dependencies": [
               "standard-package#handover"
             ],
+            "generatedId": "standard-package-accepted",
             "inputs": {
-              "accepted_scope": "整屋基础装修",
-              "id": "standard-package-accepted"
+              "accepted_scope": "整屋基础装修"
             },
             "navigation": {
               "fromStepRef": "standard-package#handover",
@@ -4384,6 +4396,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },

@@ -509,6 +509,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           }
         },
@@ -595,6 +596,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           }
         },
@@ -678,6 +680,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "selected_offer_id": {
@@ -774,6 +777,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -871,6 +875,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -900,7 +905,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "家庭装修服务",
     "version": "1.0.0"
   },
@@ -928,7 +933,6 @@
                   "summary": "custom-design#sign",
                   "value": {
                     "design_brief_id": "custom-design-brief",
-                    "id": "custom-design-sign",
                     "selected_offer_id": "custom-design-revised-design",
                     "work_scope": "厨房与卫生间翻新"
                   }
@@ -941,10 +945,6 @@
                     "description": "定制征询编号",
                     "type": "string"
                   },
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "selected_offer_id": {
                     "description": "选定方案或套餐编号",
                     "type": "string"
@@ -955,7 +955,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "work_scope"
                 ],
                 "type": "object"
@@ -1329,7 +1328,6 @@
                   "description": "业主（委托家庭）与装修服务商（装修工作室）按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
                   "summary": "standard-package#sign",
                   "value": {
-                    "id": "standard-package-sign",
                     "selected_offer_id": "standard-package-offer",
                     "work_scope": "整屋基础装修"
                   }
@@ -1342,10 +1340,6 @@
                     "description": "定制征询编号",
                     "type": "string"
                   },
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "selected_offer_id": {
                     "description": "选定方案或套餐编号",
                     "type": "string"
@@ -1356,7 +1350,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "work_scope"
                 ],
                 "type": "object"
@@ -1444,7 +1437,6 @@
                   "description": "业主（委托家庭）与装修服务商（装修工作室）直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
                   "summary": "direct-signing#sign",
                   "value": {
-                    "id": "direct-signing-sign",
                     "work_scope": "客厅墙面翻新"
                   }
                 }
@@ -1454,10 +1446,6 @@
                 "properties": {
                   "design_brief_id": {
                     "description": "定制征询编号",
-                    "type": "string"
-                  },
-                  "id": {
-                    "description": "凭证编号",
                     "type": "string"
                   },
                   "selected_offer_id": {
@@ -1470,7 +1458,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "work_scope"
                 ],
                 "type": "object"
@@ -1694,36 +1681,22 @@
                 "route_request_request_handover_custom-design_handover_1": {
                   "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                   "summary": "custom-design#handover",
-                  "value": {
-                    "id": "custom-design-handover"
-                  }
+                  "value": {}
                 },
                 "route_request_request_handover_direct-signing_handover_2": {
                   "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                   "summary": "direct-signing#handover",
-                  "value": {
-                    "id": "direct-signing-handover"
-                  }
+                  "value": {}
                 },
                 "route_request_request_handover_standard-package_handover_3": {
                   "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
                   "summary": "standard-package#handover",
-                  "value": {
-                    "id": "standard-package-handover"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1865,24 +1838,21 @@
                   "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为厨房与卫生间翻新。",
                   "summary": "custom-design#accepted",
                   "value": {
-                    "accepted_scope": "厨房与卫生间翻新",
-                    "id": "custom-design-accepted"
+                    "accepted_scope": "厨房与卫生间翻新"
                   }
                 },
                 "route_confirm_confirmation_handover_direct-signing_accepted_2": {
                   "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为客厅墙面翻新。",
                   "summary": "direct-signing#accepted",
                   "value": {
-                    "accepted_scope": "客厅墙面翻新",
-                    "id": "direct-signing-accepted"
+                    "accepted_scope": "客厅墙面翻新"
                   }
                 },
                 "route_confirm_confirmation_handover_standard-package_accepted_3": {
                   "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为整屋基础装修。",
                   "summary": "standard-package#accepted",
                   "value": {
-                    "accepted_scope": "整屋基础装修",
-                    "id": "standard-package-accepted"
+                    "accepted_scope": "整屋基础装修"
                   }
                 }
               },
@@ -1892,14 +1862,9 @@
                   "accepted_scope": {
                     "description": "验收通过的施工范围",
                     "type": "string"
-                  },
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
                   }
                 },
                 "required": [
-                  "id",
                   "accepted_scope"
                 ],
                 "type": "object"
@@ -2051,36 +2016,22 @@
                 "route_request_request_start-work_custom-design_start_1": {
                   "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                   "summary": "custom-design#start",
-                  "value": {
-                    "id": "custom-design-start"
-                  }
+                  "value": {}
                 },
                 "route_request_request_start-work_direct-signing_start_2": {
                   "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                   "summary": "direct-signing#start",
-                  "value": {
-                    "id": "direct-signing-start"
-                  }
+                  "value": {}
                 },
                 "route_request_request_start-work_standard-package_start_3": {
                   "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
                   "summary": "standard-package#start",
-                  "value": {
-                    "id": "standard-package-start"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -2222,24 +2173,21 @@
                   "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                   "summary": "custom-design#started",
                   "value": {
-                    "crew_code": "crew-07",
-                    "id": "custom-design-started"
+                    "crew_code": "crew-07"
                   }
                 },
                 "route_confirm_confirmation_start-work_direct-signing_started_2": {
                   "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                   "summary": "direct-signing#started",
                   "value": {
-                    "crew_code": "crew-07",
-                    "id": "direct-signing-started"
+                    "crew_code": "crew-07"
                   }
                 },
                 "route_confirm_confirmation_start-work_standard-package_started_3": {
                   "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
                   "summary": "standard-package#started",
                   "value": {
-                    "crew_code": "crew-07",
-                    "id": "standard-package-started"
+                    "crew_code": "crew-07"
                   }
                 }
               },
@@ -2249,14 +2197,9 @@
                   "crew_code": {
                     "description": "进场班组编号",
                     "type": "string"
-                  },
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
                   }
                 },
                 "required": [
-                  "id",
                   "crew_code"
                 ],
                 "type": "object"

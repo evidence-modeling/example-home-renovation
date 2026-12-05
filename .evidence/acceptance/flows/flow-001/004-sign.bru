@@ -20,13 +20,13 @@ headers {
 body:json {
   {
     "design_brief_id": "custom-design-brief",
-    "id": "custom-design-sign",
     "selected_offer_id": "custom-design-revised-design",
     "work_scope": "厨房与卫生间翻新"
   }
 }
 
 script:pre-request {
+  req.setBody(Object.fromEntries([["design_brief_id", bru.getVar("identity_1_1")], ["selected_offer_id", bru.getVar("identity_1_3")], ["work_scope", JSON.parse("\"厨房与卫生间翻新\"")]]));
   const value = bru.getVar("address_1_3_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
@@ -56,13 +56,11 @@ vars:post-response {
   capture_1_4_1: res.body?.id
   address_1_4: req.getUrl()
   address_1_4_1: res.body?._links?.["ev:request-start-work"]
+  identity_1_4: res.body?.id
 }
 
 assert {
   res.status: eq 201
-  res.body?.design_brief_id: eq "custom-design-brief"
-  res.body?.id: eq "custom-design-sign"
-  res.body?.selected_offer_id: eq "custom-design-revised-design"
   res.body?.signed_at: eq "2026-04-03T09:00:00Z"
 }
 
@@ -72,6 +70,13 @@ tests {
   });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
   });
   test("HAL link self", function () {
     const value = res.body?._links?.["self"];
@@ -84,6 +89,12 @@ tests {
   test("HAL link ev:request-start-work", function () {
     const value = res.body?._links?.["ev:request-start-work"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("$[\"design_brief_id\"]", function () {
+    expect(res.body?.design_brief_id).to.deep.equal(bru.getVar("identity_1_1"));
+  });
+  test("$[\"selected_offer_id\"]", function () {
+    expect(res.body?.selected_offer_id).to.deep.equal(bru.getVar("identity_1_3"));
   });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");
