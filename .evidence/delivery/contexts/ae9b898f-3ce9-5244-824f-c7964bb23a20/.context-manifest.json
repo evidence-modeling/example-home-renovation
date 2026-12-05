@@ -1,0 +1,10 @@
+{
+  "contextId": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+  "files": {
+    "README.md": "ca62c822d06ce560ce867a3f499293c67ff4b794ee8c4a43bb054500c5b7c22c",
+    "openapi.json": "a7f5a412ac14ad350623b4d42eb4d49a99db7eaa60c9a687c8c1d8e8877ac345"
+  },
+  "mode": "draft",
+  "modelId": "home-renovation",
+  "releaseAuthorized": false
+}

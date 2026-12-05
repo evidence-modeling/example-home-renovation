@@ -1,0 +1,31 @@
+{
+  "aggregateDigest": "9451c5ce2c4cf6b450bec4f4619e75a17dc58d14e85eea94776e29578ec45b02",
+  "contexts": [
+    {
+      "contextId": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "issues": [],
+      "status": "synced"
+    },
+    {
+      "contextId": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "issues": [],
+      "status": "synced"
+    },
+    {
+      "contextId": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+      "issues": [],
+      "status": "synced"
+    },
+    {
+      "contextId": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "issues": [],
+      "status": "synced"
+    }
+  ],
+  "mode": "draft",
+  "modelDigest": "sha256:36591d1873be7d2a9ec135507a3803ab998ce28331ba3e012e07a1635d18d573",
+  "modelId": "home-renovation",
+  "releaseAuthorized": false,
+  "schemaVersion": 1,
+  "sourceKey": "../model"
+}
