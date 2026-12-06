@@ -491,7 +491,85 @@
       "supplies": []
     }
   ],
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "message": "角色「套餐提供方」虽有权执行 /packages，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "message": "角色「设计投标方」虽有权执行 /design-briefs/{briefId}/designs，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "60761307-7ffd-5309-b368-86b574eaf818"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "message": "角色「装修服务商」虽有权执行 /renovations/{contractId}/handover，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "message": "角色「业主」虽有权执行 /renovations/{contractId}/start-work，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "message": "角色「委托设计方」虽有权执行 /houses/{houseId}/design-briefs，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "cac2a808-316a-5b13-a943-8b414b06b0f9"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「业主」虽有权执行 /designs/{designId}/renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「业主」虽有权执行 /packages/{packageId}/renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「业主」虽有权执行 /renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「装修服务商」虽有权执行 /designs/{designId}/renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「装修服务商」虽有权执行 /packages/{packageId}/renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「装修服务商」虽有权执行 /renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    }
+  ],
   "digests": {
     "model": "sha256:bced5b62ab259f6a534f4fb9db7e24efae081fc7176afa0453505bafd393515a"
   },
@@ -975,6 +1053,1651 @@
   "modelId": "home-renovation",
   "modelName": "家庭装修服务",
   "modelVersion": "1.0.0",
+  "network": {
+    "breachDeclarations": [],
+    "clusters": [
+      {
+        "contextRef": "d59ebe19-8f01-5b97-b341-0fc91a6a027b",
+        "nodeIds": [
+          "route.list.5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+          "route.read.5aeee5ff-bba9-599a-a3cf-65821ce1ed2c"
+        ]
+      },
+      {
+        "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+        "nodeIds": [
+          "route.list.60761307-7ffd-5309-b368-86b574eaf818",
+          "route.list.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+          "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+          "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9"
+        ]
+      },
+      {
+        "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+        "nodeIds": [
+          "route.list.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+          "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+          "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+        ]
+      },
+      {
+        "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+        "nodeIds": [
+          "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+          "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+        ]
+      },
+      {
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "nodeIds": [
+          "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+          "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+          "route.list.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
+          "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+          "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
+        ]
+      },
+      {
+        "contextRef": "6174ab1c-b28d-51e5-82da-42eaa1ab048f",
+        "nodeIds": [
+          "route.list.97f618f0-3120-55a7-9543-9b220cb6dd57",
+          "route.read.97f618f0-3120-55a7-9543-9b220cb6dd57"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99\",\"ev:request\",\"route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "sourceId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99\",\"self\",\"route.read.4828368e-aefb-5f80-b41b-510dcdc31e99\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "sourceId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "targetEntityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "targetId": "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99"
+      },
+      {
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.119b560e-d346-59c0-9518-bb18f8922132\",\"ev:request\",\"route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "sourceId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+        "targetEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetId": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+      },
+      {
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.119b560e-d346-59c0-9518-bb18f8922132\",\"self\",\"route.read.119b560e-d346-59c0-9518-bb18f8922132\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "sourceId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+        "targetEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "targetId": "route.read.119b560e-d346-59c0-9518-bb18f8922132"
+      },
+      {
+        "allowedRoleRefs": [
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.open.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:subject\",\"route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013\"]",
+        "layer": "reference",
+        "rel": "ev:subject",
+        "sourceEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "sourceId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetEntityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "targetId": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      },
+      {
+        "allowedRoleRefs": [
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.open.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"self\",\"route.read.cac2a808-316a-5b13-a943-8b414b06b0f9\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "sourceId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9"
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.propose.60761307-7ffd-5309-b368-86b574eaf818\",\"self\",\"route.read.60761307-7ffd-5309-b368-86b574eaf818\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "sourceId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+        "targetEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "targetId": "route.read.60761307-7ffd-5309-b368-86b574eaf818"
+      },
+      {
+        "allowedRoleRefs": [
+          "f315701f-6c79-5701-aeaa-88e1ce972e56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e\",\"self\",\"route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "sourceId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "targetEntityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "targetId": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.4828368e-aefb-5f80-b41b-510dcdc31e99\",\"ev:contract\",\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "sourceId": "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.4828368e-aefb-5f80-b41b-510dcdc31e99\",\"ev:request\",\"route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "sourceId": "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.119b560e-d346-59c0-9518-bb18f8922132\",\"ev:contract\",\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "sourceId": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.119b560e-d346-59c0-9518-bb18f8922132\",\"ev:request\",\"route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "sourceId": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+        "targetEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetId": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:proposal\",\"route.read.60761307-7ffd-5309-b368-86b574eaf818\"]",
+        "layer": "navigation",
+        "rel": "ev:proposal",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "targetId": "route.read.60761307-7ffd-5309-b368-86b574eaf818"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:proposal\",\"route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e\"]",
+        "layer": "navigation",
+        "rel": "ev:proposal",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "targetId": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.60761307-7ffd-5309-b368-86b574eaf818\",\"ev:rfp\",\"route.read.cac2a808-316a-5b13-a943-8b414b06b0f9\"]",
+        "layer": "navigation",
+        "rel": "ev:rfp",
+        "sourceEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "sourceId": "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+        "targetEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\",\"ev:contract\",\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "sourceId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\",\"ev:result\",\"route.read.4828368e-aefb-5f80-b41b-510dcdc31e99\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "sourceId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetEntityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "targetId": "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\",\"ev:contract\",\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "sourceId": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\",\"ev:result\",\"route.read.119b560e-d346-59c0-9518-bb18f8922132\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "sourceId": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "targetId": "route.read.119b560e-d346-59c0-9518-bb18f8922132"
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:subject\",\"route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013\"]",
+        "layer": "reference",
+        "rel": "ev:subject",
+        "sourceEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "sourceId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetEntityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "targetId": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      },
+      {
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\",\"self\",\"route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "sourceId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\",\"self\",\"route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "sourceId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetId": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"self\",\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"self\",\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"self\",\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-handover",
+          "sourceRouteId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+          "target": "/renovations/{contractId}/handover",
+          "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "templateKey": "request-handover",
+          "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.119b560e-d346-59c0-9518-bb18f8922132\",\"ev:request-handover\",\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "transition",
+        "rel": "ev:request-handover",
+        "sourceEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "sourceId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "revision",
+              "prompt": "方案轮次",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            }
+          ],
+          "rel": "ev:propose-design",
+          "sourceRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "target": "/design-briefs/{briefId}/designs",
+          "targetRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+          "templateKey": "propose-design",
+          "title": "提交装修方案提案，回应装修方案征询"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.open.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:propose-design\",\"route.propose.60761307-7ffd-5309-b368-86b574eaf818\"]",
+        "layer": "transition",
+        "rel": "ev:propose-design",
+        "sourceEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "sourceId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "targetId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            },
+            {
+              "name": "design_brief_id",
+              "prompt": "定制征询编号",
+              "required": false
+            },
+            {
+              "name": "selected_offer_id",
+              "prompt": "选定方案或套餐编号",
+              "required": false
+            }
+          ],
+          "rel": "ev:sign-renovation",
+          "sourceRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "target": "/renovations",
+          "targetRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "templateKey": "sign-renovation",
+          "title": "签署装修服务合同，双方权责自此成立"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.open.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:sign-renovation\",\"route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "transition",
+        "rel": "ev:sign-renovation",
+        "sourceEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "sourceId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            },
+            {
+              "name": "design_brief_id",
+              "prompt": "定制征询编号",
+              "required": false
+            },
+            {
+              "name": "selected_offer_id",
+              "prompt": "选定方案或套餐编号",
+              "required": false
+            }
+          ],
+          "rel": "ev:sign-renovation",
+          "sourceRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+          "target": "/designs/{designId}/renovations",
+          "targetRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "templateKey": "sign-renovation",
+          "title": "接受装修方案提案并签署装修服务合同"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.propose.60761307-7ffd-5309-b368-86b574eaf818\",\"ev:sign-renovation\",\"route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "transition",
+        "rel": "ev:sign-renovation",
+        "sourceEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "sourceId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            },
+            {
+              "name": "design_brief_id",
+              "prompt": "定制征询编号",
+              "required": false
+            },
+            {
+              "name": "selected_offer_id",
+              "prompt": "选定方案或套餐编号",
+              "required": false
+            }
+          ],
+          "rel": "ev:sign-renovation",
+          "sourceRouteId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+          "target": "/packages/{packageId}/renovations",
+          "targetRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "templateKey": "sign-renovation",
+          "title": "接受装修服务套餐并签署装修服务合同"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e\",\"ev:sign-renovation\",\"route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "transition",
+        "rel": "ev:sign-renovation",
+        "sourceEntityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "sourceId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-handover",
+          "sourceRouteId": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+          "target": "/renovations/{contractId}/handover",
+          "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "templateKey": "request-handover",
+          "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.119b560e-d346-59c0-9518-bb18f8922132\",\"ev:request-handover\",\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "transition",
+        "rel": "ev:request-handover",
+        "sourceEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "sourceId": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-handover",
+          "sourceRouteId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "target": "/renovations/{contractId}/handover",
+          "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "templateKey": "request-handover",
+          "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-handover\",\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "transition",
+        "rel": "ev:request-handover",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-start-work",
+          "sourceRouteId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "target": "/renovations/{contractId}/start-work",
+          "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "templateKey": "request-start-work",
+          "title": "发起开工申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-start-work\",\"route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+        "layer": "transition",
+        "rel": "ev:request-start-work",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            },
+            {
+              "name": "design_brief_id",
+              "prompt": "定制征询编号",
+              "required": false
+            },
+            {
+              "name": "selected_offer_id",
+              "prompt": "选定方案或套餐编号",
+              "required": false
+            }
+          ],
+          "rel": "ev:sign-renovation",
+          "sourceRouteId": "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+          "target": "/designs/{designId}/renovations",
+          "targetRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "templateKey": "sign-renovation",
+          "title": "接受装修方案提案并签署装修服务合同"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.60761307-7ffd-5309-b368-86b574eaf818\",\"ev:sign-renovation\",\"route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "transition",
+        "rel": "ev:sign-renovation",
+        "sourceEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "sourceId": "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            },
+            {
+              "name": "design_brief_id",
+              "prompt": "定制征询编号",
+              "required": false
+            },
+            {
+              "name": "selected_offer_id",
+              "prompt": "选定方案或套餐编号",
+              "required": false
+            }
+          ],
+          "rel": "ev:sign-renovation",
+          "sourceRouteId": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+          "target": "/packages/{packageId}/renovations",
+          "targetRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "templateKey": "sign-renovation",
+          "title": "接受装修服务套餐并签署装修服务合同"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e\",\"ev:sign-renovation\",\"route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "transition",
+        "rel": "ev:sign-renovation",
+        "sourceEntityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "sourceId": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "accepted_scope",
+              "prompt": "验收通过的施工范围",
+              "required": true
+            }
+          ],
+          "rel": "ev:confirm-handover",
+          "sourceRouteId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "target": "/renovations/{contractId}/handover/confirmation",
+          "targetRouteId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+          "templateKey": "confirm-handover",
+          "title": "登记竣工验收确认"
+        },
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\",\"ev:confirm-handover\",\"route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-handover",
+        "sourceEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "sourceId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetEntityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "targetId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "crew_code",
+              "prompt": "进场班组编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:confirm-start-work",
+          "sourceRouteId": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "target": "/renovations/{contractId}/start-work/confirmation",
+          "targetRouteId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+          "templateKey": "confirm-start-work",
+          "title": "登记开工确认"
+        },
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\",\"ev:confirm-start-work\",\"route.confirm.119b560e-d346-59c0-9518-bb18f8922132\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-start-work",
+        "sourceEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "sourceId": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "targetId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "revision",
+              "prompt": "方案轮次",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            }
+          ],
+          "rel": "ev:propose-design",
+          "sourceRouteId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "target": "/design-briefs/{briefId}/designs",
+          "targetRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+          "templateKey": "propose-design",
+          "title": "提交装修方案提案，回应装修方案征询"
+        },
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:propose-design\",\"route.propose.60761307-7ffd-5309-b368-86b574eaf818\"]",
+        "layer": "transition",
+        "rel": "ev:propose-design",
+        "sourceEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "sourceId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "targetId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            },
+            {
+              "name": "design_brief_id",
+              "prompt": "定制征询编号",
+              "required": false
+            },
+            {
+              "name": "selected_offer_id",
+              "prompt": "选定方案或套餐编号",
+              "required": false
+            }
+          ],
+          "rel": "ev:sign-renovation",
+          "sourceRouteId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "target": "/renovations",
+          "targetRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "templateKey": "sign-renovation",
+          "title": "签署装修服务合同，双方权责自此成立"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:sign-renovation\",\"route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "transition",
+        "rel": "ev:sign-renovation",
+        "sourceEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "sourceId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "work_scope",
+              "prompt": "约定施工范围",
+              "required": true
+            }
+          ],
+          "rel": "ev:open-design-brief",
+          "sourceRouteId": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+          "target": "/houses/{houseId}/design-briefs",
+          "targetRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "templateKey": "open-design-brief",
+          "title": "发起装修方案征询，向对方征询方案"
+        },
+        "allowedRoleRefs": [
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013\",\"ev:open-design-brief\",\"route.open.cac2a808-316a-5b13-a943-8b414b06b0f9\"]",
+        "layer": "transition",
+        "rel": "ev:open-design-brief",
+        "sourceEntityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "sourceId": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "targetEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "accepted_scope",
+              "prompt": "验收通过的施工范围",
+              "required": true
+            }
+          ],
+          "rel": "ev:confirm-handover",
+          "sourceRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "target": "/renovations/{contractId}/handover/confirmation",
+          "targetRouteId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+          "templateKey": "confirm-handover",
+          "title": "登记竣工验收确认"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\",\"ev:confirm-handover\",\"route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-handover",
+        "sourceEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "sourceId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetEntityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "targetId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "crew_code",
+              "prompt": "进场班组编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:confirm-start-work",
+          "sourceRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "target": "/renovations/{contractId}/start-work/confirmation",
+          "targetRouteId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+          "templateKey": "confirm-start-work",
+          "title": "登记开工确认"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\",\"ev:confirm-start-work\",\"route.confirm.119b560e-d346-59c0-9518-bb18f8922132\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-start-work",
+        "sourceEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "sourceId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetEntityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "targetId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-handover",
+          "sourceRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "target": "/renovations/{contractId}/handover",
+          "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "templateKey": "request-handover",
+          "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-handover\",\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "transition",
+        "rel": "ev:request-handover",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-start-work",
+          "sourceRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "target": "/renovations/{contractId}/start-work",
+          "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "templateKey": "request-start-work",
+          "title": "发起开工申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-start-work\",\"route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+        "layer": "transition",
+        "rel": "ev:request-start-work",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-handover",
+          "sourceRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "target": "/renovations/{contractId}/handover",
+          "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "templateKey": "request-handover",
+          "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-handover\",\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "transition",
+        "rel": "ev:request-handover",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-start-work",
+          "sourceRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "target": "/renovations/{contractId}/start-work",
+          "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "templateKey": "request-start-work",
+          "title": "发起开工申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-start-work\",\"route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+        "layer": "transition",
+        "rel": "ev:request-start-work",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-handover",
+          "sourceRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "target": "/renovations/{contractId}/handover",
+          "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "templateKey": "request-handover",
+          "title": "发起竣工交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-handover\",\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
+        "layer": "transition",
+        "rel": "ev:request-handover",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-start-work",
+          "sourceRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "target": "/renovations/{contractId}/start-work",
+          "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "templateKey": "request-start-work",
+          "title": "发起开工申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-start-work\",\"route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+        "layer": "transition",
+        "rel": "ev:request-start-work",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "targetId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013\",\"ev:houses\",\"route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013\"]",
+        "layer": "navigation",
+        "rel": "ev:houses",
+        "sourceEntityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "sourceId": "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "targetEntityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "targetId": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+      }
+    ],
+    "entrypoints": [
+      "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+      "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013"
+    ],
+    "nodes": [
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "d59ebe19-8f01-5b97-b341-0fc91a6a027b",
+        "entityRef": "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+        "exposure": "internal",
+        "id": "route.list.5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "委托家庭",
+        "method": "GET",
+        "path": "/households",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "d59ebe19-8f01-5b97-b341-0fc91a6a027b",
+        "entityRef": "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+        "exposure": "internal",
+        "id": "route.read.5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "委托家庭",
+        "method": "GET",
+        "path": "/households/{householdId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+        "entityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "exposure": "external",
+        "id": "route.list.60761307-7ffd-5309-b368-86b574eaf818",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修方案提案",
+        "method": "GET",
+        "path": "/design-briefs/{briefId}/designs",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+        "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "exposure": "external",
+        "id": "route.list.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修方案征询",
+        "method": "GET",
+        "path": "/design-briefs",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+        "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "exposure": "external",
+        "id": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修方案征询",
+        "method": "POST",
+        "path": "/houses/{houseId}/design-briefs",
+        "pruned": false,
+        "purpose": "open",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00"
+        ],
+        "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+        "entityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "exposure": "external",
+        "id": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修方案提案",
+        "method": "POST",
+        "path": "/design-briefs/{briefId}/designs",
+        "pruned": false,
+        "purpose": "propose",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+        "entityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "exposure": "external",
+        "id": "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修方案提案",
+        "method": "GET",
+        "path": "/designs/{designId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+        "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "exposure": "external",
+        "id": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修方案征询",
+        "method": "GET",
+        "path": "/design-briefs/{briefId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
+          "f315701f-6c79-5701-aeaa-88e1ce972e56"
+        ],
+        "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+        "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "exposure": "external",
+        "id": "route.list.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修服务套餐",
+        "method": "GET",
+        "path": "/packages",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "f315701f-6c79-5701-aeaa-88e1ce972e56"
+        ],
+        "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+        "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "exposure": "external",
+        "id": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "isEntrypoint": true,
+        "kind": "route",
+        "label": "装修服务套餐",
+        "method": "POST",
+        "path": "/packages",
+        "pruned": false,
+        "purpose": "propose",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
+          "f315701f-6c79-5701-aeaa-88e1ce972e56"
+        ],
+        "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+        "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "exposure": "external",
+        "id": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修服务套餐",
+        "method": "GET",
+        "path": "/packages/{packageId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+        "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "exposure": "internal",
+        "id": "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "isEntrypoint": true,
+        "kind": "route",
+        "label": "房屋",
+        "method": "GET",
+        "path": "/houses",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+        "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "exposure": "internal",
+        "id": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "isEntrypoint": true,
+        "kind": "route",
+        "label": "房屋",
+        "method": "GET",
+        "path": "/houses/{houseId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "exposure": "external",
+        "id": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "竣工验收确认",
+        "method": "POST",
+        "path": "/renovations/{contractId}/handover/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "exposure": "external",
+        "id": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "开工确认",
+        "method": "POST",
+        "path": "/renovations/{contractId}/start-work/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "exposure": "external",
+        "id": "route.list.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修服务合同",
+        "method": "GET",
+        "path": "/renovations",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "exposure": "external",
+        "id": "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "竣工验收确认",
+        "method": "GET",
+        "path": "/handover-confirmations/{handoverConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "exposure": "external",
+        "id": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "开工确认",
+        "method": "GET",
+        "path": "/start-work-confirmations/{startWorkConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "exposure": "external",
+        "id": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修服务合同",
+        "method": "GET",
+        "path": "/renovations/{contractId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "exposure": "external",
+        "id": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "竣工交付申请",
+        "method": "GET",
+        "path": "/handover-requests/{handoverRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "exposure": "external",
+        "id": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "开工申请",
+        "method": "GET",
+        "path": "/start-work-requests/{startWorkRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "exposure": "external",
+        "id": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "竣工交付申请",
+        "method": "POST",
+        "path": "/renovations/{contractId}/handover",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "exposure": "external",
+        "id": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "开工申请",
+        "method": "POST",
+        "path": "/renovations/{contractId}/start-work",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "exposure": "external",
+        "id": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修服务合同",
+        "method": "POST",
+        "path": "/designs/{designId}/renovations",
+        "pruned": false,
+        "purpose": "sign",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "exposure": "external",
+        "id": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修服务合同",
+        "method": "POST",
+        "path": "/packages/{packageId}/renovations",
+        "pruned": false,
+        "purpose": "sign",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+        "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "exposure": "external",
+        "id": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修服务合同",
+        "method": "POST",
+        "path": "/renovations",
+        "pruned": false,
+        "purpose": "sign",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "6174ab1c-b28d-51e5-82da-42eaa1ab048f",
+        "entityRef": "97f618f0-3120-55a7-9543-9b220cb6dd57",
+        "exposure": "internal",
+        "id": "route.list.97f618f0-3120-55a7-9543-9b220cb6dd57",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修工作室",
+        "method": "GET",
+        "path": "/studios",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "6174ab1c-b28d-51e5-82da-42eaa1ab048f",
+        "entityRef": "97f618f0-3120-55a7-9543-9b220cb6dd57",
+        "exposure": "internal",
+        "id": "route.read.97f618f0-3120-55a7-9543-9b220cb6dd57",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "装修工作室",
+        "method": "GET",
+        "path": "/studios/{studioId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      }
+    ],
+    "prunedEdges": [
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.5aeee5ff-bba9-599a-a3cf-65821ce1ed2c\",\"ev:households\",\"route.read.5aeee5ff-bba9-599a-a3cf-65821ce1ed2c\"]",
+        "layer": "navigation",
+        "rel": "ev:households",
+        "sourceEntityRef": "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+        "sourceId": "route.list.5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+        "targetEntityRef": "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c",
+        "targetId": "route.read.5aeee5ff-bba9-599a-a3cf-65821ce1ed2c"
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.60761307-7ffd-5309-b368-86b574eaf818\",\"ev:designs\",\"route.read.60761307-7ffd-5309-b368-86b574eaf818\"]",
+        "layer": "navigation",
+        "rel": "ev:designs",
+        "sourceEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "sourceId": "route.list.60761307-7ffd-5309-b368-86b574eaf818",
+        "targetEntityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+        "targetId": "route.read.60761307-7ffd-5309-b368-86b574eaf818"
+      },
+      {
+        "allowedRoleRefs": [
+          "add85db1-ef8e-5043-95e0-8f73932cdf00",
+          "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:design-briefs\",\"route.read.cac2a808-316a-5b13-a943-8b414b06b0f9\"]",
+        "layer": "navigation",
+        "rel": "ev:design-briefs",
+        "sourceEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "sourceId": "route.list.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "targetId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9"
+      },
+      {
+        "allowedRoleRefs": [
+          "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
+          "f315701f-6c79-5701-aeaa-88e1ce972e56"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.5fd76559-f3e6-5cb9-9d31-ed518c95296e\",\"ev:packages\",\"route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e\"]",
+        "layer": "navigation",
+        "rel": "ev:packages",
+        "sourceEntityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "sourceId": "route.list.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "targetEntityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "targetId": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      },
+      {
+        "allowedRoleRefs": [
+          "f72b5106-993d-5bec-aab9-4de5ca177d48",
+          "f04e157f-d101-52df-a9c2-512a3af90b15"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:renovations\",\"route.read.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
+        "layer": "navigation",
+        "rel": "ev:renovations",
+        "sourceEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "sourceId": "route.list.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetEntityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "targetId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.97f618f0-3120-55a7-9543-9b220cb6dd57\",\"ev:studios\",\"route.read.97f618f0-3120-55a7-9543-9b220cb6dd57\"]",
+        "layer": "navigation",
+        "rel": "ev:studios",
+        "sourceEntityRef": "97f618f0-3120-55a7-9543-9b220cb6dd57",
+        "sourceId": "route.list.97f618f0-3120-55a7-9543-9b220cb6dd57",
+        "targetEntityRef": "97f618f0-3120-55a7-9543-9b220cb6dd57",
+        "targetId": "route.read.97f618f0-3120-55a7-9543-9b220cb6dd57"
+      }
+    ],
+    "roleLabels": {
+      "06a3e503-e8c7-55de-b8aa-fdeeda9eca56": "委托设计方",
+      "add85db1-ef8e-5043-95e0-8f73932cdf00": "设计投标方",
+      "cf60c19d-5a45-51c6-a2e7-3138c97d09d8": "套餐意向方",
+      "f04e157f-d101-52df-a9c2-512a3af90b15": "装修服务商",
+      "f315701f-6c79-5701-aeaa-88e1ce972e56": "套餐提供方",
+      "f72b5106-993d-5bec-aab9-4de5ca177d48": "业主"
+    }
+  },
   "openapi": {
     "components": {
       "examples": {
@@ -8768,5 +10491,5 @@
       "summary": "签署装修服务合同，双方权责自此成立"
     }
   ],
-  "schemaVersion": "12.0"
+  "schemaVersion": "13.0"
 }
