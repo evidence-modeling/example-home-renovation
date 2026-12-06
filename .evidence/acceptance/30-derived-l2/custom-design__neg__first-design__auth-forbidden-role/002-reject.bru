@@ -1,0 +1,35 @@
+meta {
+  name: custom-design__neg__first-design__auth-forbidden-role#reject
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/design-briefs/{{capture_14_1_1}}/designs
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 06a3e503-e8c7-55de-b8aa-fdeeda9eca56
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {
+    "revision": 1,
+    "work_scope": "厨房翻新"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

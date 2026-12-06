@@ -1,0 +1,32 @@
+meta {
+  name: standard-package__neg__start__auth-forbidden-role#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/renovations/{{capture_25_2_1}}/start-work
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f04e157f-d101-52df-a9c2-512a3af90b15
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
