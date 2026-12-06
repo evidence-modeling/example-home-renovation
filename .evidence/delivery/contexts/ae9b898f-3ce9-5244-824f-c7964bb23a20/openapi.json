@@ -23,6 +23,49 @@
       }
     },
     "schemas": {
+      "ErrorResponse": {
+        "properties": {
+          "capabilityRef": {
+            "additionalProperties": false,
+            "properties": {
+              "errorCode": {
+                "type": "string"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "roleRef": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "roleRef",
+              "operation"
+            ],
+            "type": "object"
+          },
+          "code": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "failedRuleRef": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
       "HALLink": {
         "additionalProperties": false,
         "properties": {
@@ -287,6 +330,13 @@
             "description": "读取资源集合"
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
             "description": "资源不存在"
           }
         },
@@ -347,6 +397,13 @@
             "description": "读取资源详情"
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
             "description": "资源不存在"
           }
         },
