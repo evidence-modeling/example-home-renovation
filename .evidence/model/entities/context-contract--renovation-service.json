@@ -5,8 +5,6 @@
   "kind": "contract",
   "name": "Home Renovation",
   "label": "家庭装修服务",
-  "rootRefs": [
-    "e6be410d-cc32-5ea6-9173-bde42eec7935"
-  ],
+  "rootRefs": ["e6be410d-cc32-5ea6-9173-bde42eec7935"],
   "key": "context.renovation-service"
 }

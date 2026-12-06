@@ -5,8 +5,6 @@
   "kind": "domain",
   "name": "Renovation Clients",
   "label": "装修客户",
-  "rootRefs": [
-    "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c"
-  ],
+  "rootRefs": ["5aeee5ff-bba9-599a-a3cf-65821ce1ed2c"],
   "key": "context.clients"
 }

@@ -28,9 +28,7 @@
       "workObjectRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
       "targetActorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
       "asOf": "2026-04-04T08:00:00Z",
-      "basedOn": [
-        "sign"
-      ],
+      "basedOn": ["sign"],
       "values": {
         "id": "direct-signing-start",
         "started_at": "2026-04-04T08:00:00Z",
@@ -46,9 +44,7 @@
       "workObjectRef": "119b560e-d346-59c0-9518-bb18f8922132",
       "targetActorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "asOf": "2026-04-04T09:00:00Z",
-      "basedOn": [
-        "start"
-      ],
+      "basedOn": ["start"],
       "values": {
         "id": "direct-signing-started",
         "crew_code": "crew-07",
@@ -64,9 +60,7 @@
       "workObjectRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
       "targetActorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "asOf": "2026-04-20T08:00:00Z",
-      "basedOn": [
-        "started"
-      ],
+      "basedOn": ["started"],
       "values": {
         "id": "direct-signing-handover",
         "started_at": "2026-04-20T08:00:00Z",
@@ -82,9 +76,7 @@
       "workObjectRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
       "targetActorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
       "asOf": "2026-04-20T12:00:00Z",
-      "basedOn": [
-        "handover"
-      ],
+      "basedOn": ["handover"],
       "values": {
         "id": "direct-signing-accepted",
         "accepted_scope": "客厅墙面翻新",

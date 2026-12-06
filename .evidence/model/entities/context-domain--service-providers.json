@@ -5,8 +5,6 @@
   "kind": "domain",
   "name": "Renovation Service Providers",
   "label": "装修服务商",
-  "rootRefs": [
-    "97f618f0-3120-55a7-9543-9b220cb6dd57"
-  ],
+  "rootRefs": ["97f618f0-3120-55a7-9543-9b220cb6dd57"],
   "key": "context.service-providers"
 }

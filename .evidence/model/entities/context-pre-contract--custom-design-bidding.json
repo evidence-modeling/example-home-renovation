@@ -5,8 +5,6 @@
   "kind": "pre_contract",
   "name": "Custom Design Bidding",
   "label": "定制装修磋商",
-  "rootRefs": [
-    "cac2a808-316a-5b13-a943-8b414b06b0f9"
-  ],
+  "rootRefs": ["cac2a808-316a-5b13-a943-8b414b06b0f9"],
   "key": "context.custom-design-bidding"
 }

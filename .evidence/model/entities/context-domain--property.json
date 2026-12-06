@@ -5,8 +5,6 @@
   "kind": "domain",
   "name": "Property",
   "label": "房屋资料",
-  "rootRefs": [
-    "e0458137-66bc-5901-adc7-e5ac3b0d7013"
-  ],
+  "rootRefs": ["e0458137-66bc-5901-adc7-e5ac3b0d7013"],
   "key": "context.property"
 }

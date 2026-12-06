@@ -6,7 +6,5 @@
   "description": "业主可征询多轮设计、选用标准套餐或直接签约，服务商确认开工，业主验收完工交付。",
   "version": "1.0.0",
   "ruleLanguage": "CEL",
-  "entryContextRefs": [
-    "fc2f0a19-d344-5226-a893-fb0f0bf1bb36"
-  ]
+  "entryContextRefs": ["fc2f0a19-d344-5226-a893-fb0f0bf1bb36"]
 }
