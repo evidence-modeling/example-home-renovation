@@ -1,0 +1,35 @@
+meta {
+  name: standard-package__neg__offer__auth-forbidden-role#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/packages
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: cf60c19d-5a45-51c6-a2e7-3138c97d09d8
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "package_code": "standard-flat",
+    "work_scope": "整屋基础装修"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

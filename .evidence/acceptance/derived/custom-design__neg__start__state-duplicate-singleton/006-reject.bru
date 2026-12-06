@@ -1,0 +1,32 @@
+meta {
+  name: custom-design__neg__start__state-duplicate-singleton#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/renovations/{{capture_27_4_1}}/start-work
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

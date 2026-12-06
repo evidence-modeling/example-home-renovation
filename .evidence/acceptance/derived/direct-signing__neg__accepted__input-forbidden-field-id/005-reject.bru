@@ -1,0 +1,35 @@
+meta {
+  name: direct-signing__neg__accepted__input-forbidden-field-id#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/renovations/{{capture_33_1_1}}/handover/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {
+    "accepted_scope": "客厅墙面翻新",
+    "id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

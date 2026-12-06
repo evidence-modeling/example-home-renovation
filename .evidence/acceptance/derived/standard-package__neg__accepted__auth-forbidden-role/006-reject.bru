@@ -1,0 +1,34 @@
+meta {
+  name: standard-package__neg__accepted__auth-forbidden-role#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/renovations/{{capture_49_2_1}}/handover/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f04e157f-d101-52df-a9c2-512a3af90b15
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {
+    "accepted_scope": "整屋基础装修"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

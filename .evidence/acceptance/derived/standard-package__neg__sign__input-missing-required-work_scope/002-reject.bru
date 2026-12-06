@@ -1,0 +1,38 @@
+meta {
+  name: standard-package__neg__sign__input-missing-required-work_scope#reject
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/packages/{{capture_62_1_1}}/renovations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {
+    "selected_offer_id": "standard-package-offer"
+  }
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["selected_offer_id", bru.getVar("identity_62_1")]]));
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

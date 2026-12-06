@@ -1,0 +1,32 @@
+meta {
+  name: standard-package__neg__handover__auth-forbidden-role#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/renovations/{{capture_53_2_1}}/handover
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
