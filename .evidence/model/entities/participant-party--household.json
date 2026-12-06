@@ -5,5 +5,22 @@
   "kind": "party",
   "name": "Client Household",
   "label": "委托家庭",
-  "key": "party.household"
+  "key": "party.household",
+  "contextRef": "d59ebe19-8f01-5b97-b341-0fc91a6a027b",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "委托家庭编号",
+      "meaning": "唯一标识委托家庭的编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "委托家庭名称",
+      "meaning": "委托家庭对业务人员展示的名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
 }

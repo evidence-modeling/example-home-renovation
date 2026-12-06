@@ -1,0 +1,12 @@
+{
+  "type": "entity",
+  "id": "6174ab1c-b28d-51e5-82da-42eaa1ab048f",
+  "category": "context",
+  "kind": "domain",
+  "name": "Renovation Service Providers",
+  "label": "装修服务商",
+  "rootRefs": [
+    "97f618f0-3120-55a7-9543-9b220cb6dd57"
+  ],
+  "key": "context.service-providers"
+}

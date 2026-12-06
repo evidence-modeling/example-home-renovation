@@ -5,5 +5,22 @@
   "kind": "party",
   "name": "Renovation Studio",
   "label": "装修工作室",
-  "key": "party.studio"
+  "key": "party.studio",
+  "contextRef": "6174ab1c-b28d-51e5-82da-42eaa1ab048f",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "装修工作室编号",
+      "meaning": "唯一标识装修工作室的编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "装修工作室名称",
+      "meaning": "装修工作室对业务人员展示的名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
 }

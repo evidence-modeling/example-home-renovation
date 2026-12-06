@@ -1,0 +1,12 @@
+{
+  "type": "entity",
+  "id": "d59ebe19-8f01-5b97-b341-0fc91a6a027b",
+  "category": "context",
+  "kind": "domain",
+  "name": "Renovation Clients",
+  "label": "装修客户",
+  "rootRefs": [
+    "5aeee5ff-bba9-599a-a3cf-65821ce1ed2c"
+  ],
+  "key": "context.clients"
+}
