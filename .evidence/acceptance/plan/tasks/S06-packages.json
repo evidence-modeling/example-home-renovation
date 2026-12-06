@@ -1,0 +1,193 @@
+{
+  "id": "S06",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /packages",
+  "dependsOn": [
+    "T01"
+  ],
+  "introducedIn": {
+    "flowId": "standard-package",
+    "flowFolder": "00-smoke/flow-002",
+    "stepSeq": 1,
+    "stepRef": "standard-package#offer",
+    "bruFile": "00-smoke/flow-002/001-offer.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+    "method": "POST",
+    "path": "/packages",
+    "itemPath": "/packages/{packageId}",
+    "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+    "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+    "purpose": "propose",
+    "shape": "collection",
+    "summary": "提交装修服务套餐（模型未声明所属征询）",
+    "allowedRoles": [
+      "f315701f-6c79-5701-aeaa-88e1ce972e56"
+    ],
+    "callerFields": [
+      {
+        "name": "package_code",
+        "required": true,
+        "type": "id"
+      },
+      {
+        "name": "work_scope",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+    "method": "GET",
+    "path": "/packages/{packageId}",
+    "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+    "responseShape": "item",
+    "allowedRoles": [
+      "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
+      "f315701f-6c79-5701-aeaa-88e1ce972e56"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:sign-renovation"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "targetRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "rel": "ev:sign-renovation",
+      "templateKey": "sign-renovation",
+      "title": "接受装修服务套餐并签署装修服务合同",
+      "target": "/packages/{packageId}/renovations",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "targetRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "rel": "ev:sign-renovation",
+      "templateKey": "sign-renovation",
+      "title": "接受装修服务套餐并签署装修服务合同",
+      "target": "/packages/{packageId}/renovations",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.proposal.package-deadline",
+      "kind": "derivation",
+      "label": "装修服务套餐自发起起 168 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"168h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-002",
+    "prefixFiles": [
+      "00-smoke/flow-002/001-offer.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-offer.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "standard-package__neg__offer__auth-forbidden-role",
+        "folder": "30-derived-neg/standard-package__neg__offer__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#offer",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "standard-package__neg__offer__input-missing-required-package_code",
+        "folder": "30-derived-neg/standard-package__neg__offer__input-missing-required-package_code",
+        "rule": "input.missing_required",
+        "key": "package_code",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#offer",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__input-missing-required-package_code --env test --bail)"
+      },
+      {
+        "id": "standard-package__neg__offer__input-missing-required-work_scope",
+        "folder": "30-derived-neg/standard-package__neg__offer__input-missing-required-work_scope",
+        "rule": "input.missing_required",
+        "key": "work_scope",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#offer",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__input-missing-required-work_scope --env test --bail)"
+      },
+      {
+        "id": "standard-package__neg__offer__input-forbidden-field-id",
+        "folder": "30-derived-neg/standard-package__neg__offer__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#offer",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

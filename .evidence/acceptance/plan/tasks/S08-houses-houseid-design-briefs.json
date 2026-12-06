@@ -1,0 +1,226 @@
+{
+  "id": "S08",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /houses/{houseId}/design-briefs",
+  "dependsOn": [
+    "T01"
+  ],
+  "introducedIn": {
+    "flowId": "custom-design",
+    "flowFolder": "00-smoke/flow-003",
+    "stepSeq": 1,
+    "stepRef": "custom-design#brief",
+    "bruFile": "00-smoke/flow-003/001-brief.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+    "method": "POST",
+    "path": "/houses/{houseId}/design-briefs",
+    "itemPath": "/design-briefs/{briefId}",
+    "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+    "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+    "purpose": "open",
+    "shape": "collection",
+    "summary": "发起装修方案征询，向对方征询方案",
+    "allowedRoles": [
+      "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+    ],
+    "callerFields": [
+      {
+        "name": "work_scope",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+    "method": "GET",
+    "path": "/design-briefs/{briefId}",
+    "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+    "responseShape": "item",
+    "allowedRoles": [
+      "add85db1-ef8e-5043-95e0-8f73932cdf00",
+      "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:subject",
+    "ev:propose-design",
+    "ev:sign-renovation"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "targetRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "rel": "ev:propose-design",
+      "templateKey": "propose-design",
+      "title": "提交装修方案提案，回应装修方案征询",
+      "target": "/design-briefs/{briefId}/designs",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "revision",
+          "prompt": "方案轮次",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "targetRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "rel": "ev:sign-renovation",
+      "templateKey": "sign-renovation",
+      "title": "签署装修服务合同，双方权责自此成立",
+      "target": "/renovations",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "targetRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "rel": "ev:propose-design",
+      "templateKey": "propose-design",
+      "title": "提交装修方案提案，回应装修方案征询",
+      "target": "/design-briefs/{briefId}/designs",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "revision",
+          "prompt": "方案轮次",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "targetRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "rel": "ev:sign-renovation",
+      "templateKey": "sign-renovation",
+      "title": "签署装修服务合同，双方权责自此成立",
+      "target": "/renovations",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.rfp.design-brief-deadline",
+      "kind": "derivation",
+      "label": "装修方案征询自发起起 168 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"168h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-003",
+    "prefixFiles": [
+      "00-smoke/flow-003/001-brief.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-brief.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "custom-design__neg__brief__auth-forbidden-role",
+        "folder": "30-derived-neg/custom-design__neg__brief__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "add85db1-ef8e-5043-95e0-8f73932cdf00",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#brief",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__brief__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__brief__input-missing-required-work_scope",
+        "folder": "30-derived-neg/custom-design__neg__brief__input-missing-required-work_scope",
+        "rule": "input.missing_required",
+        "key": "work_scope",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#brief",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__brief__input-missing-required-work_scope --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__brief__input-forbidden-field-id",
+        "folder": "30-derived-neg/custom-design__neg__brief__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#brief",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__brief__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

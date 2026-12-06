@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "2.0",
+  "paths": {
+    "acceptanceDir": ".evidence/acceptance",
+    "releaseDir": ".evidence/delivery/release",
+    "rulesDir": ".evidence/model/rules",
+    "guideFile": ".evidence/acceptance/PLAN.md",
+    "triageFile": ".evidence/acceptance/plan/triage.json"
+  },
+  "model": {
+    "id": "home-renovation",
+    "name": "家庭装修服务",
+    "version": "1.0.0",
+    "hypermediaFormat": "hal",
+    "mediaType": "application/hal+json"
+  },
+  "env": {
+    "host": "http://localhost:8080",
+    "environment": "test"
+  },
+  "contexts": [
+    {
+      "id": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "kind": "channel",
+      "name": "定制装修磋商",
+      "routeCount": 4
+    },
+    {
+      "id": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "kind": "channel",
+      "name": "装修套餐选购",
+      "routeCount": 2
+    },
+    {
+      "id": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+      "kind": "domain",
+      "name": "房屋资料",
+      "routeCount": 2
+    },
+    {
+      "id": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "fulfillment",
+      "name": "家庭装修服务",
+      "routeCount": 12
+    }
+  ],
+  "tierCounts": {
+    "smoke": 3,
+    "happy": 0,
+    "authored_negative": 0,
+    "derived_negative": 66
+  },
+  "contract": {
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "avoidLoadingFullFiles": [
+      ".evidence/delivery/release/projection.json",
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "requestContextHeaders": {
+      "role": "x-evidence-role",
+      "asOf": "x-evidence-asof"
+    },
+    "pipelineOrder": [
+      "Match method and path; otherwise 404 route.missing.",
+      "Check the caller against allowedRoles before parsing or validating input; otherwise 403 role.forbidden.",
+      "Reject id and server-owned fields with 422 input.forbiddenField (error: INVALID_INPUT).",
+      "Reject missing required fields, unknown properties, invalid values or an invalid clock with 422 input.invalid (error: INVALID_INPUT).",
+      "Resolve causal parents (404 resource.missing) and enforce state, singleton and breach-branch constraints (409 state.conflict).",
+      "Evaluate CEL guards, derivations and invariants, and resolve capabilities against the injected asOf; use the operation’s declared 409/422 responses."
+    ],
+    "hypermedia": {
+      "mediaType": "application/hal+json",
+      "actionContainer": "_links",
+      "curie": {
+        "name": "ev",
+        "href": "https://evidence.local/rels/{rel}",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ]
+    },
+    "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state between requests in the same flow."
+  },
+  "queue": [
+    {
+      "id": "T00",
+      "kind": "foundation",
+      "title": "Build the shared backend foundation",
+      "dependsOn": [],
+      "file": ".evidence/acceptance/plan/tasks/T00-foundation.json"
+    },
+    {
+      "id": "T01",
+      "kind": "domain_seed",
+      "title": "Implement read-only domain resources and seed fixtures",
+      "dependsOn": [
+        "T00"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/T01-domain-seeds.json"
+    },
+    {
+      "id": "S01",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /renovations",
+      "dependsOn": [
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S01-renovations.json"
+    },
+    {
+      "id": "S02",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /renovations/{contractId}/start-work",
+      "dependsOn": [
+        "S01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S02-renovations-contractid-start-work.json"
+    },
+    {
+      "id": "S03",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /renovations/{contractId}/start-work/confirmation",
+      "dependsOn": [
+        "S02"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S03-renovations-contractid-start-work-confirmation.json"
+    },
+    {
+      "id": "S04",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /renovations/{contractId}/handover",
+      "dependsOn": [
+        "S03"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S04-renovations-contractid-handover.json"
+    },
+    {
+      "id": "S05",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /renovations/{contractId}/handover/confirmation",
+      "dependsOn": [
+        "S04"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S05-renovations-contractid-handover-confirmation.json"
+    },
+    {
+      "id": "S06",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /packages",
+      "dependsOn": [
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S06-packages.json"
+    },
+    {
+      "id": "S07",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /packages/{packageId}/renovations",
+      "dependsOn": [
+        "S06"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S07-packages-packageid-renovations.json"
+    },
+    {
+      "id": "S08",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /houses/{houseId}/design-briefs",
+      "dependsOn": [
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S08-houses-houseid-design-briefs.json"
+    },
+    {
+      "id": "S09",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /design-briefs/{briefId}/designs",
+      "dependsOn": [
+        "S08"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S09-design-briefs-briefid-designs.json"
+    },
+    {
+      "id": "S10",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /designs/{designId}/renovations",
+      "dependsOn": [
+        "S08",
+        "S09"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S10-designs-designid-renovations.json"
+    },
+    {
+      "id": "G99",
+      "kind": "gate",
+      "title": "Run the layered acceptance gates",
+      "dependsOn": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/G99-gates.json"
+    }
+  ]
+}

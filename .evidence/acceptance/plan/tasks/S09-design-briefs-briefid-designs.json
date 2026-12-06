@@ -1,0 +1,236 @@
+{
+  "id": "S09",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /design-briefs/{briefId}/designs",
+  "dependsOn": [
+    "S08"
+  ],
+  "introducedIn": {
+    "flowId": "custom-design",
+    "flowFolder": "00-smoke/flow-003",
+    "stepSeq": 2,
+    "stepRef": "custom-design#first-design",
+    "bruFile": "00-smoke/flow-003/002-first-design.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+    "method": "POST",
+    "path": "/design-briefs/{briefId}/designs",
+    "itemPath": "/designs/{designId}",
+    "entityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+    "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+    "purpose": "propose",
+    "shape": "collection",
+    "summary": "提交装修方案提案，回应装修方案征询",
+    "allowedRoles": [
+      "add85db1-ef8e-5043-95e0-8f73932cdf00"
+    ],
+    "callerFields": [
+      {
+        "name": "revision",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "work_scope",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+    "method": "GET",
+    "path": "/designs/{designId}",
+    "entityRef": "60761307-7ffd-5309-b368-86b574eaf818",
+    "responseShape": "item",
+    "allowedRoles": [
+      "add85db1-ef8e-5043-95e0-8f73932cdf00",
+      "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:rfp",
+    "ev:sign-renovation"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "targetRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "rel": "ev:sign-renovation",
+      "templateKey": "sign-renovation",
+      "title": "接受装修方案提案并签署装修服务合同",
+      "target": "/designs/{designId}/renovations",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+      "targetRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "rel": "ev:sign-renovation",
+      "templateKey": "sign-renovation",
+      "title": "接受装修方案提案并签署装修服务合同",
+      "target": "/designs/{designId}/renovations",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "work_scope",
+          "prompt": "约定施工范围",
+          "required": true
+        },
+        {
+          "name": "design_brief_id",
+          "prompt": "定制征询编号",
+          "required": false
+        },
+        {
+          "name": "selected_offer_id",
+          "prompt": "选定方案或套餐编号",
+          "required": false
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.proposal.design-deadline",
+      "kind": "derivation",
+      "label": "装修方案提案自发起起 72 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"72h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-003",
+    "prefixFiles": [
+      "00-smoke/flow-003/001-brief.bru",
+      "00-smoke/flow-003/002-first-design.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-brief.bru 00-smoke/flow-003/002-first-design.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "custom-design__neg__first-design__auth-forbidden-role",
+        "folder": "30-derived-neg/custom-design__neg__first-design__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#first-design",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__first-design__input-missing-required-revision",
+        "folder": "30-derived-neg/custom-design__neg__first-design__input-missing-required-revision",
+        "rule": "input.missing_required",
+        "key": "revision",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#first-design",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-missing-required-revision --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__first-design__input-missing-required-work_scope",
+        "folder": "30-derived-neg/custom-design__neg__first-design__input-missing-required-work_scope",
+        "rule": "input.missing_required",
+        "key": "work_scope",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#first-design",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-missing-required-work_scope --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__first-design__input-forbidden-field-id",
+        "folder": "30-derived-neg/custom-design__neg__first-design__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#first-design",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "custom-design__neg__revised-design__auth-forbidden-role",
+        "folder": "30-derived-neg/custom-design__neg__revised-design__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#revised-design",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__revised-design__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__revised-design__input-missing-required-revision",
+        "folder": "30-derived-neg/custom-design__neg__revised-design__input-missing-required-revision",
+        "rule": "input.missing_required",
+        "key": "revision",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#revised-design",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__revised-design__input-missing-required-revision --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__revised-design__input-missing-required-work_scope",
+        "folder": "30-derived-neg/custom-design__neg__revised-design__input-missing-required-work_scope",
+        "rule": "input.missing_required",
+        "key": "work_scope",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#revised-design",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__revised-design__input-missing-required-work_scope --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__revised-design__input-forbidden-field-id",
+        "folder": "30-derived-neg/custom-design__neg__revised-design__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#revised-design",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__revised-design__input-forbidden-field-id --env test --bail)"
+      }
+    ]
+  }
+}

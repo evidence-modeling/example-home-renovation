@@ -1,0 +1,215 @@
+{
+  "id": "S05",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /renovations/{contractId}/handover/confirmation",
+  "dependsOn": [
+    "S04"
+  ],
+  "introducedIn": {
+    "flowId": "direct-signing",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 5,
+    "stepRef": "direct-signing#accepted",
+    "bruFile": "00-smoke/flow-001/005-accepted.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+    "method": "POST",
+    "path": "/renovations/{contractId}/handover/confirmation",
+    "itemPath": "/handover-confirmations/{handoverConfirmationId}",
+    "entityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+    "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记竣工验收确认",
+    "allowedRoles": [
+      "f72b5106-993d-5bec-aab9-4de5ca177d48"
+    ],
+    "callerFields": [
+      {
+        "name": "accepted_scope",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
+    "method": "GET",
+    "path": "/handover-confirmations/{handoverConfirmationId}",
+    "entityRef": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+    "responseShape": "item",
+    "allowedRoles": [
+      "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "f04e157f-d101-52df-a9c2-512a3af90b15"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [
+    {
+      "id": "rule.handover-completed",
+      "kind": "completion",
+      "label": "在交付窗口内确认验收",
+      "targetAttr": null,
+      "expression": "confirmation.confirmed_at >= request.started_at && confirmation.confirmed_at <= request.expired_at"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-sign.bru",
+      "00-smoke/flow-001/002-start.bru",
+      "00-smoke/flow-001/003-started.bru",
+      "00-smoke/flow-001/004-handover.bru",
+      "00-smoke/flow-001/005-accepted.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-start.bru 00-smoke/flow-001/003-started.bru 00-smoke/flow-001/004-handover.bru 00-smoke/flow-001/005-accepted.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "direct-signing__neg__accepted__auth-forbidden-role",
+        "folder": "30-derived-neg/direct-signing__neg__accepted__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "f04e157f-d101-52df-a9c2-512a3af90b15",
+        "sourceFlowId": "direct-signing",
+        "sourceStepRef": "direct-signing#accepted",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__accepted__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "direct-signing__neg__accepted__input-missing-required-accepted_scope",
+        "folder": "30-derived-neg/direct-signing__neg__accepted__input-missing-required-accepted_scope",
+        "rule": "input.missing_required",
+        "key": "accepted_scope",
+        "sourceFlowId": "direct-signing",
+        "sourceStepRef": "direct-signing#accepted",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__accepted__input-missing-required-accepted_scope --env test --bail)"
+      },
+      {
+        "id": "direct-signing__neg__accepted__input-forbidden-field-id",
+        "folder": "30-derived-neg/direct-signing__neg__accepted__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "direct-signing",
+        "sourceStepRef": "direct-signing#accepted",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__accepted__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "direct-signing__neg__accepted__state-duplicate-singleton",
+        "folder": "30-derived-neg/direct-signing__neg__accepted__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "sourceFlowId": "direct-signing",
+        "sourceStepRef": "direct-signing#accepted",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__accepted__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "standard-package__neg__accepted__auth-forbidden-role",
+        "folder": "30-derived-neg/standard-package__neg__accepted__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "f04e157f-d101-52df-a9c2-512a3af90b15",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#accepted",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__accepted__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "standard-package__neg__accepted__input-missing-required-accepted_scope",
+        "folder": "30-derived-neg/standard-package__neg__accepted__input-missing-required-accepted_scope",
+        "rule": "input.missing_required",
+        "key": "accepted_scope",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#accepted",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__accepted__input-missing-required-accepted_scope --env test --bail)"
+      },
+      {
+        "id": "standard-package__neg__accepted__input-forbidden-field-id",
+        "folder": "30-derived-neg/standard-package__neg__accepted__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#accepted",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__accepted__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "standard-package__neg__accepted__state-duplicate-singleton",
+        "folder": "30-derived-neg/standard-package__neg__accepted__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#accepted",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__accepted__state-duplicate-singleton --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__accepted__auth-forbidden-role",
+        "folder": "30-derived-neg/custom-design__neg__accepted__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "f04e157f-d101-52df-a9c2-512a3af90b15",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#accepted",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__accepted__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__accepted__input-missing-required-accepted_scope",
+        "folder": "30-derived-neg/custom-design__neg__accepted__input-missing-required-accepted_scope",
+        "rule": "input.missing_required",
+        "key": "accepted_scope",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#accepted",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__accepted__input-missing-required-accepted_scope --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__accepted__input-forbidden-field-id",
+        "folder": "30-derived-neg/custom-design__neg__accepted__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#accepted",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__accepted__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "custom-design__neg__accepted__state-duplicate-singleton",
+        "folder": "30-derived-neg/custom-design__neg__accepted__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#accepted",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__accepted__state-duplicate-singleton --env test --bail)"
+      }
+    ]
+  }
+}
