@@ -1,31 +1,29 @@
 {
-  "id": "S10",
-  "kind": "slice",
+  "sliceKey": "sign-from-proposal.packageContractRenovation",
   "tier": "smoke",
-  "title": "Implement POST /designs/{designId}/renovations",
   "dependsOn": [
-    "S08",
-    "S09"
+    "proposeProposalPackage"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "custom-design",
-    "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 4,
-    "stepRef": "custom-design#sign",
-    "bruFile": "00-smoke/flow-003/004-sign.bru",
+    "flowId": "standard-package",
+    "flowFolder": "00-smoke/flow-002",
+    "stepSeq": 2,
+    "stepRef": "standard-package#sign",
+    "bruFile": "00-smoke/flow-002/002-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
   "postRoute": {
-    "id": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+    "id": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
     "method": "POST",
-    "path": "/designs/{designId}/renovations",
+    "path": "/packages/{packageId}/renovations",
     "itemPath": "/renovations/{contractId}",
     "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
     "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
     "purpose": "sign",
-    "shape": "collection",
-    "summary": "接受装修方案提案并签署装修服务合同",
+    "shape": "singleton",
+    "summary": "接受装修服务套餐并签署装修服务合同",
     "allowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
@@ -81,14 +79,24 @@
     }
   },
   "concurrency": {
-    "shape": "collection"
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
+      "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
   },
   "lineageRefs": [
-    "60761307-7ffd-5309-b368-86b574eaf818",
+    "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
     "cac2a808-316a-5b13-a943-8b414b06b0f9"
   ],
   "causalPredecessors": [
-    "60761307-7ffd-5309-b368-86b574eaf818",
+    "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
     "cac2a808-316a-5b13-a943-8b414b06b0f9"
   ],
   "capabilities": [],
@@ -124,7 +132,7 @@
       "conditional": false
     },
     {
-      "sourceRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "sourceRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
       "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
       "rel": "ev:request-handover",
       "templateKey": "request-handover",
@@ -135,7 +143,7 @@
       "conditional": false
     },
     {
-      "sourceRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "sourceRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
       "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
       "rel": "ev:request-start-work",
       "templateKey": "request-start-work",
@@ -150,44 +158,42 @@
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-003/001-brief.bru",
-      "00-smoke/flow-003/002-first-design.bru",
-      "00-smoke/flow-003/003-revised-design.bru",
-      "00-smoke/flow-003/004-sign.bru"
+      "00-smoke/flow-002/001-offer.bru",
+      "00-smoke/flow-002/002-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-brief.bru 00-smoke/flow-003/002-first-design.bru 00-smoke/flow-003/003-revised-design.bru 00-smoke/flow-003/004-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-offer.bru 00-smoke/flow-002/002-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "custom-design__neg__sign__auth-forbidden-role",
-        "folder": "30-derived-neg/custom-design__neg__sign__auth-forbidden-role",
+        "id": "standard-package__neg__sign__auth-forbidden-role",
+        "folder": "30-derived-neg/standard-package__neg__sign__auth-forbidden-role",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#sign",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__auth-forbidden-role --env test --bail)"
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#sign",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__sign__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "custom-design__neg__sign__input-missing-required-work_scope",
-        "folder": "30-derived-neg/custom-design__neg__sign__input-missing-required-work_scope",
+        "id": "standard-package__neg__sign__input-missing-required-work_scope",
+        "folder": "30-derived-neg/standard-package__neg__sign__input-missing-required-work_scope",
         "rule": "input.missing_required",
         "key": "work_scope",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#sign",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__input-missing-required-work_scope --env test --bail)"
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#sign",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__sign__input-missing-required-work_scope --env test --bail)"
       },
       {
-        "id": "custom-design__neg__sign__input-forbidden-field-signed_at",
-        "folder": "30-derived-neg/custom-design__neg__sign__input-forbidden-field-signed_at",
+        "id": "standard-package__neg__sign__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/standard-package__neg__sign__input-forbidden-field-signed_at",
         "rule": "input.forbidden_field",
         "key": "signed_at",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#sign",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__input-forbidden-field-signed_at --env test --bail)"
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#sign",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__sign__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
     "otherDerived": []

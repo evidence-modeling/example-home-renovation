@@ -1,11 +1,10 @@
 {
-  "id": "S09",
-  "kind": "slice",
+  "sliceKey": "proposeProposalDesign",
   "tier": "smoke",
-  "title": "Implement POST /design-briefs/{briefId}/designs",
   "dependsOn": [
-    "S08"
+    "openRfpDesignBrief"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "custom-design",
     "flowFolder": "00-smoke/flow-003",

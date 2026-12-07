@@ -1,11 +1,10 @@
 {
-  "id": "S02",
-  "kind": "slice",
+  "sliceKey": "requestRequestStartWork",
   "tier": "smoke",
-  "title": "Implement POST /renovations/{contractId}/start-work",
   "dependsOn": [
-    "S01"
+    "signContractRenovation"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "direct-signing",
     "flowFolder": "00-smoke/flow-001",

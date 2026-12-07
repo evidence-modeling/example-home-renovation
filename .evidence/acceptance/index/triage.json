@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "1.0",
   "cases": [
     {
       "id": "pre-request-missing-target",
@@ -35,7 +35,7 @@
       "id": "zero-requests-executed",
       "symptom": "Bruno reports 0 requests executed",
       "cause": "A tier was run without -r, or the command ran outside the Bruno collection root.",
-      "fix": "Run the exact (cd .evidence/acceptance && npx @usebruno/cli run ...) command from the task."
+      "fix": "Run the exact command from .evidence/acceptance/index/manifest.json or the affected slice card."
     }
   ]
 }

@@ -1,0 +1,396 @@
+{
+  "schemaVersion": "1.0",
+  "paths": {
+    "workspaceIndexFile": ".evidence/INDEX.md",
+    "acceptanceDir": ".evidence/acceptance",
+    "releaseDir": ".evidence/delivery/release",
+    "rulesDir": ".evidence/model/rules",
+    "manifestFile": ".evidence/acceptance/index/manifest.json",
+    "triageFile": ".evidence/acceptance/index/triage.json"
+  },
+  "model": {
+    "id": "home-renovation",
+    "name": "家庭装修服务",
+    "version": "1.0.0",
+    "digest": "sha256:bced5b62ab259f6a534f4fb9db7e24efae081fc7176afa0453505bafd393515a",
+    "hypermediaFormat": "hal",
+    "mediaType": "application/hal+json"
+  },
+  "env": {
+    "host": "http://localhost:8080",
+    "environment": "test"
+  },
+  "contexts": [
+    {
+      "id": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "kind": "channel",
+      "name": "定制装修磋商",
+      "routeCount": 4
+    },
+    {
+      "id": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "kind": "channel",
+      "name": "装修套餐选购",
+      "routeCount": 2
+    },
+    {
+      "id": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+      "kind": "domain",
+      "name": "房屋资料",
+      "routeCount": 2
+    },
+    {
+      "id": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "fulfillment",
+      "name": "家庭装修服务",
+      "routeCount": 12
+    }
+  ],
+  "tierCounts": {
+    "smoke": 3,
+    "happy": 0,
+    "authored_negative": 0,
+    "derived_negative": 32
+  },
+  "contract": {
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "avoidLoadingFullFiles": [
+      ".evidence/delivery/release/projection.json",
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "requestContextHeaders": {
+      "role": "x-evidence-role",
+      "asOf": "x-evidence-asof"
+    },
+    "pipelineOrder": [
+      {
+        "step": 1,
+        "check": "route_match",
+        "status": 404,
+        "code": "route.missing"
+      },
+      {
+        "step": 2,
+        "check": "role_auth",
+        "status": 403,
+        "code": "role.forbidden",
+        "error": "role.forbidden"
+      },
+      {
+        "step": 3,
+        "check": "forbidden_fields",
+        "status": 422,
+        "code": "input.forbiddenField",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 4,
+        "check": "schema_validation",
+        "status": 422,
+        "code": "input.invalid",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 5,
+        "check": "parent_and_state",
+        "status": [
+          404,
+          409
+        ],
+        "codes": [
+          "resource.missing",
+          "state.conflict"
+        ]
+      },
+      {
+        "step": 6,
+        "check": "rules_and_capabilities",
+        "status": [
+          409,
+          422,
+          502,
+          503
+        ],
+        "codes": [
+          "guard.rejected",
+          "invariant.violated",
+          "derivation.failed",
+          "capability.rejected",
+          "capability.contractViolation",
+          "capability.missingProvider"
+        ]
+      }
+    ],
+    "hypermedia": {
+      "format": "hal",
+      "mediaType": "application/hal+json",
+      "actionContainer": "_links",
+      "curie": {
+        "name": "ev",
+        "href": "https://evidence.local/rels/{rel}",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ]
+    },
+    "backend": {
+      "immutability": "Append immutable business evidence. Record exceptions as new compensation or handoff facts, never edits to history.",
+      "instanceOwnership": "Bind the authenticated caller to the parties of the specific contract or inquiry. Verify parent-child ownership and keep causal parent instance IDs for navigation.",
+      "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
+      "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
+      "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. When deployed separately, follow deployment-topology.json without changing public addresses.",
+      "httpCaching": "Follow the GET cacheContract and OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
+    }
+  },
+  "domainResources": {
+    "contexts": [
+      {
+        "id": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+        "name": "房屋资料",
+        "rootRefs": [
+          "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "id": "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "method": "GET",
+        "path": "/houses",
+        "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+        "responseShape": "collection",
+        "allowedRoles": [],
+        "cacheContract": {
+          "cacheControl": "private, no-cache",
+          "vary": [
+            "Accept",
+            "Authorization",
+            "x-evidence-role"
+          ],
+          "supportsEtag": true
+        },
+        "outgoingLinks": [
+          "self"
+        ],
+        "outgoingTemplates": [],
+        "outgoingAffordances": []
+      },
+      {
+        "id": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "method": "GET",
+        "path": "/houses/{houseId}",
+        "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
+        "responseShape": "item",
+        "allowedRoles": [],
+        "cacheContract": {
+          "cacheControl": "private, no-cache",
+          "vary": [
+            "Accept",
+            "Authorization",
+            "x-evidence-role"
+          ],
+          "supportsEtag": true
+        },
+        "outgoingLinks": [
+          "self",
+          "ev:open-design-brief"
+        ],
+        "outgoingTemplates": [],
+        "outgoingAffordances": [
+          {
+            "sourceRouteId": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+            "targetRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+            "rel": "ev:open-design-brief",
+            "templateKey": "open-design-brief",
+            "title": "发起装修方案征询，向对方征询方案",
+            "target": "/houses/{houseId}/design-briefs",
+            "contentType": "application/json",
+            "properties": [
+              {
+                "name": "work_scope",
+                "prompt": "约定施工范围",
+                "required": true
+              }
+            ],
+            "conditional": false
+          }
+        ]
+      }
+    ],
+    "seeds": [
+      {
+        "ref": "custom-design#register-house",
+        "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "path": "/houses/house-18",
+        "dependsOn": [],
+        "values": {
+          "id": "house-18",
+          "address": "示例路 18 号"
+        },
+        "instanceId": "house-18",
+        "flowIds": [
+          "custom-design"
+        ]
+      }
+    ]
+  },
+  "slices": [
+    {
+      "sliceKey": "confirmConfirmationHandover",
+      "routeId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+      "method": "POST",
+      "path": "/renovations/{contractId}/handover/confirmation",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestHandover"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:dead135f77904326ffb5dd7e476346f50d83466e86a92d11de6e08a22340648a",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationHandover.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationStartWork",
+      "routeId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+      "method": "POST",
+      "path": "/renovations/{contractId}/start-work/confirmation",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestStartWork"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:729d59929a47a375891ef76324662fc5fa60815af6fce2a603ae7f956999d703",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationStartWork.json"
+    },
+    {
+      "sliceKey": "openRfpDesignBrief",
+      "routeId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "method": "POST",
+      "path": "/houses/{houseId}/design-briefs",
+      "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:b80e12cd43cf430aa3eec0cf7f6b74257efa41abf641a53c2ef5a2e7e6576a9b",
+      "file": ".evidence/acceptance/index/slices/openRfpDesignBrief.json"
+    },
+    {
+      "sliceKey": "proposeProposalDesign",
+      "routeId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "method": "POST",
+      "path": "/design-briefs/{briefId}/designs",
+      "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpDesignBrief"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:89408a79f4301d7c76b3f5b9943fca0b6ccfc6176d94f19d794d2afd0fb058a1",
+      "file": ".evidence/acceptance/index/slices/proposeProposalDesign.json"
+    },
+    {
+      "sliceKey": "proposeProposalPackage",
+      "routeId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "method": "POST",
+      "path": "/packages",
+      "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:daf37eacd66221c379a86081430ff19b291e1bd7aaf444a53ad5a53c76934fe1",
+      "file": ".evidence/acceptance/index/slices/proposeProposalPackage.json"
+    },
+    {
+      "sliceKey": "requestRequestHandover",
+      "routeId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "method": "POST",
+      "path": "/renovations/{contractId}/handover",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationStartWork"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8cb4042136b828a70b14796b4d39727678a48083b46e1c3b609fafc7b16c3a1f",
+      "file": ".evidence/acceptance/index/slices/requestRequestHandover.json"
+    },
+    {
+      "sliceKey": "requestRequestStartWork",
+      "routeId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "method": "POST",
+      "path": "/renovations/{contractId}/start-work",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractRenovation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9681a8f4588b4faffa1694459507188dc6bdb017d335133edb0a771922d10c03",
+      "file": ".evidence/acceptance/index/slices/requestRequestStartWork.json"
+    },
+    {
+      "sliceKey": "sign-from-proposal.designContractRenovation",
+      "routeId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "method": "POST",
+      "path": "/designs/{designId}/renovations",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpDesignBrief",
+        "proposeProposalDesign"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:414e29fb4ecbcceefbf4fcb49c9aed68c381752a8761c87d274a48ed026da61b",
+      "file": ".evidence/acceptance/index/slices/sign-from-proposal.designContractRenovation.json"
+    },
+    {
+      "sliceKey": "sign-from-proposal.packageContractRenovation",
+      "routeId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "method": "POST",
+      "path": "/packages/{packageId}/renovations",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "tier": "smoke",
+      "dependsOn": [
+        "proposeProposalPackage"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:be65f15630cbcd0f821642d7e456c3d99c49b202466dd8ec6ea9114809ef3dda",
+      "file": ".evidence/acceptance/index/slices/sign-from-proposal.packageContractRenovation.json"
+    },
+    {
+      "sliceKey": "signContractRenovation",
+      "routeId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "method": "POST",
+      "path": "/renovations",
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:800a3dab174e0fdb3975cfce6707ecc79e133180ecb57b59b13bdd9a425305e6",
+      "file": ".evidence/acceptance/index/slices/signContractRenovation.json"
+    }
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": null,
+    "authoredNegative": null,
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 rfp.design-brief.expired_at、proposal.design.expired_at、proposal.package.expired_at、request.handover.expired_at、request.start-work.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ]
+}

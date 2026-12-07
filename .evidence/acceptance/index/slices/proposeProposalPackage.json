@@ -1,11 +1,8 @@
 {
-  "id": "S06",
-  "kind": "slice",
+  "sliceKey": "proposeProposalPackage",
   "tier": "smoke",
-  "title": "Implement POST /packages",
-  "dependsOn": [
-    "T01"
-  ],
+  "dependsOn": [],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "standard-package",
     "flowFolder": "00-smoke/flow-002",

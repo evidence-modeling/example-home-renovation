@@ -1,11 +1,8 @@
 {
-  "id": "S08",
-  "kind": "slice",
+  "sliceKey": "openRfpDesignBrief",
   "tier": "smoke",
-  "title": "Implement POST /houses/{houseId}/design-briefs",
-  "dependsOn": [
-    "T01"
-  ],
+  "dependsOn": [],
+  "dependsOnDomainSeeds": true,
   "introducedIn": {
     "flowId": "custom-design",
     "flowFolder": "00-smoke/flow-003",

@@ -1,11 +1,10 @@
 {
-  "id": "S04",
-  "kind": "slice",
+  "sliceKey": "requestRequestHandover",
   "tier": "smoke",
-  "title": "Implement POST /renovations/{contractId}/handover",
   "dependsOn": [
-    "S03"
+    "confirmConfirmationStartWork"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "direct-signing",
     "flowFolder": "00-smoke/flow-001",

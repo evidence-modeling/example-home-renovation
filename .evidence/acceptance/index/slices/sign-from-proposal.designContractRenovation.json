@@ -1,30 +1,30 @@
 {
-  "id": "S01",
-  "kind": "slice",
+  "sliceKey": "sign-from-proposal.designContractRenovation",
   "tier": "smoke",
-  "title": "Implement POST /renovations",
   "dependsOn": [
-    "T01"
+    "openRfpDesignBrief",
+    "proposeProposalDesign"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "direct-signing",
-    "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 1,
-    "stepRef": "direct-signing#sign",
-    "bruFile": "00-smoke/flow-001/001-sign.bru",
+    "flowId": "custom-design",
+    "flowFolder": "00-smoke/flow-003",
+    "stepSeq": 4,
+    "stepRef": "custom-design#sign",
+    "bruFile": "00-smoke/flow-003/004-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
   "postRoute": {
-    "id": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+    "id": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
     "method": "POST",
-    "path": "/renovations",
+    "path": "/designs/{designId}/renovations",
     "itemPath": "/renovations/{contractId}",
     "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
     "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
     "purpose": "sign",
     "shape": "collection",
-    "summary": "签署装修服务合同，双方权责自此成立",
+    "summary": "接受装修方案提案并签署装修服务合同",
     "allowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
@@ -83,9 +83,11 @@
     "shape": "collection"
   },
   "lineageRefs": [
+    "60761307-7ffd-5309-b368-86b574eaf818",
     "cac2a808-316a-5b13-a943-8b414b06b0f9"
   ],
   "causalPredecessors": [
+    "60761307-7ffd-5309-b368-86b574eaf818",
     "cac2a808-316a-5b13-a943-8b414b06b0f9"
   ],
   "capabilities": [],
@@ -121,7 +123,7 @@
       "conditional": false
     },
     {
-      "sourceRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "sourceRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
       "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
       "rel": "ev:request-handover",
       "templateKey": "request-handover",
@@ -132,7 +134,7 @@
       "conditional": false
     },
     {
-      "sourceRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "sourceRouteId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
       "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
       "rel": "ev:request-start-work",
       "templateKey": "request-start-work",
@@ -147,41 +149,44 @@
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
-      "00-smoke/flow-001/001-sign.bru"
+      "00-smoke/flow-003/001-brief.bru",
+      "00-smoke/flow-003/002-first-design.bru",
+      "00-smoke/flow-003/003-revised-design.bru",
+      "00-smoke/flow-003/004-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-brief.bru 00-smoke/flow-003/002-first-design.bru 00-smoke/flow-003/003-revised-design.bru 00-smoke/flow-003/004-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "direct-signing__neg__sign__auth-forbidden-role",
-        "folder": "30-derived-neg/direct-signing__neg__sign__auth-forbidden-role",
+        "id": "custom-design__neg__sign__auth-forbidden-role",
+        "folder": "30-derived-neg/custom-design__neg__sign__auth-forbidden-role",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
-        "sourceFlowId": "direct-signing",
-        "sourceStepRef": "direct-signing#sign",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__sign__auth-forbidden-role --env test --bail)"
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#sign",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "direct-signing__neg__sign__input-missing-required-work_scope",
-        "folder": "30-derived-neg/direct-signing__neg__sign__input-missing-required-work_scope",
+        "id": "custom-design__neg__sign__input-missing-required-work_scope",
+        "folder": "30-derived-neg/custom-design__neg__sign__input-missing-required-work_scope",
         "rule": "input.missing_required",
         "key": "work_scope",
-        "sourceFlowId": "direct-signing",
-        "sourceStepRef": "direct-signing#sign",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__sign__input-missing-required-work_scope --env test --bail)"
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#sign",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__input-missing-required-work_scope --env test --bail)"
       },
       {
-        "id": "direct-signing__neg__sign__input-forbidden-field-signed_at",
-        "folder": "30-derived-neg/direct-signing__neg__sign__input-forbidden-field-signed_at",
+        "id": "custom-design__neg__sign__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/custom-design__neg__sign__input-forbidden-field-signed_at",
         "rule": "input.forbidden_field",
         "key": "signed_at",
-        "sourceFlowId": "direct-signing",
-        "sourceStepRef": "direct-signing#sign",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__sign__input-forbidden-field-signed_at --env test --bail)"
+        "sourceFlowId": "custom-design",
+        "sourceStepRef": "custom-design#sign",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
     "otherDerived": []
