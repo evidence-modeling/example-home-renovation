@@ -190,67 +190,16 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-missing-required-revision --env test --bail)"
       },
       {
-        "id": "custom-design__neg__first-design__input-missing-required-work_scope",
-        "folder": "30-derived-neg/custom-design__neg__first-design__input-missing-required-work_scope",
-        "rule": "input.missing_required",
-        "key": "work_scope",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#first-design",
-        "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-missing-required-work_scope --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__first-design__input-forbidden-field-id",
-        "folder": "30-derived-neg/custom-design__neg__first-design__input-forbidden-field-id",
+        "id": "custom-design__neg__first-design__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/custom-design__neg__first-design__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#first-design",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "custom-design__neg__revised-design__auth-forbidden-role",
-        "folder": "30-derived-neg/custom-design__neg__revised-design__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#revised-design",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__revised-design__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__revised-design__input-missing-required-revision",
-        "folder": "30-derived-neg/custom-design__neg__revised-design__input-missing-required-revision",
-        "rule": "input.missing_required",
-        "key": "revision",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#revised-design",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__revised-design__input-missing-required-revision --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__revised-design__input-missing-required-work_scope",
-        "folder": "30-derived-neg/custom-design__neg__revised-design__input-missing-required-work_scope",
-        "rule": "input.missing_required",
-        "key": "work_scope",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#revised-design",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__revised-design__input-missing-required-work_scope --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__revised-design__input-forbidden-field-id",
-        "folder": "30-derived-neg/custom-design__neg__revised-design__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#revised-design",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__revised-design__input-forbidden-field-id --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

@@ -163,14 +163,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__started__input-missing-required-crew_code --env test --bail)"
       },
       {
-        "id": "direct-signing__neg__started__input-forbidden-field-id",
-        "folder": "30-derived-neg/direct-signing__neg__started__input-forbidden-field-id",
+        "id": "direct-signing__neg__started__input-forbidden-field-confirmed_at",
+        "folder": "30-derived-neg/direct-signing__neg__started__input-forbidden-field-confirmed_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "confirmed_at",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#started",
         "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__started__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__started__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
         "id": "direct-signing__neg__started__state-duplicate-singleton",
@@ -183,87 +183,6 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__started__state-duplicate-singleton --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "standard-package__neg__started__auth-forbidden-role",
-        "folder": "30-derived-neg/standard-package__neg__started__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "f72b5106-993d-5bec-aab9-4de5ca177d48",
-        "sourceFlowId": "standard-package",
-        "sourceStepRef": "standard-package#started",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__started__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "standard-package__neg__started__input-missing-required-crew_code",
-        "folder": "30-derived-neg/standard-package__neg__started__input-missing-required-crew_code",
-        "rule": "input.missing_required",
-        "key": "crew_code",
-        "sourceFlowId": "standard-package",
-        "sourceStepRef": "standard-package#started",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__started__input-missing-required-crew_code --env test --bail)"
-      },
-      {
-        "id": "standard-package__neg__started__input-forbidden-field-id",
-        "folder": "30-derived-neg/standard-package__neg__started__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "standard-package",
-        "sourceStepRef": "standard-package#started",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__started__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "standard-package__neg__started__state-duplicate-singleton",
-        "folder": "30-derived-neg/standard-package__neg__started__state-duplicate-singleton",
-        "rule": "state.duplicate_singleton",
-        "key": "119b560e-d346-59c0-9518-bb18f8922132",
-        "sourceFlowId": "standard-package",
-        "sourceStepRef": "standard-package#started",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__started__state-duplicate-singleton --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__started__auth-forbidden-role",
-        "folder": "30-derived-neg/custom-design__neg__started__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "f72b5106-993d-5bec-aab9-4de5ca177d48",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#started",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__started__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__started__input-missing-required-crew_code",
-        "folder": "30-derived-neg/custom-design__neg__started__input-missing-required-crew_code",
-        "rule": "input.missing_required",
-        "key": "crew_code",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#started",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__started__input-missing-required-crew_code --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__started__input-forbidden-field-id",
-        "folder": "30-derived-neg/custom-design__neg__started__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#started",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__started__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__started__state-duplicate-singleton",
-        "folder": "30-derived-neg/custom-design__neg__started__state-duplicate-singleton",
-        "rule": "state.duplicate_singleton",
-        "key": "119b560e-d346-59c0-9518-bb18f8922132",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#started",
-        "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__started__state-duplicate-singleton --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

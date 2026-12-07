@@ -184,24 +184,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__input-missing-required-package_code --env test --bail)"
       },
       {
-        "id": "standard-package__neg__offer__input-missing-required-work_scope",
-        "folder": "30-derived-neg/standard-package__neg__offer__input-missing-required-work_scope",
-        "rule": "input.missing_required",
-        "key": "work_scope",
-        "sourceFlowId": "standard-package",
-        "sourceStepRef": "standard-package#offer",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__input-missing-required-work_scope --env test --bail)"
-      },
-      {
-        "id": "standard-package__neg__offer__input-forbidden-field-id",
-        "folder": "30-derived-neg/standard-package__neg__offer__input-forbidden-field-id",
+        "id": "standard-package__neg__offer__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/standard-package__neg__offer__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "standard-package",
         "sourceStepRef": "standard-package#offer",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

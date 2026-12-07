@@ -164,14 +164,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__handover__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "direct-signing__neg__handover__input-forbidden-field-id",
-        "folder": "30-derived-neg/direct-signing__neg__handover__input-forbidden-field-id",
+        "id": "direct-signing__neg__handover__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/direct-signing__neg__handover__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#handover",
         "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__handover__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__handover__input-forbidden-field-expired_at --env test --bail)"
       },
       {
         "id": "direct-signing__neg__handover__state-duplicate-singleton",
@@ -184,67 +184,6 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__handover__state-duplicate-singleton --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "standard-package__neg__handover__auth-forbidden-role",
-        "folder": "30-derived-neg/standard-package__neg__handover__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "f72b5106-993d-5bec-aab9-4de5ca177d48",
-        "sourceFlowId": "standard-package",
-        "sourceStepRef": "standard-package#handover",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__handover__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "standard-package__neg__handover__input-forbidden-field-id",
-        "folder": "30-derived-neg/standard-package__neg__handover__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "standard-package",
-        "sourceStepRef": "standard-package#handover",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__handover__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "standard-package__neg__handover__state-duplicate-singleton",
-        "folder": "30-derived-neg/standard-package__neg__handover__state-duplicate-singleton",
-        "rule": "state.duplicate_singleton",
-        "key": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-        "sourceFlowId": "standard-package",
-        "sourceStepRef": "standard-package#handover",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__handover__state-duplicate-singleton --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__handover__auth-forbidden-role",
-        "folder": "30-derived-neg/custom-design__neg__handover__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "f72b5106-993d-5bec-aab9-4de5ca177d48",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#handover",
-        "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__handover__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__handover__input-forbidden-field-id",
-        "folder": "30-derived-neg/custom-design__neg__handover__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#handover",
-        "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__handover__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "custom-design__neg__handover__state-duplicate-singleton",
-        "folder": "30-derived-neg/custom-design__neg__handover__state-duplicate-singleton",
-        "rule": "state.duplicate_singleton",
-        "key": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-        "sourceFlowId": "custom-design",
-        "sourceStepRef": "custom-design#handover",
-        "stepCount": 8,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__handover__state-duplicate-singleton --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

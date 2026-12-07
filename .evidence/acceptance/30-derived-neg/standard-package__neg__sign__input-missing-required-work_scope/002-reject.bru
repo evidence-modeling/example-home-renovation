@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/packages/{{capture_19_1_1}}/renovations
+  url: {{host}}/packages/{{capture_17_1_1}}/renovations
   body: json
   auth: none
 }
@@ -24,7 +24,7 @@ body:json {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["selected_offer_id", bru.getVar("identity_19_1")]]));
+  req.setBody(Object.fromEntries([["selected_offer_id", bru.getVar("identity_17_1")]]));
 }
 
 assert {

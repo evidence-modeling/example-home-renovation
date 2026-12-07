@@ -48,7 +48,7 @@
     "smoke": 3,
     "happy": 0,
     "authored_negative": 0,
-    "derived_negative": 66
+    "derived_negative": 32
   },
   "contract": {
     "readOnlyPaths": [
