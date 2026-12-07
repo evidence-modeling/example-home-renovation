@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationStartWork",
   "tier": "smoke",
   "dependsOn": [
@@ -106,7 +106,6 @@
       "requestRequestHandover"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-001",
@@ -120,6 +119,7 @@
       {
         "id": "direct-signing__neg__started__auth-forbidden-role",
         "folder": "30-derived-neg/direct-signing__neg__started__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "f72b5106-993d-5bec-aab9-4de5ca177d48",
         "sourceFlowId": "direct-signing",
@@ -130,6 +130,7 @@
       {
         "id": "direct-signing__neg__started__input-missing-required-crew_code",
         "folder": "30-derived-neg/direct-signing__neg__started__input-missing-required-crew_code",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "crew_code",
         "sourceFlowId": "direct-signing",
@@ -140,6 +141,7 @@
       {
         "id": "direct-signing__neg__started__input-forbidden-field-confirmed_at",
         "folder": "30-derived-neg/direct-signing__neg__started__input-forbidden-field-confirmed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "confirmed_at",
         "sourceFlowId": "direct-signing",
@@ -150,6 +152,7 @@
       {
         "id": "direct-signing__neg__started__state-duplicate-singleton",
         "folder": "30-derived-neg/direct-signing__neg__started__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "119b560e-d346-59c0-9518-bb18f8922132",
         "sourceFlowId": "direct-signing",

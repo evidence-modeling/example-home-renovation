@@ -5,6 +5,7 @@
         "domainSeeds": [],
         "id": "direct-signing",
         "origin": "authored",
+        "primaryContextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "steps": [
           {
             "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
@@ -206,6 +207,7 @@
         "domainSeeds": [],
         "id": "standard-package",
         "origin": "authored",
+        "primaryContextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "steps": [
           {
             "actingRoleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
@@ -448,7 +450,7 @@
           }
         ],
         "storyKind": "primary",
-        "tier": "smoke"
+        "tier": "happy"
       },
       {
         "domainSeeds": [
@@ -468,6 +470,7 @@
         ],
         "id": "custom-design",
         "origin": "authored",
+        "primaryContextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
         "steps": [
           {
             "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
@@ -805,7 +808,7 @@
           }
         ],
         "storyKind": "primary",
-        "tier": "smoke"
+        "tier": "happy"
       },
       {
         "derivation": {
@@ -6186,7 +6189,7 @@
       },
       {
         "bailOnFailure": false,
-        "tier": "authored_negative"
+        "tier": "rule_counterexample"
       },
       {
         "bailOnFailure": false,
@@ -6194,5 +6197,5 @@
       }
     ]
   },
-  "version": 15
+  "version": 16
 }

@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "sign-from-proposal.packageContractRenovation",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "proposeProposalPackage"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "standard-package",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 2,
     "stepRef": "standard-package#sign",
-    "bruFile": "00-smoke/flow-002/002-sign.bru",
+    "bruFile": "10-happy-path/flow-001/002-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -101,19 +101,19 @@
       "requestRequestStartWork"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-002/001-offer.bru",
-      "00-smoke/flow-002/002-sign.bru"
+      "10-happy-path/flow-001/001-offer.bru",
+      "10-happy-path/flow-001/002-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-offer.bru 00-smoke/flow-002/002-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-offer.bru 10-happy-path/flow-001/002-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "standard-package__neg__sign__auth-forbidden-role",
         "folder": "30-derived-neg/standard-package__neg__sign__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
         "sourceFlowId": "standard-package",
@@ -124,6 +124,7 @@
       {
         "id": "standard-package__neg__sign__input-missing-required-work_scope",
         "folder": "30-derived-neg/standard-package__neg__sign__input-missing-required-work_scope",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "work_scope",
         "sourceFlowId": "standard-package",
@@ -134,6 +135,7 @@
       {
         "id": "standard-package__neg__sign__input-forbidden-field-signed_at",
         "folder": "30-derived-neg/standard-package__neg__sign__input-forbidden-field-signed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "signed_at",
         "sourceFlowId": "standard-package",

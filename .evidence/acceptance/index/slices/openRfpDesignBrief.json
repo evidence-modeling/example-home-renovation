@@ -1,15 +1,15 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "openRfpDesignBrief",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [],
   "dependsOnDomainSeeds": true,
   "introducedIn": {
     "flowId": "custom-design",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 1,
     "stepRef": "custom-design#brief",
-    "bruFile": "00-smoke/flow-003/001-brief.bru",
+    "bruFile": "10-happy-path/flow-002/001-brief.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -99,18 +99,18 @@
       "signContractRenovation"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-003/001-brief.bru"
+      "10-happy-path/flow-002/001-brief.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-brief.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-brief.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "custom-design__neg__brief__auth-forbidden-role",
         "folder": "30-derived-neg/custom-design__neg__brief__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "add85db1-ef8e-5043-95e0-8f73932cdf00",
         "sourceFlowId": "custom-design",
@@ -121,6 +121,7 @@
       {
         "id": "custom-design__neg__brief__input-missing-required-work_scope",
         "folder": "30-derived-neg/custom-design__neg__brief__input-missing-required-work_scope",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "work_scope",
         "sourceFlowId": "custom-design",
@@ -131,6 +132,7 @@
       {
         "id": "custom-design__neg__brief__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/custom-design__neg__brief__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
         "sourceFlowId": "custom-design",

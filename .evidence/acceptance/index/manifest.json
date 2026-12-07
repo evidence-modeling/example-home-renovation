@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
@@ -16,7 +16,7 @@
     "id": "home-renovation",
     "name": "家庭装修服务",
     "version": "1.0.0",
-    "digest": "sha256:bced5b62ab259f6a534f4fb9db7e24efae081fc7176afa0453505bafd393515a",
+    "digest": "sha256:1e3e239939d791563b40483fb79e2219539c23c176220f557644b143a4f997cd",
     "hypermediaFormat": "hal",
     "mediaType": "application/hal+json"
   },
@@ -51,9 +51,9 @@
     }
   ],
   "tierCounts": {
-    "smoke": 3,
-    "happy": 0,
-    "authored_negative": 0,
+    "smoke": 1,
+    "happy": 2,
+    "rule_counterexample": 0,
     "derived_negative": 32
   },
   "contract": {
@@ -216,7 +216,7 @@
         "requestRequestHandover"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fda780490f2e6f9df3b8cdf3d58b7ea9039166fa18eee9850d19300c10b15e93",
+      "digest": "sha256:09a94cfdf8f934b38eab0ad843d0e2cda1d415c35ea1f1584b3cff6dd39c25f3",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationHandover.json"
     },
     {
@@ -230,7 +230,7 @@
         "requestRequestStartWork"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e9f247fd4195f82d57f3d9ba5b076270df81f8cde397fbc440702b0339897dfe",
+      "digest": "sha256:c58a67b67d515c444f8ce82e66587ceda549c06c69f68bd86acdd0ea4567aa6d",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStartWork.json"
     },
     {
@@ -239,10 +239,10 @@
       "method": "POST",
       "path": "/houses/{houseId}/design-briefs",
       "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:3939c2986e8ec6e8fc4769cbfe86ca8639de371b8ef6b65446869720df56a253",
+      "digest": "sha256:7cc0185fb211986e657fa9b12f9802aea72aa3572bd40d515cc94520a120d13e",
       "file": ".evidence/acceptance/index/slices/openRfpDesignBrief.json"
     },
     {
@@ -251,12 +251,12 @@
       "method": "POST",
       "path": "/design-briefs/{briefId}/designs",
       "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "openRfpDesignBrief"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:081e5cfbc1693ec34b24cab0ddc99a35cb952191f694e2b03e256c5a88f37d83",
+      "digest": "sha256:43e1e6f236219f850d337cf95e967b1941b44af7b6f242daa9e975477e2cc569",
       "file": ".evidence/acceptance/index/slices/proposeProposalDesign.json"
     },
     {
@@ -265,10 +265,10 @@
       "method": "POST",
       "path": "/packages",
       "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2f167a247cadf3da73f60acf303f9fa50a32a57cbc404a83a838c02f9f0522af",
+      "digest": "sha256:1bad7f572962de27fd4c41f9372a195faf176cc8f5c58eddcee468c0b674afcc",
       "file": ".evidence/acceptance/index/slices/proposeProposalPackage.json"
     },
     {
@@ -282,7 +282,7 @@
         "confirmConfirmationStartWork"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1343500e205af8804a00c635bf8d090c8de844257b6d9595edf07d843c27c0b0",
+      "digest": "sha256:68bc3088ffe77e0be93ab824d70a4f7b784b809acac144125bd1d215944ee8bf",
       "file": ".evidence/acceptance/index/slices/requestRequestHandover.json"
     },
     {
@@ -296,7 +296,7 @@
         "signContractRenovation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ffbffa1242bba412b6d3bd67766af799eee308a7644a83eaa5348a356fdcf9d2",
+      "digest": "sha256:cf1cbeba8bbaeaeb79d9dc39912f73b01174b4fc4ca1147dd7114e6f0f1e7759",
       "file": ".evidence/acceptance/index/slices/requestRequestStartWork.json"
     },
     {
@@ -305,13 +305,13 @@
       "method": "POST",
       "path": "/designs/{designId}/renovations",
       "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "openRfpDesignBrief",
         "proposeProposalDesign"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6d28b304216a2033bec0c6efe5879689154561a139608dd11051ff37d66bb775",
+      "digest": "sha256:177f14bc42975f0666b243706877bc1dad13b3b09910d7f609bc46df5456630e",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.designContractRenovation.json"
     },
     {
@@ -320,12 +320,12 @@
       "method": "POST",
       "path": "/packages/{packageId}/renovations",
       "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "proposeProposalPackage"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bc3366f59b6678e13ec02f0c944c1ff2bcb21cf28d1d3246a58e69368649cc5a",
+      "digest": "sha256:7f24c78dc58bee567cf34e903c9ad4c98531d3dd9d47628caee90d9ba49ef194",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.packageContractRenovation.json"
     },
     {
@@ -337,15 +337,15 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7817a564d70098150eb2b3cc120dfec74eed21fee658190226eba9cf2cc878b7",
+      "digest": "sha256:252e11cbc343598698adca085abe242bd846307c92565491d750542662f1534d",
       "file": ".evidence/acceptance/index/slices/signContractRenovation.json"
     }
   ],
   "gates": {
     "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
-    "happy": null,
-    "authoredNegative": null,
-    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 30-derived-neg -r --env test)"
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "ruleCounterexamples": null,
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 30-derived-neg -r --env test)"
   },
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],

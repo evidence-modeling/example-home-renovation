@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "signContractRenovation",
   "tier": "smoke",
   "dependsOn": [],
@@ -89,7 +89,6 @@
       "requestRequestStartWork"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-001",
@@ -101,6 +100,7 @@
       {
         "id": "direct-signing__neg__sign__auth-forbidden-role",
         "folder": "30-derived-neg/direct-signing__neg__sign__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
         "sourceFlowId": "direct-signing",
@@ -111,6 +111,7 @@
       {
         "id": "direct-signing__neg__sign__input-missing-required-work_scope",
         "folder": "30-derived-neg/direct-signing__neg__sign__input-missing-required-work_scope",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "work_scope",
         "sourceFlowId": "direct-signing",
@@ -121,6 +122,7 @@
       {
         "id": "direct-signing__neg__sign__input-forbidden-field-signed_at",
         "folder": "30-derived-neg/direct-signing__neg__sign__input-forbidden-field-signed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "signed_at",
         "sourceFlowId": "direct-signing",

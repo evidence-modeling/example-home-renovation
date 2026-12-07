@@ -1,15 +1,15 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "proposeProposalPackage",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "standard-package",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 1,
     "stepRef": "standard-package#offer",
-    "bruFile": "00-smoke/flow-002/001-offer.bru",
+    "bruFile": "10-happy-path/flow-001/001-offer.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -92,18 +92,18 @@
       "sign-from-proposal.packageContractRenovation"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-002/001-offer.bru"
+      "10-happy-path/flow-001/001-offer.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-offer.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-offer.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "standard-package__neg__offer__auth-forbidden-role",
         "folder": "30-derived-neg/standard-package__neg__offer__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
         "sourceFlowId": "standard-package",
@@ -114,6 +114,7 @@
       {
         "id": "standard-package__neg__offer__input-missing-required-package_code",
         "folder": "30-derived-neg/standard-package__neg__offer__input-missing-required-package_code",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "package_code",
         "sourceFlowId": "standard-package",
@@ -124,6 +125,7 @@
       {
         "id": "standard-package__neg__offer__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/standard-package__neg__offer__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
         "sourceFlowId": "standard-package",
