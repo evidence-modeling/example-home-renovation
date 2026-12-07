@@ -61,12 +61,28 @@
     "method": "GET",
     "path": "/packages/{packageId}",
     "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+    "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
     "responseShape": "item",
     "allowedRoles": [
       "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
       "f315701f-6c79-5701-aeaa-88e1ce972e56"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "collection"
+  },
+  "lineageRefs": [],
+  "causalPredecessors": [],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

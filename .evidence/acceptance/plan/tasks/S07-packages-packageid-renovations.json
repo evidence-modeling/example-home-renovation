@@ -63,12 +63,44 @@
     "method": "GET",
     "path": "/renovations/{contractId}",
     "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+    "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
     "responseShape": "item",
     "allowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
+      "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+    "cac2a808-316a-5b13-a943-8b414b06b0f9"
+  ],
+  "causalPredecessors": [
+    "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+    "cac2a808-316a-5b13-a943-8b414b06b0f9"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

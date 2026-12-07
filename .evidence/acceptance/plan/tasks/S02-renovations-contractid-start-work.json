@@ -50,12 +50,42 @@
     "method": "GET",
     "path": "/start-work-requests/{startWorkRequestId}",
     "entityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+    "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
     "responseShape": "item",
     "allowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "entityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "e6be410d-cc32-5ea6-9173-bde42eec7935"
+  ],
+  "causalPredecessors": [
+    "e6be410d-cc32-5ea6-9173-bde42eec7935"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",
