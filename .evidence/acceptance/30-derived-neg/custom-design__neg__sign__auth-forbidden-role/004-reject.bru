@@ -25,13 +25,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["design_brief_id", bru.getVar("identity_25_1")], ["selected_offer_id", bru.getVar("identity_25_3")], ["work_scope", JSON.parse("\"厨房与卫生间翻新\"")]]));
-}
-
 assert {
   res.status: eq 403
   res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["design_brief_id", bru.getVar("identity_25_1")], ["selected_offer_id", bru.getVar("identity_25_3")], ["work_scope", JSON.parse("\"厨房与卫生间翻新\"")]]));
 }
 
 settings {

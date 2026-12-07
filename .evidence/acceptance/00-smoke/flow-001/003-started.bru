@@ -23,6 +23,18 @@ body:json {
   }
 }
 
+vars:post-response {
+  address_1_3: req.getUrl()
+  address_1_3_1: res.body?._links?.["ev:request-handover"]
+  identity_1_3: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-04-04T09:00:00Z"
+  res.body?.crew_code: eq "crew-07"
+}
+
 script:pre-request {
   const value = bru.getVar("address_1_2_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
@@ -47,18 +59,6 @@ script:pre-request {
   else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
   else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
-}
-
-vars:post-response {
-  address_1_3: req.getUrl()
-  address_1_3_1: res.body?._links?.["ev:request-handover"]
-  identity_1_3: res.body?.id
-}
-
-assert {
-  res.status: eq 201
-  res.body?.confirmed_at: eq "2026-04-04T09:00:00Z"
-  res.body?.crew_code: eq "crew-07"
 }
 
 tests {

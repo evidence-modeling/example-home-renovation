@@ -25,13 +25,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["selected_offer_id", bru.getVar("identity_20_1")], ["signed_at", JSON.parse("\"forged-value\"")], ["work_scope", JSON.parse("\"整屋基础装修\"")]]));
-}
-
 assert {
   res.status: eq 422
   res.body?.code: eq "input.forbiddenField"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["selected_offer_id", bru.getVar("identity_20_1")], ["signed_at", JSON.parse("\"forged-value\"")], ["work_scope", JSON.parse("\"整屋基础装修\"")]]));
 }
 
 settings {

@@ -24,13 +24,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["design_brief_id", bru.getVar("identity_27_1")], ["selected_offer_id", bru.getVar("identity_27_3")]]));
-}
-
 assert {
   res.status: eq 422
   res.body?.code: eq "input.invalid"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["design_brief_id", bru.getVar("identity_27_1")], ["selected_offer_id", bru.getVar("identity_27_3")]]));
 }
 
 settings {

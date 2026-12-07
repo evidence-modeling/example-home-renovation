@@ -25,6 +25,18 @@ body:json {
   }
 }
 
+vars:post-response {
+  capture_3_4_1: res.body?.id
+  address_3_4: req.getUrl()
+  address_3_4_1: res.body?._links?.["ev:request-start-work"]
+  identity_3_4: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.signed_at: eq "2026-04-03T09:00:00Z"
+}
+
 script:pre-request {
   req.setBody(Object.fromEntries([["design_brief_id", bru.getVar("identity_3_1")], ["selected_offer_id", bru.getVar("identity_3_3")], ["work_scope", JSON.parse("\"厨房与卫生间翻新\"")]]));
   const value = bru.getVar("address_3_3_1");
@@ -50,18 +62,6 @@ script:pre-request {
   else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
   else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
-}
-
-vars:post-response {
-  capture_3_4_1: res.body?.id
-  address_3_4: req.getUrl()
-  address_3_4_1: res.body?._links?.["ev:request-start-work"]
-  identity_3_4: res.body?.id
-}
-
-assert {
-  res.status: eq 201
-  res.body?.signed_at: eq "2026-04-03T09:00:00Z"
 }
 
 tests {
