@@ -1,0 +1,133 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationStartWork",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_start-work_custom-design_started_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_start-work_custom-design_started_1_9893119a21a4.json"
+            },
+            "route_confirm_confirmation_start-work_direct-signing_started_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_start-work_direct-signing_started_2_e63bae397337.json"
+            },
+            "route_confirm_confirmation_start-work_standard-package_started_3": {
+              "$ref": "../components/examples/route_confirm_confirmation_start-work_standard-package_started_3_c18cee392956.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "crew_code": {
+                "description": "进场班组编号",
+                "type": "string"
+              }
+            },
+            "required": [
+              "crew_code"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_start-work_custom-design_started_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_start-work_custom-design_started_1_86c5ac26e30c.json"
+              },
+              "route_confirm_confirmation_start-work_direct-signing_started_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_start-work_direct-signing_started_2_a70b1d44138d.json"
+              },
+              "route_confirm_confirmation_start-work_standard-package_started_3": {
+                "$ref": "../components/examples/route_confirm_confirmation_start-work_standard-package_started_3_d9ec8197a4b7.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_start-work.json"
+            }
+          }
+        },
+        "description": "登记开工确认",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记开工确认",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

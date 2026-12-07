@@ -1,0 +1,7 @@
+{
+  "description": "装修服务商按《开工申请》安排班组进场，向业主出具《开工确认》。实际进场班组为 crew-07，开工时间为4月4日 09:00（UTC）。",
+  "summary": "custom-design#started",
+  "value": {
+    "crew_code": "crew-07"
+  }
+}

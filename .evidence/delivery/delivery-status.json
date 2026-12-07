@@ -1,41 +1,88 @@
 {
-  "aggregateDigest": "113c101172e1d1c477f98b774e1d9ea33f1e0512f4e224bbfd23396fd2d6debe",
-  "contexts": [
+  "issues": [
     {
-      "contextId": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "message": "角色「套餐提供方」虽有权执行 /packages，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
     },
     {
-      "contextId": "40767036-68bf-5239-9f63-6e1e6300cd07",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+      "message": "角色「设计投标方」虽有权执行 /design-briefs/{briefId}/designs，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "60761307-7ffd-5309-b368-86b574eaf818"
     },
     {
-      "contextId": "6174ab1c-b28d-51e5-82da-42eaa1ab048f",
-      "issues": [],
-      "status": "empty"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "message": "角色「装修服务商」虽有权执行 /renovations/{contractId}/handover，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
     },
     {
-      "contextId": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "message": "角色「业主」虽有权执行 /renovations/{contractId}/start-work，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
     },
     {
-      "contextId": "d59ebe19-8f01-5b97-b341-0fc91a6a027b",
-      "issues": [],
-      "status": "empty"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "message": "角色「委托设计方」虽有权执行 /houses/{houseId}/design-briefs，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "cac2a808-316a-5b13-a943-8b414b06b0f9"
     },
     {
-      "contextId": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「业主」虽有权执行 /designs/{designId}/renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「业主」虽有权执行 /packages/{packageId}/renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「业主」虽有权执行 /renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「装修服务商」虽有权执行 /designs/{designId}/renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「装修服务商」虽有权执行 /packages/{packageId}/renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "message": "角色「装修服务商」虽有权执行 /renovations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "e6be410d-cc32-5ea6-9173-bde42eec7935"
     }
   ],
   "mode": "draft",
   "modelDigest": "sha256:bced5b62ab259f6a534f4fb9db7e24efae081fc7176afa0453505bafd393515a",
   "modelId": "home-renovation",
   "releaseAuthorized": false,
-  "schemaVersion": 1,
-  "sourceKey": "../model"
+  "schemaVersion": 2,
+  "sourceKey": "../model",
+  "status": "synced"
 }

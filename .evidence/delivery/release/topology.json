@@ -1,4 +1,46 @@
 {
+  "asyncSeams": [
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99"
+      ],
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "requestRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.119b560e-d346-59c0-9518-bb18f8922132"
+      ],
+      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "requestRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+        "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "requestRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9"
+    }
+  ],
   "contexts": [
     {
       "consumes": [],
@@ -143,5 +185,31 @@
   "modelId": "home-renovation",
   "modelName": "家庭装修服务",
   "modelVersion": "1.0.0",
-  "schemaVersion": "14.0"
+  "schemaVersion": "14.0",
+  "variationPoints": [
+    {
+      "asyncSeamIds": [
+        "seam.pre_contract.cac2a808-316a-5b13-a943-8b414b06b0f9"
+      ],
+      "consumerContextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "id": "vp.channel.2a3e46fc-218f-5121-a7ee-1b61ccf06970.fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "pre_contract_channel",
+      "providerContextRefs": [
+        "2a3e46fc-218f-5121-a7ee-1b61ccf06970"
+      ],
+      "rationale": "合同前渠道经签约单向接入履约，可独立扩容或替换。",
+      "socketRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970"
+    },
+    {
+      "asyncSeamIds": [],
+      "consumerContextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "id": "vp.channel.40767036-68bf-5239-9f63-6e1e6300cd07.fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "kind": "pre_contract_channel",
+      "providerContextRefs": [
+        "40767036-68bf-5239-9f63-6e1e6300cd07"
+      ],
+      "rationale": "合同前渠道经签约单向接入履约，可独立扩容或替换。",
+      "socketRef": "40767036-68bf-5239-9f63-6e1e6300cd07"
+    }
+  ]
 }

@@ -1,0 +1,129 @@
+{
+  "post": {
+    "operationId": "sign-from-proposal.designContractRenovation",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "designId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
+              "$ref": "../components/examples/route_sign-from-proposal_design_contract_renovation_custom-design_sign_1_c37ef085466d.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "design_brief_id": {
+                "description": "定制征询编号",
+                "type": "string"
+              },
+              "selected_offer_id": {
+                "description": "选定方案或套餐编号",
+                "type": "string"
+              },
+              "work_scope": {
+                "description": "约定施工范围",
+                "type": "string"
+              }
+            },
+            "required": [
+              "work_scope"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign-from-proposal_design_contract_renovation_custom-design_sign_1": {
+                "$ref": "../components/examples/route_sign-from-proposal_design_contract_renovation_custom-design_sign_1_7302ec5b6e91.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_renovation.json"
+            }
+          }
+        },
+        "description": "接受装修方案提案并签署装修服务合同",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "接受装修方案提案并签署装修服务合同",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

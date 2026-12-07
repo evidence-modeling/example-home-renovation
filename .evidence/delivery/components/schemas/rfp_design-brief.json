@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/design-briefs/{briefId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-04-08T09:00:00Z",
+      "id": "custom-design-brief",
+      "started_at": "2026-04-01T09:00:00Z",
+      "work_scope": "厨房与卫生间翻新"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "work_scope": {
+      "description": "约定施工范围",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "work_scope",
+    "_links"
+  ],
+  "type": "object"
+}

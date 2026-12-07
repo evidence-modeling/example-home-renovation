@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/handover-confirmations/{handoverConfirmationId}",
+          "templated": true
+        }
+      },
+      "accepted_scope": "厨房与卫生间翻新",
+      "confirmed_at": "2026-04-20T12:00:00Z",
+      "id": "custom-design-accepted"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/handover-confirmations/{handoverConfirmationId}",
+          "templated": true
+        }
+      },
+      "accepted_scope": "客厅墙面翻新",
+      "confirmed_at": "2026-04-20T12:00:00Z",
+      "id": "direct-signing-accepted"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/handover-confirmations/{handoverConfirmationId}",
+          "templated": true
+        }
+      },
+      "accepted_scope": "整屋基础装修",
+      "confirmed_at": "2026-04-20T12:00:00Z",
+      "id": "standard-package-accepted"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "accepted_scope": {
+      "description": "验收通过的施工范围",
+      "type": "string"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "accepted_scope",
+    "_links"
+  ],
+  "type": "object"
+}

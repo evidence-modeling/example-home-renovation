@@ -1,0 +1,8 @@
+{
+  "description": "设计投标方对照《装修方案征询》修订第一版提案，向委托设计方提交第二版《装修方案提案》。施工范围从厨房扩大到厨房与卫生间，提案有效至4月5日 16:00（UTC）。",
+  "summary": "custom-design#revised-design",
+  "value": {
+    "revision": 2,
+    "work_scope": "厨房与卫生间翻新"
+  }
+}

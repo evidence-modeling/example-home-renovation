@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationStartWork",
   "tier": "smoke",
   "dependsOn": [
@@ -14,25 +15,47 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
-    "method": "POST",
-    "path": "/renovations/{contractId}/start-work/confirmation",
-    "itemPath": "/start-work-confirmations/{startWorkConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+      "operation": ".evidence/delivery/release/paths/renovations--contractId--start-work--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_start-work.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+      "operation": ".evidence/delivery/release/paths/start-work-confirmations--startWorkConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_start-work.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.start-work-completed",
+        "file": ".evidence/model/rules/rule--start-work-completed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "119b560e-d346-59c0-9518-bb18f8922132",
     "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记开工确认",
     "allowedRoles": [
       "f04e157f-d101-52df-a9c2-512a3af90b15"
-    ],
-    "callerFields": [
-      {
-        "name": "crew_code",
-        "required": true,
-        "type": "id"
-      }
     ],
     "forbiddenFields": [
       {
@@ -44,92 +67,45 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
-    "method": "GET",
-    "path": "/start-work-confirmations/{startWorkConfirmationId}",
-    "entityRef": "119b560e-d346-59c0-9518-bb18f8922132",
-    "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "e6be410d-cc32-5ea6-9173-bde42eec7935"
+        ],
+        "entityRef": "119b560e-d346-59c0-9518-bb18f8922132",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    ],
+    "causalPredecessors": [
+      "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+      "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request-handover",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "requestRequestHandover"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "e6be410d-cc32-5ea6-9173-bde42eec7935"
-      ],
-      "entityRef": "119b560e-d346-59c0-9518-bb18f8922132",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-    "e6be410d-cc32-5ea6-9173-bde42eec7935"
-  ],
-  "causalPredecessors": [
-    "769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-    "e6be410d-cc32-5ea6-9173-bde42eec7935"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request-handover",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
-      "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-      "rel": "ev:request-handover",
-      "templateKey": "request-handover",
-      "title": "发起竣工交付申请，开启一个有截止时间的履约窗口",
-      "target": "/renovations/{contractId}/handover",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
-      "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-      "rel": "ev:request-handover",
-      "templateKey": "request-handover",
-      "title": "发起竣工交付申请，开启一个有截止时间的履约窗口",
-      "target": "/renovations/{contractId}/handover",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.start-work-completed",
-      "kind": "completion",
-      "label": "在开工窗口内确认进场",
-      "targetAttr": null,
-      "expression": "confirmation.confirmed_at >= request.started_at && confirmation.confirmed_at <= request.expired_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

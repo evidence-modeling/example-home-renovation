@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "proposeProposalPackage",
   "tier": "smoke",
   "dependsOn": [],
@@ -12,30 +13,47 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-    "method": "POST",
-    "path": "/packages",
-    "itemPath": "/packages/{packageId}",
+  "refs": {
+    "post": {
+      "routeId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "operation": ".evidence/delivery/release/paths/packages.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_package.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "operation": ".evidence/delivery/release/paths/packages--packageId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_package.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.proposal.package-deadline",
+        "file": ".evidence/model/rules/rule--proposal-package-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": [
+        "vp.channel.40767036-68bf-5239-9f63-6e1e6300cd07.fc2f0a19-d344-5226-a893-fb0f0bf1bb36"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
     "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
     "purpose": "propose",
-    "shape": "collection",
-    "summary": "提交装修服务套餐（模型未声明所属征询）",
     "allowedRoles": [
       "f315701f-6c79-5701-aeaa-88e1ce972e56"
-    ],
-    "callerFields": [
-      {
-        "name": "package_code",
-        "required": true,
-        "type": "id"
-      },
-      {
-        "name": "work_scope",
-        "required": true,
-        "type": "string"
-      }
     ],
     "forbiddenFields": [
       {
@@ -51,106 +69,29 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-    "method": "GET",
-    "path": "/packages/{packageId}",
-    "entityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-    "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
       "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
       "f315701f-6c79-5701-aeaa-88e1ce972e56"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:sign-renovation"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "sign-from-proposal.packageContractRenovation"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [],
-  "causalPredecessors": [],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:sign-renovation"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-      "targetRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "rel": "ev:sign-renovation",
-      "templateKey": "sign-renovation",
-      "title": "接受装修服务套餐并签署装修服务合同",
-      "target": "/packages/{packageId}/renovations",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "work_scope",
-          "prompt": "约定施工范围",
-          "required": true
-        },
-        {
-          "name": "design_brief_id",
-          "prompt": "定制征询编号",
-          "required": false
-        },
-        {
-          "name": "selected_offer_id",
-          "prompt": "选定方案或套餐编号",
-          "required": false
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-      "targetRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "rel": "ev:sign-renovation",
-      "templateKey": "sign-renovation",
-      "title": "接受装修服务套餐并签署装修服务合同",
-      "target": "/packages/{packageId}/renovations",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "work_scope",
-          "prompt": "约定施工范围",
-          "required": true
-        },
-        {
-          "name": "design_brief_id",
-          "prompt": "定制征询编号",
-          "required": false
-        },
-        {
-          "name": "selected_offer_id",
-          "prompt": "选定方案或套餐编号",
-          "required": false
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.proposal.package-deadline",
-      "kind": "derivation",
-      "label": "装修服务套餐自发起起 168 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"168h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

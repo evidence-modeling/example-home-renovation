@@ -1,0 +1,32 @@
+{
+  "description": "设计投标方响应《装修方案征询》，向委托设计方提交第一版《装修方案提案》。这一版只覆盖厨房翻新，有效至4月5日 08:00（UTC）。",
+  "summary": "custom-design#first-design",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:rfp": {
+        "href": "/design-briefs/{briefId}",
+        "templated": true
+      },
+      "ev:sign-renovation": {
+        "href": "/designs/{designId}/renovations",
+        "templated": true
+      },
+      "self": {
+        "href": "/designs/{designId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-04-05T08:00:00Z",
+    "id": "custom-design-first-design",
+    "revision": 1,
+    "started_at": "2026-04-02T08:00:00Z",
+    "work_scope": "厨房翻新"
+  }
+}

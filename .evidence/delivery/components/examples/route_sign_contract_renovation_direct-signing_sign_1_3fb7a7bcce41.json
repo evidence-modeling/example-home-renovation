@@ -1,0 +1,7 @@
+{
+  "description": "业主（委托家庭）与装修服务商（装修工作室）直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
+  "summary": "direct-signing#sign",
+  "value": {
+    "work_scope": "客厅墙面翻新"
+  }
+}

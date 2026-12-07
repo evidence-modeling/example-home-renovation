@@ -1,0 +1,98 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/renovations/{contractId}",
+          "templated": true
+        }
+      },
+      "design_brief_id": "custom-design-brief",
+      "id": "custom-design-sign",
+      "selected_offer_id": "custom-design-revised-design",
+      "signed_at": "2026-04-03T09:00:00Z",
+      "work_scope": "厨房与卫生间翻新"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/renovations/{contractId}",
+          "templated": true
+        }
+      },
+      "id": "direct-signing-sign",
+      "signed_at": "2026-04-03T09:00:00Z",
+      "work_scope": "客厅墙面翻新"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/renovations/{contractId}",
+          "templated": true
+        }
+      },
+      "id": "standard-package-sign",
+      "selected_offer_id": "standard-package-offer",
+      "signed_at": "2026-04-03T09:00:00Z",
+      "work_scope": "整屋基础装修"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "design_brief_id": {
+      "description": "定制征询编号",
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "selected_offer_id": {
+      "description": "选定方案或套餐编号",
+      "type": "string"
+    },
+    "signed_at": {
+      "description": "签订时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "work_scope": {
+      "description": "约定施工范围",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "signed_at",
+    "work_scope",
+    "_links"
+  ],
+  "type": "object"
+}

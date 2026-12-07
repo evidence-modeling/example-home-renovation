@@ -1,0 +1,26 @@
+{
+  "description": "业主依《装修服务合同》向装修服务商发出《开工申请》，通知班组进场施工。开工申请有效至4月5日 08:00（UTC）。",
+  "summary": "standard-package#start",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-start-work": {
+        "href": "/renovations/{contractId}/start-work/confirmation",
+        "templated": true
+      },
+      "self": {
+        "href": "/start-work-requests/{startWorkRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-04-05T08:00:00Z",
+    "id": "standard-package-start",
+    "started_at": "2026-04-04T08:00:00Z"
+  }
+}

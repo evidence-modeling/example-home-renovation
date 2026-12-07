@@ -1,0 +1,133 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationHandover",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_handover_custom-design_accepted_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_handover_custom-design_accepted_1_e803f43b91bd.json"
+            },
+            "route_confirm_confirmation_handover_direct-signing_accepted_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_handover_direct-signing_accepted_2_eac580788f48.json"
+            },
+            "route_confirm_confirmation_handover_standard-package_accepted_3": {
+              "$ref": "../components/examples/route_confirm_confirmation_handover_standard-package_accepted_3_ca425c1037aa.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "accepted_scope": {
+                "description": "验收通过的施工范围",
+                "type": "string"
+              }
+            },
+            "required": [
+              "accepted_scope"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_handover_custom-design_accepted_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_handover_custom-design_accepted_1_faa64f5cedb4.json"
+              },
+              "route_confirm_confirmation_handover_direct-signing_accepted_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_handover_direct-signing_accepted_2_94ed5705111b.json"
+              },
+              "route_confirm_confirmation_handover_standard-package_accepted_3": {
+                "$ref": "../components/examples/route_confirm_confirmation_handover_standard-package_accepted_3_4fc72b9e49f9.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_handover.json"
+            }
+          }
+        },
+        "description": "登记竣工验收确认",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记竣工验收确认",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

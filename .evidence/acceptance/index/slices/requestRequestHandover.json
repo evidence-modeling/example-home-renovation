@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestHandover",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,48 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-    "method": "POST",
-    "path": "/renovations/{contractId}/handover",
-    "itemPath": "/handover-requests/{handoverRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "operation": ".evidence/delivery/release/paths/renovations--contractId--handover.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_handover.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+      "operation": ".evidence/delivery/release/paths/handover-requests--handoverRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_handover.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.handover-deadline",
+        "file": ".evidence/model/rules/rule--request-handover-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
     "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
     "purpose": "request",
-    "shape": "singleton",
-    "summary": "发起竣工交付申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "f04e157f-d101-52df-a9c2-512a3af90b15"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -42,104 +71,45 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-    "method": "GET",
-    "path": "/handover-requests/{handoverRequestId}",
-    "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-    "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "e6be410d-cc32-5ea6-9173-bde42eec7935"
+        ],
+        "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "119b560e-d346-59c0-9518-bb18f8922132",
+      "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    ],
+    "causalPredecessors": [
+      "119b560e-d346-59c0-9518-bb18f8922132",
+      "e6be410d-cc32-5ea6-9173-bde42eec7935"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-handover"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationHandover"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "e6be410d-cc32-5ea6-9173-bde42eec7935"
-      ],
-      "entityRef": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "119b560e-d346-59c0-9518-bb18f8922132",
-    "e6be410d-cc32-5ea6-9173-bde42eec7935"
-  ],
-  "causalPredecessors": [
-    "119b560e-d346-59c0-9518-bb18f8922132",
-    "e6be410d-cc32-5ea6-9173-bde42eec7935"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-handover"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-      "targetRouteId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
-      "rel": "ev:confirm-handover",
-      "templateKey": "confirm-handover",
-      "title": "登记竣工验收确认",
-      "target": "/renovations/{contractId}/handover/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "accepted_scope",
-          "prompt": "验收通过的施工范围",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-      "targetRouteId": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
-      "rel": "ev:confirm-handover",
-      "templateKey": "confirm-handover",
-      "title": "登记竣工验收确认",
-      "target": "/renovations/{contractId}/handover/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "accepted_scope",
-          "prompt": "验收通过的施工范围",
-          "required": true
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.request.handover-deadline",
-      "kind": "derivation",
-      "label": "竣工交付申请自发起起 24 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"24h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

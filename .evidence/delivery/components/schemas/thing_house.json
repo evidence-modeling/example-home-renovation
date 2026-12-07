@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/houses/{houseId}",
+          "templated": true
+        }
+      },
+      "address": "示例路 18 号",
+      "id": "house-18"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "address": {
+      "description": "房屋地址",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "房屋编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "address",
+    "_links"
+  ],
+  "type": "object"
+}

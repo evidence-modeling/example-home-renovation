@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "openRfpDesignBrief",
   "tier": "smoke",
   "dependsOn": [],
@@ -12,25 +13,49 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
-    "method": "POST",
-    "path": "/houses/{houseId}/design-briefs",
-    "itemPath": "/design-briefs/{briefId}",
+  "refs": {
+    "post": {
+      "routeId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "operation": ".evidence/delivery/release/paths/houses--houseId--design-briefs.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/rfp_design-brief.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+      "operation": ".evidence/delivery/release/paths/design-briefs--briefId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/rfp_design-brief.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.rfp.design-brief-deadline",
+        "file": ".evidence/model/rules/rule--rfp-design-brief-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.cac2a808-316a-5b13-a943-8b414b06b0f9"
+      ],
+      "variationPointIds": [
+        "vp.channel.2a3e46fc-218f-5121-a7ee-1b61ccf06970.fc2f0a19-d344-5226-a893-fb0f0bf1bb36"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
     "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
     "purpose": "open",
-    "shape": "collection",
-    "summary": "发起装修方案征询，向对方征询方案",
     "allowedRoles": [
       "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
-    ],
-    "callerFields": [
-      {
-        "name": "work_scope",
-        "required": true,
-        "type": "string"
-      }
     ],
     "forbiddenFields": [
       {
@@ -46,156 +71,34 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
-    "method": "GET",
-    "path": "/design-briefs/{briefId}",
-    "entityRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
-    "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "e0458137-66bc-5901-adc7-e5ac3b0d7013"
+    ],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
       "add85db1-ef8e-5043-95e0-8f73932cdf00",
       "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:subject",
+      "ev:propose-design",
+      "ev:sign-renovation"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "proposeProposalDesign",
+      "signContractRenovation"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "e0458137-66bc-5901-adc7-e5ac3b0d7013"
-  ],
-  "causalPredecessors": [],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:subject",
-    "ev:propose-design",
-    "ev:sign-renovation"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
-      "targetRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
-      "rel": "ev:propose-design",
-      "templateKey": "propose-design",
-      "title": "提交装修方案提案，回应装修方案征询",
-      "target": "/design-briefs/{briefId}/designs",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "revision",
-          "prompt": "方案轮次",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "work_scope",
-          "prompt": "约定施工范围",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
-      "targetRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "rel": "ev:sign-renovation",
-      "templateKey": "sign-renovation",
-      "title": "签署装修服务合同，双方权责自此成立",
-      "target": "/renovations",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "work_scope",
-          "prompt": "约定施工范围",
-          "required": true
-        },
-        {
-          "name": "design_brief_id",
-          "prompt": "定制征询编号",
-          "required": false
-        },
-        {
-          "name": "selected_offer_id",
-          "prompt": "选定方案或套餐编号",
-          "required": false
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
-      "targetRouteId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
-      "rel": "ev:propose-design",
-      "templateKey": "propose-design",
-      "title": "提交装修方案提案，回应装修方案征询",
-      "target": "/design-briefs/{briefId}/designs",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "revision",
-          "prompt": "方案轮次",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "work_scope",
-          "prompt": "约定施工范围",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
-      "targetRouteId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "rel": "ev:sign-renovation",
-      "templateKey": "sign-renovation",
-      "title": "签署装修服务合同，双方权责自此成立",
-      "target": "/renovations",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "work_scope",
-          "prompt": "约定施工范围",
-          "required": true
-        },
-        {
-          "name": "design_brief_id",
-          "prompt": "定制征询编号",
-          "required": false
-        },
-        {
-          "name": "selected_offer_id",
-          "prompt": "选定方案或套餐编号",
-          "required": false
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.rfp.design-brief-deadline",
-      "kind": "derivation",
-      "label": "装修方案征询自发起起 168 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"168h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

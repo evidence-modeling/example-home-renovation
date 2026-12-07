@@ -1,0 +1,24 @@
+{
+  "summary": "custom-design#register-house",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:open-design-brief": {
+        "href": "/houses/{houseId}/design-briefs",
+        "templated": true
+      },
+      "self": {
+        "href": "/houses/{houseId}",
+        "templated": true
+      }
+    },
+    "address": "示例路 18 号",
+    "id": "house-18"
+  }
+}

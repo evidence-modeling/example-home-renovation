@@ -1,0 +1,8 @@
+{
+  "description": "套餐提供方（装修工作室）向套餐意向方（委托家庭）提供《装修服务套餐》，内容为整屋基础装修。套餐有效至4月8日 09:00（UTC）。",
+  "summary": "standard-package#offer",
+  "value": {
+    "package_code": "standard-flat",
+    "work_scope": "整屋基础装修"
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "sign-from-proposal.packageContractRenovation",
   "tier": "smoke",
   "dependsOn": [
@@ -14,36 +15,41 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
-    "method": "POST",
-    "path": "/packages/{packageId}/renovations",
-    "itemPath": "/renovations/{contractId}",
+  "refs": {
+    "post": {
+      "routeId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "operation": ".evidence/delivery/release/paths/packages--packageId--renovations.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_renovation.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+      "operation": ".evidence/delivery/release/paths/renovations--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_renovation.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
     "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
     "purpose": "sign",
-    "shape": "singleton",
-    "summary": "接受装修服务套餐并签署装修服务合同",
     "allowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
-    ],
-    "callerFields": [
-      {
-        "name": "work_scope",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "name": "design_brief_id",
-        "required": false,
-        "type": "id"
-      },
-      {
-        "name": "selected_offer_id",
-        "required": false,
-        "type": "id"
-      }
     ],
     "forbiddenFields": [
       {
@@ -55,106 +61,46 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
-    "method": "GET",
-    "path": "/renovations/{contractId}",
-    "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-    "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+        ],
+        "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "cac2a808-316a-5b13-a943-8b414b06b0f9"
+    ],
+    "causalPredecessors": [
+      "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "cac2a808-316a-5b13-a943-8b414b06b0f9"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request-start-work",
+      "ev:proposal",
+      "ev:request-handover"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "requestRequestHandover",
+      "requestRequestStartWork"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
-      ],
-      "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-    "cac2a808-316a-5b13-a943-8b414b06b0f9"
-  ],
-  "causalPredecessors": [
-    "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-    "cac2a808-316a-5b13-a943-8b414b06b0f9"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request-start-work",
-    "ev:proposal",
-    "ev:request-handover"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-      "rel": "ev:request-handover",
-      "templateKey": "request-handover",
-      "title": "发起竣工交付申请，开启一个有截止时间的履约窗口",
-      "target": "/renovations/{contractId}/handover",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-      "rel": "ev:request-start-work",
-      "templateKey": "request-start-work",
-      "title": "发起开工申请，开启一个有截止时间的履约窗口",
-      "target": "/renovations/{contractId}/start-work",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "targetRouteId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
-      "rel": "ev:request-handover",
-      "templateKey": "request-handover",
-      "title": "发起竣工交付申请，开启一个有截止时间的履约窗口",
-      "target": "/renovations/{contractId}/handover",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "targetRouteId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-      "rel": "ev:request-start-work",
-      "templateKey": "request-start-work",
-      "title": "发起开工申请，开启一个有截止时间的履约窗口",
-      "target": "/renovations/{contractId}/start-work",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

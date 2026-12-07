@@ -1,9 +1,13 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
     "releaseDir": ".evidence/delivery/release",
+    "openapiEntryFile": ".evidence/delivery/release/openapi.json",
+    "openapiPathsDir": ".evidence/delivery/release/paths",
+    "openapiSchemasDir": ".evidence/delivery/release/components/schemas",
+    "topologyFile": ".evidence/delivery/release/topology.json",
     "rulesDir": ".evidence/model/rules",
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
@@ -57,7 +61,6 @@
       ".evidence/"
     ],
     "avoidLoadingFullFiles": [
-      ".evidence/delivery/release/projection.json",
       ".evidence/acceptance/evidence-acceptance.json"
     ],
     "requestContextHeaders": {
@@ -146,8 +149,8 @@
       "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
       "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
       "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
-      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. When deployed separately, follow deployment-topology.json without changing public addresses.",
-      "httpCaching": "Follow the GET cacheContract and OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
+      "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
       "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
     }
   },
@@ -163,68 +166,24 @@
     ],
     "routes": [
       {
-        "id": "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
-        "method": "GET",
-        "path": "/houses",
-        "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
-        "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-        "responseShape": "collection",
-        "allowedRoles": [],
-        "cacheContract": {
-          "cacheControl": "private, no-cache",
-          "vary": [
-            "Accept",
-            "Authorization",
-            "x-evidence-role"
-          ],
-          "supportsEtag": true
+        "routeId": "route.list.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/houses.json#/get"
         },
+        "allowedRoles": [],
         "outgoingLinks": [
           "self"
-        ],
-        "outgoingTemplates": [],
-        "outgoingAffordances": []
+        ]
       },
       {
-        "id": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
-        "method": "GET",
-        "path": "/houses/{houseId}",
-        "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
-        "contextRef": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
-        "responseShape": "item",
-        "allowedRoles": [],
-        "cacheContract": {
-          "cacheControl": "private, no-cache",
-          "vary": [
-            "Accept",
-            "Authorization",
-            "x-evidence-role"
-          ],
-          "supportsEtag": true
+        "routeId": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/houses--houseId.json#/get"
         },
+        "allowedRoles": [],
         "outgoingLinks": [
           "self",
           "ev:open-design-brief"
-        ],
-        "outgoingTemplates": [],
-        "outgoingAffordances": [
-          {
-            "sourceRouteId": "route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013",
-            "targetRouteId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
-            "rel": "ev:open-design-brief",
-            "templateKey": "open-design-brief",
-            "title": "发起装修方案征询，向对方征询方案",
-            "target": "/houses/{houseId}/design-briefs",
-            "contentType": "application/json",
-            "properties": [
-              {
-                "name": "work_scope",
-                "prompt": "约定施工范围",
-                "required": true
-              }
-            ],
-            "conditional": false
-          }
         ]
       }
     ],
@@ -257,7 +216,7 @@
         "requestRequestHandover"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:dead135f77904326ffb5dd7e476346f50d83466e86a92d11de6e08a22340648a",
+      "digest": "sha256:fda780490f2e6f9df3b8cdf3d58b7ea9039166fa18eee9850d19300c10b15e93",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationHandover.json"
     },
     {
@@ -271,7 +230,7 @@
         "requestRequestStartWork"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:729d59929a47a375891ef76324662fc5fa60815af6fce2a603ae7f956999d703",
+      "digest": "sha256:e9f247fd4195f82d57f3d9ba5b076270df81f8cde397fbc440702b0339897dfe",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStartWork.json"
     },
     {
@@ -283,7 +242,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:b80e12cd43cf430aa3eec0cf7f6b74257efa41abf641a53c2ef5a2e7e6576a9b",
+      "digest": "sha256:3939c2986e8ec6e8fc4769cbfe86ca8639de371b8ef6b65446869720df56a253",
       "file": ".evidence/acceptance/index/slices/openRfpDesignBrief.json"
     },
     {
@@ -297,7 +256,7 @@
         "openRfpDesignBrief"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:89408a79f4301d7c76b3f5b9943fca0b6ccfc6176d94f19d794d2afd0fb058a1",
+      "digest": "sha256:081e5cfbc1693ec34b24cab0ddc99a35cb952191f694e2b03e256c5a88f37d83",
       "file": ".evidence/acceptance/index/slices/proposeProposalDesign.json"
     },
     {
@@ -309,7 +268,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:daf37eacd66221c379a86081430ff19b291e1bd7aaf444a53ad5a53c76934fe1",
+      "digest": "sha256:2f167a247cadf3da73f60acf303f9fa50a32a57cbc404a83a838c02f9f0522af",
       "file": ".evidence/acceptance/index/slices/proposeProposalPackage.json"
     },
     {
@@ -323,7 +282,7 @@
         "confirmConfirmationStartWork"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8cb4042136b828a70b14796b4d39727678a48083b46e1c3b609fafc7b16c3a1f",
+      "digest": "sha256:1343500e205af8804a00c635bf8d090c8de844257b6d9595edf07d843c27c0b0",
       "file": ".evidence/acceptance/index/slices/requestRequestHandover.json"
     },
     {
@@ -337,7 +296,7 @@
         "signContractRenovation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9681a8f4588b4faffa1694459507188dc6bdb017d335133edb0a771922d10c03",
+      "digest": "sha256:ffbffa1242bba412b6d3bd67766af799eee308a7644a83eaa5348a356fdcf9d2",
       "file": ".evidence/acceptance/index/slices/requestRequestStartWork.json"
     },
     {
@@ -352,7 +311,7 @@
         "proposeProposalDesign"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:414e29fb4ecbcceefbf4fcb49c9aed68c381752a8761c87d274a48ed026da61b",
+      "digest": "sha256:6d28b304216a2033bec0c6efe5879689154561a139608dd11051ff37d66bb775",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.designContractRenovation.json"
     },
     {
@@ -366,7 +325,7 @@
         "proposeProposalPackage"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:be65f15630cbcd0f821642d7e456c3d99c49b202466dd8ec6ea9114809ef3dda",
+      "digest": "sha256:bc3366f59b6678e13ec02f0c944c1ff2bcb21cf28d1d3246a58e69368649cc5a",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.packageContractRenovation.json"
     },
     {
@@ -378,7 +337,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:800a3dab174e0fdb3975cfce6707ecc79e133180ecb57b59b13bdd9a425305e6",
+      "digest": "sha256:7817a564d70098150eb2b3cc120dfec74eed21fee658190226eba9cf2cc878b7",
       "file": ".evidence/acceptance/index/slices/signContractRenovation.json"
     }
   ],
