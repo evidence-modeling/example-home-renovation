@@ -129,6 +129,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__start__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "direct-signing__http__start__route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb__auth-unauthenticated",
+        "folder": "30-derived-neg/direct-signing__http__start__route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+        "sourceFlowId": "direct-signing",
+        "sourceStepRef": "direct-signing#start",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__http__start__route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "direct-signing__neg__start__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/direct-signing__neg__start__input-forbidden-field-expired_at",
         "origin": "derived",

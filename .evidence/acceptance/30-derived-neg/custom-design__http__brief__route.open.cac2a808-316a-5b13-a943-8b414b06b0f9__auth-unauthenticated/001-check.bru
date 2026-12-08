@@ -1,0 +1,32 @@
+meta {
+  name: custom-design__http__brief__route.open.cac2a808-316a-5b13-a943-8b414b06b0f9__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/houses/house-18/design-briefs
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "work_scope": "厨房与卫生间翻新"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

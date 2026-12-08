@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/designs/{{capture_28_3_1}}/renovations
+  url: {{host}}/designs/{{capture_43_3_1}}/renovations
   body: json
   auth: none
 }
@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
+  x-evidence-actor: primary
   x-evidence-asof: {{asOf}}
 }
 
@@ -32,7 +33,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["design_brief_id", bru.getVar("identity_28_1")], ["selected_offer_id", bru.getVar("identity_28_3")], ["signed_at", JSON.parse("\"forged-value\"")], ["work_scope", JSON.parse("\"厨房与卫生间翻新\"")]]));
+  req.setBody(Object.fromEntries([["design_brief_id", bru.getVar("identity_43_1")], ["selected_offer_id", bru.getVar("identity_43_3")], ["signed_at", JSON.parse("\"forged-value\"")], ["work_scope", JSON.parse("\"厨房与卫生间翻新\"")]]));
 }
 
 settings {

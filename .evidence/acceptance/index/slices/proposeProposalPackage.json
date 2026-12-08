@@ -112,6 +112,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__offer__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "standard-package__http__offer__route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e__auth-unauthenticated",
+        "folder": "30-derived-neg/standard-package__http__offer__route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "sourceFlowId": "standard-package",
+        "sourceStepRef": "standard-package#offer",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__http__offer__route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "standard-package__neg__offer__input-missing-required-package_code",
         "folder": "30-derived-neg/standard-package__neg__offer__input-missing-required-package_code",
         "origin": "derived",

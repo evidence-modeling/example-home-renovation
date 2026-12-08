@@ -185,7 +185,7 @@
   "modelId": "home-renovation",
   "modelName": "家庭装修服务",
   "modelVersion": "1.0.0",
-  "schemaVersion": "14.0",
+  "schemaVersion": "15.0",
   "variationPoints": [
     {
       "asyncSeamIds": [

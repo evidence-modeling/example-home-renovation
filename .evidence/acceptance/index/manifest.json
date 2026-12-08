@@ -16,7 +16,7 @@
     "id": "home-renovation",
     "name": "家庭装修服务",
     "version": "1.0.0",
-    "digest": "sha256:1e3e239939d791563b40483fb79e2219539c23c176220f557644b143a4f997cd",
+    "digest": "sha256:a07decd36df8b1d3e94365e1e11be2f5a7c66a77f5086bb42a4aca503133f3df",
     "hypermediaFormat": "hal",
     "mediaType": "application/hal+json"
   },
@@ -54,7 +54,7 @@
     "smoke": 1,
     "happy": 2,
     "rule_counterexample": 0,
-    "derived_negative": 32
+    "derived_negative": 50
   },
   "contract": {
     "readOnlyPaths": [
@@ -64,9 +64,20 @@
       ".evidence/acceptance/evidence-acceptance.json"
     ],
     "requestContextHeaders": {
-      "role": "x-evidence-role",
+      "scheme": "header",
+      "auth": [
+        "x-evidence-role",
+        "x-evidence-actor"
+      ],
       "asOf": "x-evidence-asof"
     },
+    "nativeOnlyChecks": [
+      "idempotency.replay",
+      "idempotency.conflict",
+      "cache.conditional_get",
+      "concurrency.singleton_race"
+    ],
+    "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
     "pipelineOrder": [
       {
         "step": 1,
@@ -77,7 +88,10 @@
       {
         "step": 2,
         "check": "role_auth",
-        "status": 403,
+        "status": [
+          401,
+          403
+        ],
         "code": "role.forbidden",
         "error": "role.forbidden"
       },
@@ -194,8 +208,8 @@
         "path": "/houses/house-18",
         "dependsOn": [],
         "values": {
-          "id": "house-18",
-          "address": "示例路 18 号"
+          "address": "示例路 18 号",
+          "id": "house-18"
         },
         "instanceId": "house-18",
         "flowIds": [
@@ -216,7 +230,7 @@
         "requestRequestHandover"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:09a94cfdf8f934b38eab0ad843d0e2cda1d415c35ea1f1584b3cff6dd39c25f3",
+      "digest": "sha256:21d9b10c9a00da23e245a4f151cad55168e4f06a9981aa7be2a9801d80592118",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationHandover.json"
     },
     {
@@ -230,7 +244,7 @@
         "requestRequestStartWork"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c58a67b67d515c444f8ce82e66587ceda549c06c69f68bd86acdd0ea4567aa6d",
+      "digest": "sha256:3db578ebef9a6ea611ba3a1d96972bbe91d8dfe7cce6bade9f420df31315c87f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationStartWork.json"
     },
     {
@@ -242,7 +256,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:7cc0185fb211986e657fa9b12f9802aea72aa3572bd40d515cc94520a120d13e",
+      "digest": "sha256:9d34be1d238eeb7cf836c2de9f49ba0167bfeb3f17afb9a7b00e2b37d50b1105",
       "file": ".evidence/acceptance/index/slices/openRfpDesignBrief.json"
     },
     {
@@ -256,7 +270,7 @@
         "openRfpDesignBrief"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:43e1e6f236219f850d337cf95e967b1941b44af7b6f242daa9e975477e2cc569",
+      "digest": "sha256:a44cddcf32ae843e431d1bf811fb2d5d66903d3333a75b57b4fb8141a4774db2",
       "file": ".evidence/acceptance/index/slices/proposeProposalDesign.json"
     },
     {
@@ -268,7 +282,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1bad7f572962de27fd4c41f9372a195faf176cc8f5c58eddcee468c0b674afcc",
+      "digest": "sha256:cdd7001495fdfb14cd76fbdba130fd433a94d6f03564908ef573dd2e59b30094",
       "file": ".evidence/acceptance/index/slices/proposeProposalPackage.json"
     },
     {
@@ -282,7 +296,7 @@
         "confirmConfirmationStartWork"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:68bc3088ffe77e0be93ab824d70a4f7b784b809acac144125bd1d215944ee8bf",
+      "digest": "sha256:f53218c3ed5244e516959c0fdbae301af0a7ba1181f548a969acff69e8c91a2d",
       "file": ".evidence/acceptance/index/slices/requestRequestHandover.json"
     },
     {
@@ -296,7 +310,7 @@
         "signContractRenovation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cf1cbeba8bbaeaeb79d9dc39912f73b01174b4fc4ca1147dd7114e6f0f1e7759",
+      "digest": "sha256:638af1bae0e0182528950c5631d1aece148c7b7225de13931e94316a3fe25df8",
       "file": ".evidence/acceptance/index/slices/requestRequestStartWork.json"
     },
     {
@@ -311,7 +325,7 @@
         "proposeProposalDesign"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:177f14bc42975f0666b243706877bc1dad13b3b09910d7f609bc46df5456630e",
+      "digest": "sha256:cc40ecb6fe06486f4f3712df852ae337176b5a66a20e0c544baeb834d4f2c5d4",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.designContractRenovation.json"
     },
     {
@@ -325,7 +339,7 @@
         "proposeProposalPackage"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7f24c78dc58bee567cf34e903c9ad4c98531d3dd9d47628caee90d9ba49ef194",
+      "digest": "sha256:bf1418b74fa42564dea6c52879137ad9149e96340edccf82f512ca4d4121cf6b",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.packageContractRenovation.json"
     },
     {
@@ -337,7 +351,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:252e11cbc343598698adca085abe242bd846307c92565491d750542662f1534d",
+      "digest": "sha256:81a1894dbe54500d8b018c9c8f3abca0d488c135c4de16193a2c8521c7a26a9c",
       "file": ".evidence/acceptance/index/slices/signContractRenovation.json"
     }
   ],

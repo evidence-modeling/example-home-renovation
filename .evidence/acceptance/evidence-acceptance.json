@@ -1,5 +1,32 @@
 {
   "projection": {
+    "execution": {
+      "acceptance": {
+        "allowDrift": false,
+        "allowPending": false,
+        "asyncPoll": {
+          "intervalMs": 250,
+          "maxAttempts": 20
+        },
+        "clockHeader": "x-evidence-asof",
+        "concurrency": 4,
+        "ownership": {
+          "mode": "off",
+          "rejectionStatus": 404
+        },
+        "singletonRaceConcurrency": 1,
+        "targetHost": "http://localhost:8080",
+        "timeoutMs": 5000,
+        "verifyConditionalGet": false
+      },
+      "auth": {
+        "actorHeader": "x-evidence-actor",
+        "apiKeyHeader": "X-API-Key",
+        "publicReadContexts": [],
+        "roleHeader": "x-evidence-role",
+        "scheme": "header"
+      }
+    },
     "flows": [
       {
         "domainSeeds": [],
@@ -40,7 +67,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -77,7 +105,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -118,7 +147,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -155,7 +185,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -195,7 +226,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationHandover",
-              "path": "/renovations/{contractId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           }
@@ -244,7 +276,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalPackage",
-              "path": "/packages"
+              "path": "/packages",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -289,7 +322,8 @@
             "route": {
               "method": "POST",
               "operationId": "sign-from-proposal.packageContractRenovation",
-              "path": "/packages/{packageId}/renovations"
+              "path": "/packages/{packageId}/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -326,7 +360,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -367,7 +402,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -404,7 +440,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -444,7 +481,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationHandover",
-              "path": "/renovations/{contractId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           }
@@ -510,7 +548,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -553,7 +592,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -599,7 +639,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -647,7 +688,8 @@
             "route": {
               "method": "POST",
               "operationId": "sign-from-proposal.designContractRenovation",
-              "path": "/designs/{designId}/renovations"
+              "path": "/designs/{designId}/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -684,7 +726,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -725,7 +768,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -762,7 +806,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -802,7 +847,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationHandover",
-              "path": "/renovations/{contractId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           }
@@ -862,7 +908,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 403
           }
@@ -904,7 +951,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 403
           }
@@ -947,9 +995,155 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalPackage",
-              "path": "/packages"
+              "path": "/packages",
+              "requiresAuth": true
             },
             "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "custom-design",
+          "sourceStepRef": "custom-design#brief"
+        },
+        "domainSeeds": [
+          {
+            "captures": {
+              "seed_custom-design#register-house_0": "$.id"
+            },
+            "dependsOn": [],
+            "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+            "path": "/houses/house-18",
+            "ref": "custom-design#register-house",
+            "values": {
+              "address": "示例路 18 号",
+              "id": "house-18"
+            }
+          }
+        ],
+        "id": "custom-design__http__brief__route.open.cac2a808-316a-5b13-a943-8b414b06b0f9__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "custom-design",
+        "steps": [
+          {
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#register-house"
+            ],
+            "inputs": {
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/houses/{houseId}/design-briefs"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "houseId": "seed_custom-design#register-house_0"
+            },
+            "ref": "custom-design__http__brief__route.open.cac2a808-316a-5b13-a943-8b414b06b0f9__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpDesignBrief",
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#sign"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__sign__route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "direct-signing__http__sign__route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "standard-package",
+          "sourceStepRef": "standard-package#offer"
+        },
+        "domainSeeds": [],
+        "id": "standard-package__http__offer__route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "standard-package",
+        "steps": [
+          {
+            "actingRoleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+            "dependencies": [],
+            "inputs": {
+              "package_code": "standard-flat",
+              "work_scope": "整屋基础装修"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/packages"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "standard-package__http__offer__route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalPackage",
+              "path": "/packages",
+              "requiresAuth": true
+            },
+            "status": 401
           }
         ],
         "storyKind": "primary",
@@ -1005,7 +1199,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1045,7 +1240,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1087,7 +1283,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalPackage",
-              "path": "/packages"
+              "path": "/packages",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1148,7 +1345,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1191,7 +1389,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1235,7 +1434,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalPackage",
-              "path": "/packages"
+              "path": "/packages",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1307,7 +1507,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -1338,7 +1539,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 403
           }
@@ -1391,7 +1593,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -1419,7 +1622,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 403
           }
@@ -1474,7 +1678,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalPackage",
-              "path": "/packages"
+              "path": "/packages",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -1505,9 +1710,570 @@
             "route": {
               "method": "POST",
               "operationId": "sign-from-proposal.packageContractRenovation",
-              "path": "/packages/{packageId}/renovations"
+              "path": "/packages/{packageId}/renovations",
+              "requiresAuth": true
             },
             "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "custom-design",
+          "sourceStepRef": "custom-design#brief"
+        },
+        "domainSeeds": [
+          {
+            "captures": {
+              "seed_custom-design#register-house_0": "$.id"
+            },
+            "dependsOn": [],
+            "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+            "path": "/houses/house-18",
+            "ref": "custom-design#register-house",
+            "values": {
+              "address": "示例路 18 号",
+              "id": "house-18"
+            }
+          }
+        ],
+        "id": "custom-design__http__brief__route.read.cac2a808-316a-5b13-a943-8b414b06b0f9__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "custom-design",
+        "steps": [
+          {
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
+              "$[\"id\"]": "custom-design-brief",
+              "$[\"started_at\"]": "2026-04-01T09:00:00Z",
+              "$[\"work_scope\"]": "厨房与卫生间翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#register-house"
+            ],
+            "generatedId": "custom-design-brief",
+            "inputs": {
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/houses/{houseId}/design-briefs"
+            },
+            "parameters": {
+              "houseId": "seed_custom-design#register-house_0"
+            },
+            "ref": "custom-design#brief",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.design-brief",
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpDesignBrief",
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#brief"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "custom-design#brief",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "custom-design__http__brief__route.read.cac2a808-316a-5b13-a943-8b414b06b0f9__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRfpDesignBrief",
+              "path": "/design-briefs/{briefId}",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "custom-design",
+          "sourceStepRef": "custom-design#first-design"
+        },
+        "domainSeeds": [
+          {
+            "captures": {
+              "seed_custom-design#register-house_0": "$.id"
+            },
+            "dependsOn": [],
+            "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+            "path": "/houses/house-18",
+            "ref": "custom-design#register-house",
+            "values": {
+              "address": "示例路 18 号",
+              "id": "house-18"
+            }
+          }
+        ],
+        "id": "custom-design__http__first-design__route.propose.60761307-7ffd-5309-b368-86b574eaf818__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "custom-design",
+        "steps": [
+          {
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
+              "$[\"id\"]": "custom-design-brief",
+              "$[\"started_at\"]": "2026-04-01T09:00:00Z",
+              "$[\"work_scope\"]": "厨房与卫生间翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#register-house"
+            ],
+            "generatedId": "custom-design-brief",
+            "inputs": {
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/houses/{houseId}/design-briefs"
+            },
+            "parameters": {
+              "houseId": "seed_custom-design#register-house_0"
+            },
+            "ref": "custom-design#brief",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.design-brief",
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpDesignBrief",
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
+            "asOf": "2026-04-02T08:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#brief"
+            ],
+            "inputs": {
+              "revision": 1,
+              "work_scope": "厨房翻新"
+            },
+            "navigation": {
+              "fromStepRef": "custom-design#brief",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:propose-design"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "briefId": "capture_1_0"
+            },
+            "ref": "custom-design__http__first-design__route.propose.60761307-7ffd-5309-b368-86b574eaf818__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalDesign",
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#sign"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__sign__route.read.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "direct-signing__http__sign__route.read.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readContractRenovation",
+              "path": "/renovations/{contractId}",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#start"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__start__route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-start-work"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing__http__start__route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestStartWork",
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "standard-package",
+          "sourceStepRef": "standard-package#offer"
+        },
+        "domainSeeds": [],
+        "id": "standard-package__http__offer__route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "standard-package",
+        "steps": [
+          {
+            "actingRoleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
+              "$[\"id\"]": "standard-package-offer",
+              "$[\"package_code\"]": "standard-flat",
+              "$[\"started_at\"]": "2026-04-01T09:00:00Z",
+              "$[\"work_scope\"]": "整屋基础装修"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+            "dependencies": [],
+            "generatedId": "standard-package-offer",
+            "inputs": {
+              "package_code": "standard-flat",
+              "work_scope": "整屋基础装修"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/packages"
+            },
+            "parameters": {},
+            "ref": "standard-package#offer",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.package",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalPackage",
+              "path": "/packages",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+            "dependencies": [
+              "standard-package#offer"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "standard-package#offer",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "standard-package__http__offer__route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readProposalPackage",
+              "path": "/packages/{packageId}",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "standard-package",
+          "sourceStepRef": "standard-package#sign"
+        },
+        "domainSeeds": [],
+        "id": "standard-package__http__sign__route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "standard-package",
+        "steps": [
+          {
+            "actingRoleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
+              "$[\"id\"]": "standard-package-offer",
+              "$[\"package_code\"]": "standard-flat",
+              "$[\"started_at\"]": "2026-04-01T09:00:00Z",
+              "$[\"work_scope\"]": "整屋基础装修"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+            "dependencies": [],
+            "generatedId": "standard-package-offer",
+            "inputs": {
+              "package_code": "standard-flat",
+              "work_scope": "整屋基础装修"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/packages"
+            },
+            "parameters": {},
+            "ref": "standard-package#offer",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.package",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalPackage",
+              "path": "/packages",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "standard-package#offer"
+            ],
+            "inputs": {
+              "selected_offer_id": "standard-package-offer",
+              "work_scope": "整屋基础装修"
+            },
+            "navigation": {
+              "fromStepRef": "standard-package#offer",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:sign-renovation"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "packageId": "capture_1_0"
+            },
+            "ref": "standard-package__http__sign__route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "sign-from-proposal.packageContractRenovation",
+              "path": "/packages/{packageId}/renovations",
+              "requiresAuth": true
+            },
+            "status": 401
           }
         ],
         "storyKind": "primary",
@@ -1577,7 +2343,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -1607,7 +2374,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1662,7 +2430,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalPackage",
-              "path": "/packages"
+              "path": "/packages",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -1692,7 +2461,8 @@
             "route": {
               "method": "POST",
               "operationId": "sign-from-proposal.packageContractRenovation",
-              "path": "/packages/{packageId}/renovations"
+              "path": "/packages/{packageId}/renovations",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1764,7 +2534,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -1796,7 +2567,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1849,7 +2621,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -1879,7 +2652,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -1934,7 +2708,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalPackage",
-              "path": "/packages"
+              "path": "/packages",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -1966,7 +2741,8 @@
             "route": {
               "method": "POST",
               "operationId": "sign-from-proposal.packageContractRenovation",
-              "path": "/packages/{packageId}/renovations"
+              "path": "/packages/{packageId}/renovations",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -2019,7 +2795,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2056,7 +2833,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2086,9 +2864,409 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.60761307-7ffd-5309-b368-86b574eaf818",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "custom-design",
+          "sourceStepRef": "custom-design#first-design"
+        },
+        "domainSeeds": [
+          {
+            "captures": {
+              "seed_custom-design#register-house_0": "$.id"
+            },
+            "dependsOn": [],
+            "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+            "path": "/houses/house-18",
+            "ref": "custom-design#register-house",
+            "values": {
+              "address": "示例路 18 号",
+              "id": "house-18"
+            }
+          }
+        ],
+        "id": "custom-design__http__first-design__route.read.60761307-7ffd-5309-b368-86b574eaf818__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "custom-design",
+        "steps": [
+          {
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
+              "$[\"id\"]": "custom-design-brief",
+              "$[\"started_at\"]": "2026-04-01T09:00:00Z",
+              "$[\"work_scope\"]": "厨房与卫生间翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#register-house"
+            ],
+            "generatedId": "custom-design-brief",
+            "inputs": {
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/houses/{houseId}/design-briefs"
+            },
+            "parameters": {
+              "houseId": "seed_custom-design#register-house_0"
+            },
+            "ref": "custom-design#brief",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.design-brief",
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpDesignBrief",
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
+            "asOf": "2026-04-02T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "custom-design-first-design",
+              "$[\"revision\"]": 1,
+              "$[\"started_at\"]": "2026-04-02T08:00:00Z",
+              "$[\"work_scope\"]": "厨房翻新"
+            },
+            "captures": {},
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#brief"
+            ],
+            "generatedId": "custom-design-first-design",
+            "inputs": {
+              "revision": 1,
+              "work_scope": "厨房翻新"
+            },
+            "navigation": {
+              "fromStepRef": "custom-design#brief",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:propose-design"
+            },
+            "parameters": {
+              "briefId": "capture_1_0"
+            },
+            "ref": "custom-design#first-design",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.design",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalDesign",
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
+            "asOf": "2026-04-02T08:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#first-design"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "custom-design#first-design",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "custom-design__http__first-design__route.read.60761307-7ffd-5309-b368-86b574eaf818__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readProposalDesign",
+              "path": "/designs/{designId}",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#start"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__start__route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "direct-signing-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "generatedId": "direct-signing-start",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#start",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestStartWork",
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#start"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#start",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "direct-signing__http__start__route.read.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestStartWork",
+              "path": "/start-work-requests/{startWorkRequestId}",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#started"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__started__route.confirm.119b560e-d346-59c0-9518-bb18f8922132__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "direct-signing-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "generatedId": "direct-signing-start",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#start",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestStartWork",
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#start"
+            ],
+            "inputs": {
+              "crew_code": "crew-07"
+            },
+            "navigation": {
+              "fromStepRef": "direct-signing#start",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-start-work"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing__http__started__route.confirm.119b560e-d346-59c0-9518-bb18f8922132__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationStartWork",
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
+            },
+            "status": 401
           }
         ],
         "storyKind": "primary",
@@ -2139,7 +3317,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2176,7 +3355,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2204,7 +3384,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -2257,7 +3438,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2294,7 +3476,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2325,7 +3508,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -2378,7 +3562,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2415,7 +3600,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2443,7 +3629,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 409
           }
@@ -2515,7 +3702,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2558,7 +3746,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2604,7 +3793,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2637,7 +3827,8 @@
             "route": {
               "method": "POST",
               "operationId": "sign-from-proposal.designContractRenovation",
-              "path": "/designs/{designId}/renovations"
+              "path": "/designs/{designId}/renovations",
+              "requiresAuth": true
             },
             "status": 403
           }
@@ -2690,7 +3881,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2727,7 +3919,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2768,7 +3961,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2796,9 +3990,539 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "custom-design",
+          "sourceStepRef": "custom-design#sign"
+        },
+        "domainSeeds": [
+          {
+            "captures": {
+              "seed_custom-design#register-house_0": "$.id"
+            },
+            "dependsOn": [],
+            "entityRef": "e0458137-66bc-5901-adc7-e5ac3b0d7013",
+            "path": "/houses/house-18",
+            "ref": "custom-design#register-house",
+            "values": {
+              "address": "示例路 18 号",
+              "id": "house-18"
+            }
+          }
+        ],
+        "id": "custom-design__http__sign__route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "custom-design",
+        "steps": [
+          {
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
+            "asOf": "2026-04-01T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-08T09:00:00Z",
+              "$[\"id\"]": "custom-design-brief",
+              "$[\"started_at\"]": "2026-04-01T09:00:00Z",
+              "$[\"work_scope\"]": "厨房与卫生间翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#register-house"
+            ],
+            "generatedId": "custom-design-brief",
+            "inputs": {
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/houses/{houseId}/design-briefs"
+            },
+            "parameters": {
+              "houseId": "seed_custom-design#register-house_0"
+            },
+            "ref": "custom-design#brief",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.design-brief",
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpDesignBrief",
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
+            "asOf": "2026-04-02T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "custom-design-first-design",
+              "$[\"revision\"]": 1,
+              "$[\"started_at\"]": "2026-04-02T08:00:00Z",
+              "$[\"work_scope\"]": "厨房翻新"
+            },
+            "captures": {},
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#brief"
+            ],
+            "generatedId": "custom-design-first-design",
+            "inputs": {
+              "revision": 1,
+              "work_scope": "厨房翻新"
+            },
+            "navigation": {
+              "fromStepRef": "custom-design#brief",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:propose-design"
+            },
+            "parameters": {
+              "briefId": "capture_1_0"
+            },
+            "ref": "custom-design#first-design",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.design",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalDesign",
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
+            "asOf": "2026-04-02T16:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T16:00:00Z",
+              "$[\"id\"]": "custom-design-revised-design",
+              "$[\"revision\"]": 2,
+              "$[\"started_at\"]": "2026-04-02T16:00:00Z",
+              "$[\"work_scope\"]": "厨房与卫生间翻新"
+            },
+            "captures": {
+              "capture_3_0": "$.id"
+            },
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
+            "dependencies": [
+              "custom-design#brief",
+              "custom-design#first-design"
+            ],
+            "generatedId": "custom-design-revised-design",
+            "inputs": {
+              "revision": 2,
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "navigation": {
+              "fromStepRef": "custom-design#brief",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:propose-design"
+            },
+            "parameters": {
+              "briefId": "capture_1_0"
+            },
+            "ref": "custom-design#revised-design",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.design",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalDesign",
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "custom-design#brief",
+              "custom-design#revised-design"
+            ],
+            "inputs": {
+              "design_brief_id": "custom-design-brief",
+              "selected_offer_id": "custom-design-revised-design",
+              "work_scope": "厨房与卫生间翻新"
+            },
+            "navigation": {
+              "fromStepRef": "custom-design#revised-design",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:sign-renovation"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "designId": "capture_3_0"
+            },
+            "ref": "custom-design__http__sign__route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "sign-from-proposal.designContractRenovation",
+              "path": "/designs/{designId}/renovations",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#handover"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__handover__route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "direct-signing-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "generatedId": "direct-signing-start",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#start",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestStartWork",
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
+              "$[\"crew_code\"]": "crew-07",
+              "$[\"id\"]": "direct-signing-started"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#start"
+            ],
+            "generatedId": "direct-signing-started",
+            "inputs": {
+              "crew_code": "crew-07"
+            },
+            "navigation": {
+              "fromStepRef": "direct-signing#start",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#started",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-handover"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationStartWork",
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-20T08:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#started"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#started",
+              "kind": "follow-hal",
+              "rel": "ev:request-handover"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing__http__handover__route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestHandover",
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.119b560e-d346-59c0-9518-bb18f8922132",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#started"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__started__route.read.119b560e-d346-59c0-9518-bb18f8922132__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "direct-signing-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "generatedId": "direct-signing-start",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#start",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestStartWork",
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
+              "$[\"crew_code\"]": "crew-07",
+              "$[\"id\"]": "direct-signing-started"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#start"
+            ],
+            "generatedId": "direct-signing-started",
+            "inputs": {
+              "crew_code": "crew-07"
+            },
+            "navigation": {
+              "fromStepRef": "direct-signing#start",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#started",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-handover"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationStartWork",
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#started"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#started",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "direct-signing__http__started__route.read.119b560e-d346-59c0-9518-bb18f8922132__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readConfirmationStartWork",
+              "path": "/start-work-confirmations/{startWorkConfirmationId}",
+              "requiresAuth": true
+            },
+            "status": 401
           }
         ],
         "storyKind": "primary",
@@ -2868,7 +4592,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2911,7 +4636,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2957,7 +4683,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -2989,7 +4716,8 @@
             "route": {
               "method": "POST",
               "operationId": "sign-from-proposal.designContractRenovation",
-              "path": "/designs/{designId}/renovations"
+              "path": "/designs/{designId}/renovations",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -3061,7 +4789,8 @@
             "route": {
               "method": "POST",
               "operationId": "openRfpDesignBrief",
-              "path": "/houses/{houseId}/design-briefs"
+              "path": "/houses/{houseId}/design-briefs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3104,7 +4833,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3150,7 +4880,8 @@
             "route": {
               "method": "POST",
               "operationId": "proposeProposalDesign",
-              "path": "/design-briefs/{briefId}/designs"
+              "path": "/design-briefs/{briefId}/designs",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3184,7 +4915,8 @@
             "route": {
               "method": "POST",
               "operationId": "sign-from-proposal.designContractRenovation",
-              "path": "/designs/{designId}/renovations"
+              "path": "/designs/{designId}/renovations",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -3237,7 +4969,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3274,7 +5007,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3315,7 +5049,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3345,7 +5080,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -3398,7 +5134,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3435,7 +5172,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3476,7 +5214,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3506,7 +5245,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 409
           }
@@ -3559,7 +5299,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3596,7 +5337,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3637,7 +5379,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3674,7 +5417,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3704,9 +5448,419 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationHandover",
-              "path": "/renovations/{contractId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
             },
             "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#accepted"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__accepted__route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "direct-signing-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "generatedId": "direct-signing-start",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#start",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestStartWork",
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
+              "$[\"crew_code\"]": "crew-07",
+              "$[\"id\"]": "direct-signing-started"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#start"
+            ],
+            "generatedId": "direct-signing-started",
+            "inputs": {
+              "crew_code": "crew-07"
+            },
+            "navigation": {
+              "fromStepRef": "direct-signing#start",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#started",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-handover"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationStartWork",
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-20T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
+              "$[\"id\"]": "direct-signing-handover",
+              "$[\"started_at\"]": "2026-04-20T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#started"
+            ],
+            "generatedId": "direct-signing-handover",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#started",
+              "kind": "follow-hal",
+              "rel": "ev:request-handover"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#handover",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.handover",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestHandover",
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-20T12:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#handover"
+            ],
+            "inputs": {
+              "accepted_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "fromStepRef": "direct-signing#handover",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-handover"
+            },
+            "omitAuth": true,
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing__http__accepted__route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationHandover",
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
+            },
+            "status": 401
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#handover"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__handover__route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "direct-signing-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "generatedId": "direct-signing-start",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#start",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestStartWork",
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
+              "$[\"crew_code\"]": "crew-07",
+              "$[\"id\"]": "direct-signing-started"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#start"
+            ],
+            "generatedId": "direct-signing-started",
+            "inputs": {
+              "crew_code": "crew-07"
+            },
+            "navigation": {
+              "fromStepRef": "direct-signing#start",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#started",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-handover"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationStartWork",
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-20T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
+              "$[\"id\"]": "direct-signing-handover",
+              "$[\"started_at\"]": "2026-04-20T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#started"
+            ],
+            "generatedId": "direct-signing-handover",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#started",
+              "kind": "follow-hal",
+              "rel": "ev:request-handover"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#handover",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.handover",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestHandover",
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-20T08:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#handover"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#handover",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "direct-signing__http__handover__route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": false,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRequestHandover",
+              "path": "/handover-requests/{handoverRequestId}",
+              "requiresAuth": true
+            },
+            "status": 401
           }
         ],
         "storyKind": "primary",
@@ -3757,7 +5911,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3794,7 +5949,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3835,7 +5991,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3872,7 +6029,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3900,7 +6058,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationHandover",
-              "path": "/renovations/{contractId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -3953,7 +6112,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -3990,7 +6150,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4031,7 +6192,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4068,7 +6230,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4099,7 +6262,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationHandover",
-              "path": "/renovations/{contractId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
             },
             "status": 422
           }
@@ -4152,7 +6316,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4189,7 +6354,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4230,7 +6396,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4267,7 +6434,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4295,9 +6463,256 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
+          "rule": "auth.unauthenticated",
+          "sourceFlowId": "direct-signing",
+          "sourceStepRef": "direct-signing#accepted"
+        },
+        "domainSeeds": [],
+        "id": "direct-signing__http__accepted__route.read.4828368e-aefb-5f80-b41b-510dcdc31e99__auth-unauthenticated",
+        "origin": "derived",
+        "parentFlowId": "direct-signing",
+        "steps": [
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-03T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-signing-sign",
+              "$[\"signed_at\"]": "2026-04-03T09:00:00Z",
+              "$[\"work_scope\"]": "客厅墙面翻新"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [],
+            "generatedId": "direct-signing-sign",
+            "inputs": {
+              "work_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/renovations"
+            },
+            "parameters": {},
+            "ref": "direct-signing#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-start-work"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.renovation",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractRenovation",
+              "path": "/renovations",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-04T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-05T08:00:00Z",
+              "$[\"id\"]": "direct-signing-start",
+              "$[\"started_at\"]": "2026-04-04T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#sign"
+            ],
+            "generatedId": "direct-signing-start",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#sign",
+              "kind": "follow-hal",
+              "rel": "ev:request-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#start",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestStartWork",
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-04T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-04-04T09:00:00Z",
+              "$[\"crew_code\"]": "crew-07",
+              "$[\"id\"]": "direct-signing-started"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#start"
+            ],
+            "generatedId": "direct-signing-started",
+            "inputs": {
+              "crew_code": "crew-07"
+            },
+            "navigation": {
+              "fromStepRef": "direct-signing#start",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-start-work"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#started",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-handover"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.start-work",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationStartWork",
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+            "asOf": "2026-04-20T08:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-04-21T08:00:00Z",
+              "$[\"id\"]": "direct-signing-handover",
+              "$[\"started_at\"]": "2026-04-20T08:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#started"
+            ],
+            "generatedId": "direct-signing-handover",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#started",
+              "kind": "follow-hal",
+              "rel": "ev:request-handover"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#handover",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.handover",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestHandover",
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-20T12:00:00Z",
+            "assertions": {
+              "$[\"accepted_scope\"]": "客厅墙面翻新",
+              "$[\"confirmed_at\"]": "2026-04-20T12:00:00Z",
+              "$[\"id\"]": "direct-signing-accepted"
+            },
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#handover"
+            ],
+            "generatedId": "direct-signing-accepted",
+            "inputs": {
+              "accepted_scope": "客厅墙面翻新"
+            },
+            "navigation": {
+              "fromStepRef": "direct-signing#handover",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-handover"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-signing#accepted",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.handover",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationHandover",
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "asOf": "2026-04-20T12:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "dependencies": [
+              "direct-signing#accepted"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-signing#accepted",
+              "kind": "follow-location"
+            },
+            "omitAuth": true,
+            "parameters": {},
+            "ref": "direct-signing__http__accepted__route.read.4828368e-aefb-5f80-b41b-510dcdc31e99__auth-unauthenticated#check",
+            "requiredLinkRels": [],
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readConfirmationHandover",
+              "path": "/handover-confirmations/{handoverConfirmationId}",
+              "requiresAuth": true
+            },
+            "status": 401
           }
         ],
         "storyKind": "primary",
@@ -4348,7 +6763,8 @@
             "route": {
               "method": "POST",
               "operationId": "signContractRenovation",
-              "path": "/renovations"
+              "path": "/renovations",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4385,7 +6801,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestStartWork",
-              "path": "/renovations/{contractId}/start-work"
+              "path": "/renovations/{contractId}/start-work",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4426,7 +6843,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationStartWork",
-              "path": "/renovations/{contractId}/start-work/confirmation"
+              "path": "/renovations/{contractId}/start-work/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4463,7 +6881,8 @@
             "route": {
               "method": "POST",
               "operationId": "requestRequestHandover",
-              "path": "/renovations/{contractId}/handover"
+              "path": "/renovations/{contractId}/handover",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4503,7 +6922,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationHandover",
-              "path": "/renovations/{contractId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
             },
             "status": 201
           },
@@ -4533,7 +6953,8 @@
             "route": {
               "method": "POST",
               "operationId": "confirmConfirmationHandover",
-              "path": "/renovations/{contractId}/handover/confirmation"
+              "path": "/renovations/{contractId}/handover/confirmation",
+              "requiresAuth": true
             },
             "status": 409
           }
@@ -6197,5 +8618,5 @@
       }
     ]
   },
-  "version": 16
+  "version": 17
 }
