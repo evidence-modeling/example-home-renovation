@@ -76,10 +76,10 @@
     {
       "id": "sign",
       "sequence": 4,
-      "actorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "actorRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
       "activity": "签署",
       "workObjectRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "targetActorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+      "targetActorRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
       "asOf": "2026-04-03T09:00:00Z",
       "basedOn": ["brief", "revised-design"],
       "values": {
@@ -95,7 +95,7 @@
           "jsonpath": "$.id"
         }
       },
-      "narration": "业主（委托家庭）与装修服务商（装修工作室）依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。"
+      "narration": "委托设计方接受设计投标方的第二版《装修方案提案》，签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。"
     },
     {
       "id": "start",

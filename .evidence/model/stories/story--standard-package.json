@@ -25,10 +25,10 @@
     {
       "id": "sign",
       "sequence": 2,
-      "actorRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+      "actorRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
       "activity": "签署",
       "workObjectRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-      "targetActorRef": "f04e157f-d101-52df-a9c2-512a3af90b15",
+      "targetActorRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
       "asOf": "2026-04-03T09:00:00Z",
       "basedOn": ["offer"],
       "values": {
@@ -37,7 +37,7 @@
         "selected_offer_id": "standard-package-offer",
         "signed_at": "2026-04-03T09:00:00Z"
       },
-      "narration": "业主（委托家庭）与装修服务商（装修工作室）按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。"
+      "narration": "套餐意向方接受套餐提供方的《装修服务套餐》，签署《装修服务合同》。双方约定的施工范围是整屋基础装修。"
     },
     {
       "id": "start",
