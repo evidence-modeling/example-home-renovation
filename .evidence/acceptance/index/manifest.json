@@ -16,7 +16,7 @@
     "id": "home-renovation",
     "name": "家庭装修服务",
     "version": "1.0.0",
-    "digest": "sha256:a07decd36df8b1d3e94365e1e11be2f5a7c66a77f5086bb42a4aca503133f3df",
+    "digest": "sha256:6665f9e528eaf3c95041097ab71d77ae24117c7fd9415a782997c55ca7f7bb78",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -28,13 +28,13 @@
       "id": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
       "kind": "channel",
       "name": "定制装修磋商",
-      "routeCount": 4
+      "routeCount": 5
     },
     {
       "id": "40767036-68bf-5239-9f63-6e1e6300cd07",
       "kind": "channel",
       "name": "装修套餐选购",
-      "routeCount": 2
+      "routeCount": 3
     },
     {
       "id": "ae9b898f-3ce9-5244-824f-c7964bb23a20",
@@ -46,7 +46,7 @@
       "id": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
       "kind": "fulfillment",
       "name": "家庭装修服务",
-      "routeCount": 12
+      "routeCount": 10
     }
   ],
   "tierCounts": {
@@ -316,14 +316,14 @@
       "routeId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
       "method": "POST",
       "path": "/designs/{designId}/renovations",
-      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
       "tier": "happy",
       "dependsOn": [
         "openRfpDesignBrief",
         "proposeProposalDesign"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6777e1e838bfd5cf7c831178a535cf6960499b4dd6c81620921efcbd13b0ce7d",
+      "digest": "sha256:7df6797e7f2f4a49fa51e26f93eb1399e20df8dd785e059a10c9bc42313d4146",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.designContractRenovation.json"
     },
     {
@@ -331,13 +331,13 @@
       "routeId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
       "method": "POST",
       "path": "/packages/{packageId}/renovations",
-      "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+      "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
       "tier": "happy",
       "dependsOn": [
         "proposeProposalPackage"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c50a3c4880909599ad579dce7ccda15f9ebb36699a5f12dcc84c7080a9f0d500",
+      "digest": "sha256:d6a20991262f5598814c620d726ea590997ecfd7937ab161c535519f991a1446",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.packageContractRenovation.json"
     },
     {
@@ -349,7 +349,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:634e1ec651fd742df36a89d369bd2fe8d6937826aa0da458988afc6d99f44387",
+      "digest": "sha256:e5ced491e67527f96580a8d1e7c7d132620baaf201f1b26a1a38d47163053cd6",
       "file": ".evidence/acceptance/index/slices/signContractRenovation.json"
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "description": "业主（委托家庭）与装修服务商（装修工作室）依照第二版《装修方案提案》签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
+  "description": "委托设计方接受设计投标方的第二版《装修方案提案》，签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
   "summary": "custom-design#sign",
   "value": {
     "design_brief_id": "custom-design-brief",

@@ -282,7 +282,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "actingRoleRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$[\"id\"]": "standard-package-sign",
@@ -293,7 +293,7 @@
             "captures": {
               "capture_2_0": "$.id"
             },
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
             "dependencies": [
               "standard-package#offer"
             ],
@@ -314,8 +314,7 @@
             "ref": "standard-package#sign",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-start-work"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.renovation",
@@ -345,6 +344,7 @@
             "navigation": {
               "fromStepRef": "standard-package#sign",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-start-work"
             },
             "parameters": {
@@ -645,7 +645,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$[\"design_brief_id\"]": "custom-design-brief",
@@ -657,7 +657,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief",
               "custom-design#revised-design"
@@ -680,8 +680,7 @@
             "ref": "custom-design#sign",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-start-work"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.renovation",
@@ -711,6 +710,7 @@
             "navigation": {
               "fromStepRef": "custom-design#sign",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-start-work"
             },
             "parameters": {
@@ -1633,7 +1633,7 @@
       },
       {
         "derivation": {
-          "distinguishingKey": "role.unauthorized",
+          "distinguishingKey": "f315701f-6c79-5701-aeaa-88e1ce972e56",
           "rule": "auth.forbidden_role",
           "sourceFlowId": "standard-package",
           "sourceStepRef": "standard-package#sign"
@@ -1684,13 +1684,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.unauthorized",
+            "actingRoleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$.code": "role.forbidden"
             },
             "captures": {},
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
             "dependencies": [
               "standard-package#offer"
             ],
@@ -2243,11 +2243,11 @@
             "status": 201
           },
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "actingRoleRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {},
             "captures": {},
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
             "dependencies": [
               "standard-package#offer"
             ],
@@ -2436,13 +2436,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "actingRoleRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$.code": "input.invalid"
             },
             "captures": {},
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
             "dependencies": [
               "standard-package#offer"
             ],
@@ -2714,13 +2714,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "actingRoleRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$.code": "input.forbiddenField"
             },
             "captures": {},
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
             "dependencies": [
               "standard-package#offer"
             ],
@@ -3640,7 +3640,7 @@
       },
       {
         "derivation": {
-          "distinguishingKey": "role.unauthorized",
+          "distinguishingKey": "add85db1-ef8e-5043-95e0-8f73932cdf00",
           "rule": "auth.forbidden_role",
           "sourceFlowId": "custom-design",
           "sourceStepRef": "custom-design#sign"
@@ -3799,13 +3799,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.unauthorized",
+            "actingRoleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$.code": "role.forbidden"
             },
             "captures": {},
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief",
               "custom-design#revised-design"
@@ -4160,11 +4160,11 @@
             "status": 201
           },
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {},
             "captures": {},
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief",
               "custom-design#revised-design"
@@ -4689,13 +4689,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$.code": "input.invalid"
             },
             "captures": {},
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief",
               "custom-design#revised-design"
@@ -4886,13 +4886,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "actingRoleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
               "$.code": "input.forbiddenField"
             },
             "captures": {},
-            "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+            "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief",
               "custom-design#revised-design"
@@ -6972,8 +6972,8 @@
         "uncovered": []
       },
       "transition": {
-        "covered": 4,
-        "ratio": 0.17391304347826086,
+        "covered": 2,
+        "ratio": 0.08695652173913043,
         "total": 23,
         "uncovered": [
           {
@@ -7079,10 +7079,22 @@
             "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
           },
           {
+            "id": "[\"route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-start-work\",\"route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+            "rel": "ev:request-start-work",
+            "sourceId": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+            "targetId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
+          },
+          {
             "id": "[\"route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-handover\",\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",
             "rel": "ev:request-handover",
             "sourceId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
             "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
+          },
+          {
+            "id": "[\"route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-start-work\",\"route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb\"]",
+            "rel": "ev:request-start-work",
+            "sourceId": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
+            "targetId": "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb"
           },
           {
             "id": "[\"route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935\",\"ev:request-handover\",\"route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39\"]",

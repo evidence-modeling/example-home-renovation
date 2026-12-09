@@ -64,7 +64,8 @@
         "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
         "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
         "route.read.60761307-7ffd-5309-b368-86b574eaf818",
-        "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9"
+        "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935"
       ],
       "supplies": []
     },
@@ -85,7 +86,8 @@
       ],
       "routes": [
         "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-        "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+        "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935"
       ],
       "supplies": []
     },
@@ -125,10 +127,8 @@
         "e6be410d-cc32-5ea6-9173-bde42eec7935"
       ],
       "routePrefixes": [
-        "/designs",
         "/handover-confirmations",
         "/handover-requests",
-        "/packages",
         "/renovations",
         "/start-work-confirmations",
         "/start-work-requests"
@@ -143,8 +143,6 @@
         "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
         "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "route.request.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
-        "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
-        "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
         "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
       ],
       "supplies": []

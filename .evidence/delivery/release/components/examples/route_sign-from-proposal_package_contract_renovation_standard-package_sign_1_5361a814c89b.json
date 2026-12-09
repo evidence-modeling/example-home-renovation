@@ -1,5 +1,5 @@
 {
-  "description": "业主（委托家庭）与装修服务商（装修工作室）按照《装修服务套餐》签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
+  "description": "套餐意向方接受套餐提供方的《装修服务套餐》，签署《装修服务合同》。双方约定的施工范围是整屋基础装修。",
   "summary": "standard-package#sign",
   "value": {
     "selected_offer_id": "standard-package-offer",

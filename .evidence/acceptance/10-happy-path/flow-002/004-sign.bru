@@ -13,7 +13,7 @@ post {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
+  x-evidence-role: 06a3e503-e8c7-55de-b8aa-fdeeda9eca56
   x-evidence-actor: primary
   x-evidence-asof: {{asOf}}
 }
@@ -88,10 +88,6 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
-  });
-  test("HAL link ev:request-start-work", function () {
-    const value = res.body?._links?.["ev:request-start-work"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"design_brief_id\"]", function () {
     expect(res.body?.design_brief_id).to.deep.equal(bru.getVar("identity_3_1"));

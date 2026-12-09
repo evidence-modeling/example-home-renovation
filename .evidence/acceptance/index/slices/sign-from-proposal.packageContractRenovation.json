@@ -40,16 +40,17 @@
     "topology": {
       "file": ".evidence/delivery/release/topology.json",
       "asyncSeamIds": [],
-      "variationPointIds": []
+      "variationPointIds": [
+        "vp.channel.40767036-68bf-5239-9f63-6e1e6300cd07.fc2f0a19-d344-5226-a893-fb0f0bf1bb36"
+      ]
     }
   },
   "runtime": {
     "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-    "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+    "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
     "purpose": "sign",
     "allowedRoles": [
-      "f72b5106-993d-5bec-aab9-4de5ca177d48",
-      "f04e157f-d101-52df-a9c2-512a3af90b15"
+      "cf60c19d-5a45-51c6-a2e7-3138c97d09d8"
     ],
     "forbiddenFields": [
       {
@@ -91,9 +92,9 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request-start-work",
       "ev:proposal",
-      "ev:request-handover"
+      "ev:request-handover",
+      "ev:request-start-work"
     ],
     "targetSlices": [
       "requestRequestHandover",
@@ -114,7 +115,7 @@
         "folder": "30-derived-neg/standard-package__neg__sign__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
-        "key": "role.unauthorized",
+        "key": "f315701f-6c79-5701-aeaa-88e1ce972e56",
         "sourceFlowId": "standard-package",
         "sourceStepRef": "standard-package#sign",
         "stepCount": 2,

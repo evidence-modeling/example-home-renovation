@@ -434,7 +434,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+              "value": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8"
             },
             {
               "name": "x-evidence-asof",
@@ -485,10 +485,9 @@
             },
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-start-work"
+              "curies"
             ],
-            "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "roleRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
             "generatedId": "standard-package-sign"
           }
         },
@@ -540,6 +539,7 @@
             "kind": "follow-hal",
             "fromStepRef": "standard-package#sign",
             "rel": "ev:request-start-work",
+            "optional": true,
             "fromStepId": "step-2"
           },
           "x-evidence-checks": {
@@ -1020,7 +1020,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+              "value": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
             },
             {
               "name": "x-evidence-asof",
@@ -1077,10 +1077,9 @@
             },
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-start-work"
+              "curies"
             ],
-            "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "roleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
             "generatedId": "custom-design-sign"
           }
         },
@@ -1132,6 +1131,7 @@
             "kind": "follow-hal",
             "fromStepRef": "custom-design#sign",
             "rel": "ev:request-start-work",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -2411,7 +2411,7 @@
         "rule": "auth.forbidden_role",
         "sourceFlowId": "standard-package",
         "sourceStepRef": "standard-package#sign",
-        "distinguishingKey": "role.unauthorized"
+        "distinguishingKey": "f315701f-6c79-5701-aeaa-88e1ce972e56"
       },
       "steps": [
         {
@@ -2500,7 +2500,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "role.unauthorized"
+              "value": "f315701f-6c79-5701-aeaa-88e1ce972e56"
             },
             {
               "name": "x-evidence-asof",
@@ -2535,7 +2535,7 @@
               "$.code": "role.forbidden"
             },
             "requiredLinkRels": [],
-            "roleRef": "role.unauthorized"
+            "roleRef": "f315701f-6c79-5701-aeaa-88e1ce972e56"
           }
         }
       ]
@@ -3290,7 +3290,7 @@
           "x-evidence-checks": {
             "assertions": {},
             "requiredLinkRels": [],
-            "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "roleRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8",
             "omitAuth": true
           }
         }
@@ -3545,7 +3545,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+              "value": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8"
             },
             {
               "name": "x-evidence-asof",
@@ -3579,7 +3579,7 @@
               "$.code": "input.invalid"
             },
             "requiredLinkRels": [],
-            "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+            "roleRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8"
           }
         }
       ]
@@ -3963,7 +3963,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+              "value": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8"
             },
             {
               "name": "x-evidence-asof",
@@ -3999,7 +3999,7 @@
               "$.code": "input.forbiddenField"
             },
             "requiredLinkRels": [],
-            "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+            "roleRef": "cf60c19d-5a45-51c6-a2e7-3138c97d09d8"
           }
         }
       ]
@@ -5345,7 +5345,7 @@
         "rule": "auth.forbidden_role",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#sign",
-        "distinguishingKey": "role.unauthorized"
+        "distinguishingKey": "add85db1-ef8e-5043-95e0-8f73932cdf00"
       },
       "x-evidence-domain-seeds": [
         {
@@ -5606,7 +5606,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "role.unauthorized"
+              "value": "add85db1-ef8e-5043-95e0-8f73932cdf00"
             },
             {
               "name": "x-evidence-asof",
@@ -5643,7 +5643,7 @@
               "$.code": "role.forbidden"
             },
             "requiredLinkRels": [],
-            "roleRef": "role.unauthorized"
+            "roleRef": "add85db1-ef8e-5043-95e0-8f73932cdf00"
           }
         }
       ]
@@ -6205,7 +6205,7 @@
           "x-evidence-checks": {
             "assertions": {},
             "requiredLinkRels": [],
-            "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48",
+            "roleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
             "omitAuth": true
           }
         }
@@ -6972,7 +6972,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+              "value": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
             },
             {
               "name": "x-evidence-asof",
@@ -7008,7 +7008,7 @@
               "$.code": "input.invalid"
             },
             "requiredLinkRels": [],
-            "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+            "roleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
           }
         }
       ]
@@ -7282,7 +7282,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+              "value": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
             },
             {
               "name": "x-evidence-asof",
@@ -7320,7 +7320,7 @@
               "$.code": "input.forbiddenField"
             },
             "requiredLinkRels": [],
-            "roleRef": "f72b5106-993d-5bec-aab9-4de5ca177d48"
+            "roleRef": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
           }
         }
       ]

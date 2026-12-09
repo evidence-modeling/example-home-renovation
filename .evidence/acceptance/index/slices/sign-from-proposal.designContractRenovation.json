@@ -50,11 +50,10 @@
   },
   "runtime": {
     "entityRef": "e6be410d-cc32-5ea6-9173-bde42eec7935",
-    "contextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
+    "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
     "purpose": "sign",
     "allowedRoles": [
-      "f72b5106-993d-5bec-aab9-4de5ca177d48",
-      "f04e157f-d101-52df-a9c2-512a3af90b15"
+      "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
     ],
     "forbiddenFields": [
       {
@@ -88,9 +87,9 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request-start-work",
       "ev:proposal",
-      "ev:request-handover"
+      "ev:request-handover",
+      "ev:request-start-work"
     ],
     "targetSlices": [
       "requestRequestHandover",
@@ -113,7 +112,7 @@
         "folder": "30-derived-neg/custom-design__neg__sign__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
-        "key": "role.unauthorized",
+        "key": "add85db1-ef8e-5043-95e0-8f73932cdf00",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#sign",
         "stepCount": 4,
