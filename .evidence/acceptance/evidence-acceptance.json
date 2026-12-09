@@ -6963,7 +6963,6 @@
         "tier": "derived_negative"
       }
     ],
-    "hypermediaFormat": "hal",
     "modelId": "home-renovation",
     "networkCoverage": {
       "breach": {

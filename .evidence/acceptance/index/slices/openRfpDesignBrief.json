@@ -93,7 +93,6 @@
       "ev:propose-design",
       "ev:sign-renovation"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "proposeProposalDesign",
       "signContractRenovation"

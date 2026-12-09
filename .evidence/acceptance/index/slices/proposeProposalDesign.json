@@ -96,7 +96,6 @@
       "ev:rfp",
       "ev:sign-renovation"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "sign-from-proposal.designContractRenovation"
     ]

@@ -103,7 +103,6 @@
       "ev:result",
       "ev:confirm-start-work"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "confirmConfirmationStartWork"
     ]

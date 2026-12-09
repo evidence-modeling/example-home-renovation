@@ -87,7 +87,6 @@
       "curies",
       "ev:sign-renovation"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "sign-from-proposal.packageContractRenovation"
     ]

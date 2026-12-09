@@ -83,7 +83,6 @@
       "ev:proposal",
       "ev:request-handover"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "requestRequestHandover",
       "requestRequestStartWork"
