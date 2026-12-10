@@ -1,7 +1,0 @@
-{
-  "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为整屋基础装修。",
-  "summary": "standard-package#accepted",
-  "value": {
-    "accepted_scope": "整屋基础装修"
-  }
-}

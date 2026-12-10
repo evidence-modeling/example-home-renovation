@@ -1,8 +1,0 @@
-{
-  "description": "设计投标方响应《装修方案征询》，向委托设计方提交第一版《装修方案提案》。这一版只覆盖厨房翻新，有效至4月5日 08:00（UTC）。",
-  "summary": "custom-design#first-design",
-  "value": {
-    "revision": 1,
-    "work_scope": "厨房翻新"
-  }
-}
