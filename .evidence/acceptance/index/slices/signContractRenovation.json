@@ -63,12 +63,8 @@
     "concurrency": {
       "shape": "collection"
     },
-    "lineageRefs": [
-      "cac2a808-316a-5b13-a943-8b414b06b0f9"
-    ],
-    "causalPredecessors": [
-      "cac2a808-316a-5b13-a943-8b414b06b0f9"
-    ],
+    "lineageRefs": [],
+    "causalPredecessors": [],
     "capabilities": [],
     "readAllowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
@@ -81,7 +77,6 @@
       "curies",
       "ev:request-start-work",
       "ev:proposal",
-      "ev:upstream",
       "ev:child-handover",
       "ev:child-start-work",
       "ev:request-handover"

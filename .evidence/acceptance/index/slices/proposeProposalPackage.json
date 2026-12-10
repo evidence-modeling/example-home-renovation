@@ -42,7 +42,9 @@
     ],
     "topology": {
       "file": ".evidence/delivery/release/topology.json",
-      "asyncSeamIds": [],
+      "asyncSeamIds": [
+        "seam.pre_contract.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
       "variationPointIds": [
         "vp.channel.40767036-68bf-5239-9f63-6e1e6300cd07.fc2f0a19-d344-5226-a893-fb0f0bf1bb36"
       ]

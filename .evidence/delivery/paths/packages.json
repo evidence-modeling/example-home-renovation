@@ -46,7 +46,7 @@
             }
           }
         },
-        "description": "提交装修服务套餐（模型未声明所属征询）",
+        "description": "发起装修服务套餐",
         "headers": {
           "Location": {
             "description": "新凭证地址",
@@ -67,6 +67,16 @@
           }
         },
         "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
       },
       "403": {
         "content": {
@@ -109,7 +119,13 @@
         "description": "输入内容或业务角色不成立"
       }
     },
-    "summary": "提交装修服务套餐（模型未声明所属征询）",
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "发起装修服务套餐",
     "tags": [
       "flow:pre_contract"
     ]

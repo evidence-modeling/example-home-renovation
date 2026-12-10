@@ -10,6 +10,17 @@
           "templated": true
         }
       ],
+      "ev:contracts": [
+        {
+          "href": "/designs/{designId}/renovations",
+          "name": "contract.renovation",
+          "templated": true
+        }
+      ],
+      "ev:rfp": {
+        "href": "/design-briefs/{briefId}",
+        "templated": true
+      },
       "ev:sign-renovation": {
         "href": "/designs/{designId}/renovations",
         "templated": true

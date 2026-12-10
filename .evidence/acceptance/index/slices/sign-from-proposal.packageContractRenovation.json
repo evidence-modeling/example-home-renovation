@@ -39,7 +39,9 @@
     "rules": [],
     "topology": {
       "file": ".evidence/delivery/release/topology.json",
-      "asyncSeamIds": [],
+      "asyncSeamIds": [
+        "seam.pre_contract.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
       "variationPointIds": [
         "vp.channel.40767036-68bf-5239-9f63-6e1e6300cd07.fc2f0a19-d344-5226-a893-fb0f0bf1bb36"
       ]
@@ -75,14 +77,13 @@
       }
     },
     "lineageRefs": [
-      "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-      "cac2a808-316a-5b13-a943-8b414b06b0f9"
+      "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
     ],
     "causalPredecessors": [
-      "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
-      "cac2a808-316a-5b13-a943-8b414b06b0f9"
+      "5fd76559-f3e6-5cb9-9d31-ed518c95296e"
     ],
     "capabilities": [],
+    "channelBasisRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
     "readAllowedRoles": [
       "f72b5106-993d-5bec-aab9-4de5ca177d48",
       "f04e157f-d101-52df-a9c2-512a3af90b15"
@@ -94,7 +95,6 @@
       "curies",
       "ev:proposal",
       "ev:request-start-work",
-      "ev:upstream",
       "ev:child-handover",
       "ev:child-start-work",
       "ev:request-handover"

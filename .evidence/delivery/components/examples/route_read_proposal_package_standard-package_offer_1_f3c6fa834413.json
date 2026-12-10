@@ -10,6 +10,13 @@
           "templated": true
         }
       ],
+      "ev:contracts": [
+        {
+          "href": "/packages/{packageId}/renovations",
+          "name": "contract.renovation",
+          "templated": true
+        }
+      ],
       "ev:sign-renovation": {
         "href": "/packages/{packageId}/renovations",
         "templated": true

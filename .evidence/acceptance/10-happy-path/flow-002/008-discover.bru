@@ -75,10 +75,6 @@ tests {
     const value = res.body?._links?.["ev:proposal"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:upstream", function () {
-    const value = res.body?._links?.["ev:upstream"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
   test("HAL link ev:request-start-work", function () {
     const value = res.body?._links?.["ev:request-start-work"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);

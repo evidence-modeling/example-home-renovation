@@ -78,9 +78,6 @@ tests {
     const value = res.body?._links?.["ev:propose-design"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:sign-renovation is absent", function () {
-    expect(res.body?._links?.["ev:sign-renovation"]).to.equal(undefined);
-  });
 }
 
 settings {

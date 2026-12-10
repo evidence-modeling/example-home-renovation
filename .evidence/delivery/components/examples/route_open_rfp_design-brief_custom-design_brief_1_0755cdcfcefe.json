@@ -10,12 +10,14 @@
           "templated": true
         }
       ],
+      "ev:proposals": {
+        "href": "/design-briefs/{briefId}/designs",
+        "name": "proposal.design",
+        "templated": true
+      },
       "ev:propose-design": {
         "href": "/design-briefs/{briefId}/designs",
         "templated": true
-      },
-      "ev:sign-renovation": {
-        "href": "/renovations"
       },
       "ev:subject": [
         {

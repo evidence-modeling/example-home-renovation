@@ -1,0 +1,40 @@
+{
+  "description": "委托设计方接受设计投标方的第二版《装修方案提案》，签署《装修服务合同》。双方约定的施工范围是厨房与卫生间翻新。",
+  "summary": "custom-design#sign",
+  "value": {
+    "_embedded": {
+      "ev:renovations": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/renovations/{contractId}",
+              "templated": true
+            }
+          },
+          "id": "custom-design-sign"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/designs/{designId}/renovations",
+        "templated": true
+      }
+    },
+    "total": 1
+  }
+}

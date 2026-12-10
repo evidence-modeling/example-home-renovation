@@ -1008,8 +1008,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -1047,9 +1046,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -1140,9 +1136,6 @@
             "dependencies": [
               "custom-design#brief",
               "custom-design#first-design"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -1309,8 +1302,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:proposal",
-              "ev:upstream"
+              "ev:proposal"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.renovation",
@@ -1347,7 +1339,6 @@
               "self",
               "curies",
               "ev:proposal",
-              "ev:upstream",
               "ev:request-start-work"
             ],
             "responseSchemaRef": "contract.renovation",
@@ -1908,8 +1899,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "inputs": {
               "work_scope": "厨房与卫生间翻新"
@@ -2450,8 +2440,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -2491,8 +2480,7 @@
               "custom-design#brief"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "inputs": {},
             "navigation": {
@@ -2930,8 +2918,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -2969,9 +2956,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -3216,8 +3200,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -3255,9 +3238,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -3646,8 +3626,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -3685,9 +3664,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -3930,8 +3906,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -3969,9 +3944,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -4523,8 +4495,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -4562,9 +4533,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -6486,8 +6454,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -6525,9 +6492,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -6618,9 +6582,6 @@
             "dependencies": [
               "custom-design#brief",
               "custom-design#first-design"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -6828,8 +6789,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -6867,9 +6827,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -6960,9 +6917,6 @@
             "dependencies": [
               "custom-design#brief",
               "custom-design#first-design"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -7488,8 +7442,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -7527,9 +7480,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -7620,9 +7570,6 @@
             "dependencies": [
               "custom-design#brief",
               "custom-design#first-design"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -7829,8 +7776,7 @@
               "custom-design#register-house"
             ],
             "forbiddenLinkRels": [
-              "ev:propose-design",
-              "ev:sign-renovation"
+              "ev:propose-design"
             ],
             "generatedId": "custom-design-brief",
             "inputs": {
@@ -7868,9 +7814,6 @@
             "contextRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970",
             "dependencies": [
               "custom-design#brief"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -7961,9 +7904,6 @@
             "dependencies": [
               "custom-design#brief",
               "custom-design#first-design"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-renovation"
             ],
             "inputs": {},
             "navigation": {
@@ -10645,20 +10585,14 @@
       },
       "transition": {
         "covered": 8,
-        "ratio": 0.2857142857142857,
-        "total": 28,
+        "ratio": 0.3076923076923077,
+        "total": 26,
         "uncovered": [
           {
             "id": "[\"route.open.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:propose-design\",\"route.propose.60761307-7ffd-5309-b368-86b574eaf818\"]",
             "rel": "ev:propose-design",
             "sourceId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
             "targetId": "route.propose.60761307-7ffd-5309-b368-86b574eaf818"
-          },
-          {
-            "id": "[\"route.open.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:sign-renovation\",\"route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
-            "rel": "ev:sign-renovation",
-            "sourceId": "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
-            "targetId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
           },
           {
             "id": "[\"route.propose.60761307-7ffd-5309-b368-86b574eaf818\",\"ev:sign-renovation\",\"route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
@@ -10713,12 +10647,6 @@
             "rel": "ev:request-handover",
             "sourceId": "route.read.e6be410d-cc32-5ea6-9173-bde42eec7935",
             "targetId": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39"
-          },
-          {
-            "id": "[\"route.read.cac2a808-316a-5b13-a943-8b414b06b0f9\",\"ev:sign-renovation\",\"route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935\"]",
-            "rel": "ev:sign-renovation",
-            "sourceId": "route.read.cac2a808-316a-5b13-a943-8b414b06b0f9",
-            "targetId": "route.sign.e6be410d-cc32-5ea6-9173-bde42eec7935"
           },
           {
             "id": "[\"route.read.e0458137-66bc-5901-adc7-e5ac3b0d7013\",\"ev:open-design-brief\",\"route.open.cac2a808-316a-5b13-a943-8b414b06b0f9\"]",

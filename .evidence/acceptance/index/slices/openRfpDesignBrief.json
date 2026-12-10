@@ -91,13 +91,10 @@
       "curies",
       "ev:proposals",
       "ev:subject",
-      "ev:propose-design",
-      "ev:downstream",
-      "ev:sign-renovation"
+      "ev:propose-design"
     ],
     "targetSlices": [
-      "proposeProposalDesign",
-      "signContractRenovation"
+      "proposeProposalDesign"
     ]
   },
   "bruno": {

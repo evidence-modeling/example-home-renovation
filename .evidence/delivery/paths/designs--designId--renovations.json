@@ -1,4 +1,98 @@
 {
+  "get": {
+    "operationId": "list-from-proposal.designContractRenovation",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "designId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_list-from-proposal_design_contract_renovation_custom-design_sign_1": {
+                "$ref": "../components/examples/route_list-from-proposal_design_contract_renovation_custom-design_sign_1_e950f7d3ab21.json"
+              },
+              "route_list-from-proposal_design_contract_renovation_direct-signing_sign_2": {
+                "$ref": "../components/examples/route_list-from-proposal_design_contract_renovation_direct-signing_sign_2_04acb811465f.json"
+              },
+              "route_list-from-proposal_design_contract_renovation_standard-package_sign_3": {
+                "$ref": "../components/examples/route_list-from-proposal_design_contract_renovation_standard-package_sign_3_642c9232ad43.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_renovationCollection.json"
+            }
+          }
+        },
+        "description": "读取资源集合",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "读取资源集合",
+    "tags": [
+      "flow:queries"
+    ]
+  },
   "post": {
     "operationId": "sign-from-proposal.designContractRenovation",
     "parameters": [
@@ -80,6 +174,16 @@
         },
         "description": "请求语法或媒体类型无效"
       },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
       "403": {
         "content": {
           "application/json": {
@@ -121,6 +225,12 @@
         "description": "输入内容或业务角色不成立"
       }
     },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
     "summary": "接受装修方案提案并签署装修服务合同",
     "tags": [
       "flow:signing"

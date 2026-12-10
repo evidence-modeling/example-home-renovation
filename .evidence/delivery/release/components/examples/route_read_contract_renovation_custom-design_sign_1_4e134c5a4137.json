@@ -26,13 +26,6 @@
         "href": "/renovations/{contractId}/start-work",
         "templated": true
       },
-      "ev:upstream": [
-        {
-          "href": "/design-briefs/{briefId}",
-          "name": "rfp.design-brief",
-          "templated": true
-        }
-      ],
       "self": {
         "href": "/renovations/{contractId}",
         "templated": true

@@ -1,0 +1,42 @@
+{
+  "description": "装修服务商就《开工确认》对应的工程向业主提交《竣工交付申请》，请业主验收。申请截止时间为4月21日 08:00（UTC）。",
+  "summary": "direct-signing#handover",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-handover": {
+        "href": "/renovations/{contractId}/handover/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/renovations/{contractId}/handover/confirmation",
+          "name": "confirmation.handover",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/renovations/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/handover-confirmations/{handoverConfirmationId}",
+        "name": "confirmation.handover",
+        "templated": true
+      },
+      "self": {
+        "href": "/handover-requests/{handoverRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-04-21T08:00:00Z",
+    "id": "direct-signing-handover",
+    "started_at": "2026-04-20T08:00:00Z"
+  }
+}

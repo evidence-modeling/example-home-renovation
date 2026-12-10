@@ -29,6 +29,19 @@
     {
       "breachRouteIds": [],
       "confirmRouteIds": [
+        "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935"
+      ],
+      "contextRef": "40767036-68bf-5239-9f63-6e1e6300cd07",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+      "requestRouteId": "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
         "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
         "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935"
       ],
@@ -207,7 +220,9 @@
       "socketRef": "2a3e46fc-218f-5121-a7ee-1b61ccf06970"
     },
     {
-      "asyncSeamIds": [],
+      "asyncSeamIds": [
+        "seam.pre_contract.5fd76559-f3e6-5cb9-9d31-ed518c95296e"
+      ],
       "consumerContextRef": "fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
       "id": "vp.channel.40767036-68bf-5239-9f63-6e1e6300cd07.fc2f0a19-d344-5226-a893-fb0f0bf1bb36",
       "kind": "pre_contract_channel",

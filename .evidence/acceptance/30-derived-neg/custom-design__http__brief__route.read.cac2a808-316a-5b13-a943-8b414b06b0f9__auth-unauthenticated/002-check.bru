@@ -50,9 +50,6 @@ tests {
   test("HAL link ev:propose-design is absent", function () {
     expect(res.body?._links?.["ev:propose-design"]).to.equal(undefined);
   });
-  test("HAL link ev:sign-renovation is absent", function () {
-    expect(res.body?._links?.["ev:sign-renovation"]).to.equal(undefined);
-  });
 }
 
 settings {

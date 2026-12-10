@@ -37,6 +37,24 @@
       "route_confirm_confirmation_start-work_standard-package_started_3_d9ec8197a4b7": {
         "$ref": "./components/examples/route_confirm_confirmation_start-work_standard-package_started_3_d9ec8197a4b7.json"
       },
+      "route_list-from-proposal_design_contract_renovation_custom-design_sign_1_e950f7d3ab21": {
+        "$ref": "./components/examples/route_list-from-proposal_design_contract_renovation_custom-design_sign_1_e950f7d3ab21.json"
+      },
+      "route_list-from-proposal_design_contract_renovation_direct-signing_sign_2_04acb811465f": {
+        "$ref": "./components/examples/route_list-from-proposal_design_contract_renovation_direct-signing_sign_2_04acb811465f.json"
+      },
+      "route_list-from-proposal_design_contract_renovation_standard-package_sign_3_642c9232ad43": {
+        "$ref": "./components/examples/route_list-from-proposal_design_contract_renovation_standard-package_sign_3_642c9232ad43.json"
+      },
+      "route_list-from-thing_house_rfp_design-brief_custom-design_brief_1_905695ac513d": {
+        "$ref": "./components/examples/route_list-from-thing_house_rfp_design-brief_custom-design_brief_1_905695ac513d.json"
+      },
+      "route_list_proposal_design_custom-design_first-design_1_25cc663fb6c7": {
+        "$ref": "./components/examples/route_list_proposal_design_custom-design_first-design_1_25cc663fb6c7.json"
+      },
+      "route_list_proposal_design_custom-design_revised-design_2_9adf4e799965": {
+        "$ref": "./components/examples/route_list_proposal_design_custom-design_revised-design_2_9adf4e799965.json"
+      },
       "route_list_thing_house_custom-design_register-house_1_7b4a43437457": {
         "$ref": "./components/examples/route_list_thing_house_custom-design_register-house_1_7b4a43437457.json"
       },
@@ -63,6 +81,51 @@
       },
       "route_propose_proposal_package_standard-package_offer_1_ecf9ca127768": {
         "$ref": "./components/examples/route_propose_proposal_package_standard-package_offer_1_ecf9ca127768.json"
+      },
+      "route_read-from-contract_renovation_request_handover_custom-design_handover_1_08b3dfe08aeb": {
+        "$ref": "./components/examples/route_read-from-contract_renovation_request_handover_custom-design_handover_1_08b3dfe08aeb.json"
+      },
+      "route_read-from-contract_renovation_request_handover_direct-signing_handover_2_46c2aa0a31ad": {
+        "$ref": "./components/examples/route_read-from-contract_renovation_request_handover_direct-signing_handover_2_46c2aa0a31ad.json"
+      },
+      "route_read-from-contract_renovation_request_handover_standard-package_handover_3_260828712bef": {
+        "$ref": "./components/examples/route_read-from-contract_renovation_request_handover_standard-package_handover_3_260828712bef.json"
+      },
+      "route_read-from-contract_renovation_request_start-work_custom-design_start_1_782c2593b9f0": {
+        "$ref": "./components/examples/route_read-from-contract_renovation_request_start-work_custom-design_start_1_782c2593b9f0.json"
+      },
+      "route_read-from-contract_renovation_request_start-work_direct-signing_start_2_8c0061cd8e54": {
+        "$ref": "./components/examples/route_read-from-contract_renovation_request_start-work_direct-signing_start_2_8c0061cd8e54.json"
+      },
+      "route_read-from-contract_renovation_request_start-work_standard-package_start_3_eeb342e09eb8": {
+        "$ref": "./components/examples/route_read-from-contract_renovation_request_start-work_standard-package_start_3_eeb342e09eb8.json"
+      },
+      "route_read-from-proposal_package_contract_renovation_custom-design_sign_1_054a6ae8eb9e": {
+        "$ref": "./components/examples/route_read-from-proposal_package_contract_renovation_custom-design_sign_1_054a6ae8eb9e.json"
+      },
+      "route_read-from-proposal_package_contract_renovation_direct-signing_sign_2_fd4793215999": {
+        "$ref": "./components/examples/route_read-from-proposal_package_contract_renovation_direct-signing_sign_2_fd4793215999.json"
+      },
+      "route_read-from-proposal_package_contract_renovation_standard-package_sign_3_03cd13744b6e": {
+        "$ref": "./components/examples/route_read-from-proposal_package_contract_renovation_standard-package_sign_3_03cd13744b6e.json"
+      },
+      "route_read-from-request_handover_confirmation_handover_custom-design_accepted_1_a1e907415a5b": {
+        "$ref": "./components/examples/route_read-from-request_handover_confirmation_handover_custom-design_accepted_1_a1e907415a5b.json"
+      },
+      "route_read-from-request_handover_confirmation_handover_direct-signing_accepted_2_85776020413e": {
+        "$ref": "./components/examples/route_read-from-request_handover_confirmation_handover_direct-signing_accepted_2_85776020413e.json"
+      },
+      "route_read-from-request_handover_confirmation_handover_standard-package_accepted_3_01a11d45be7d": {
+        "$ref": "./components/examples/route_read-from-request_handover_confirmation_handover_standard-package_accepted_3_01a11d45be7d.json"
+      },
+      "route_read-from-request_start-work_confirmation_start-work_custom-design_started_1_74532449d1dc": {
+        "$ref": "./components/examples/route_read-from-request_start-work_confirmation_start-work_custom-design_started_1_74532449d1dc.json"
+      },
+      "route_read-from-request_start-work_confirmation_start-work_direct-signing_started_2_8c0dd175ed37": {
+        "$ref": "./components/examples/route_read-from-request_start-work_confirmation_start-work_direct-signing_started_2_8c0dd175ed37.json"
+      },
+      "route_read-from-request_start-work_confirmation_start-work_standard-package_started_3_408ae7367614": {
+        "$ref": "./components/examples/route_read-from-request_start-work_confirmation_start-work_standard-package_started_3_408ae7367614.json"
       },
       "route_read_confirmation_handover_custom-design_accepted_1": {
         "$ref": "./components/examples/route_read_confirmation_handover_custom-design_accepted_1.json"
@@ -258,8 +321,20 @@
       "contract_renovation": {
         "$ref": "./components/schemas/contract_renovation.json"
       },
+      "contract_renovationCollection": {
+        "$ref": "./components/schemas/contract_renovationCollection.json"
+      },
+      "contract_renovationSummary": {
+        "$ref": "./components/schemas/contract_renovationSummary.json"
+      },
       "proposal_design": {
         "$ref": "./components/schemas/proposal_design.json"
+      },
+      "proposal_designCollection": {
+        "$ref": "./components/schemas/proposal_designCollection.json"
+      },
+      "proposal_designSummary": {
+        "$ref": "./components/schemas/proposal_designSummary.json"
       },
       "proposal_package": {
         "$ref": "./components/schemas/proposal_package.json"
@@ -273,6 +348,12 @@
       "rfp_design-brief": {
         "$ref": "./components/schemas/rfp_design-brief.json"
       },
+      "rfp_design-briefCollection": {
+        "$ref": "./components/schemas/rfp_design-briefCollection.json"
+      },
+      "rfp_design-briefSummary": {
+        "$ref": "./components/schemas/rfp_design-briefSummary.json"
+      },
       "thing_house": {
         "$ref": "./components/schemas/thing_house.json"
       },
@@ -281,6 +362,20 @@
       },
       "thing_houseSummary": {
         "$ref": "./components/schemas/thing_houseSummary.json"
+      }
+    },
+    "securitySchemes": {
+      "ActorHeader": {
+        "description": "Subject asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-actor",
+        "type": "apiKey"
+      },
+      "RoleHeader": {
+        "description": "Role asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-role",
+        "type": "apiKey"
       }
     }
   },

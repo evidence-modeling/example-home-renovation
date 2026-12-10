@@ -46,7 +46,7 @@
             }
           }
         },
-        "description": "提交装修服务套餐（模型未声明所属征询）",
+        "description": "发起装修服务套餐",
         "headers": {
           "Location": {
             "description": "新凭证地址",
@@ -125,7 +125,7 @@
         "RoleHeader": []
       }
     ],
-    "summary": "提交装修服务套餐（模型未声明所属征询）",
+    "summary": "发起装修服务套餐",
     "tags": [
       "flow:pre_contract"
     ]

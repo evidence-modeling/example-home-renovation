@@ -84,6 +84,7 @@
       "cac2a808-316a-5b13-a943-8b414b06b0f9"
     ],
     "capabilities": [],
+    "channelBasisRef": "cac2a808-316a-5b13-a943-8b414b06b0f9",
     "readAllowedRoles": [
       "add85db1-ef8e-5043-95e0-8f73932cdf00",
       "06a3e503-e8c7-55de-b8aa-fdeeda9eca56"
