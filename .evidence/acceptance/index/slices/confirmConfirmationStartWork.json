@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "direct-signing",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 3,
+    "stepSeq": 4,
     "stepRef": "direct-signing#started",
-    "bruFile": "00-smoke/flow-001/003-started.bru",
+    "bruFile": "00-smoke/flow-001/004-started.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -97,9 +97,9 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request-handover",
+      "ev:contract",
       "ev:request",
-      "ev:contract"
+      "ev:request-handover"
     ],
     "targetSlices": [
       "requestRequestHandover"
@@ -111,9 +111,10 @@
     "prefixFiles": [
       "00-smoke/flow-001/001-sign.bru",
       "00-smoke/flow-001/002-start.bru",
-      "00-smoke/flow-001/003-started.bru"
+      "00-smoke/flow-001/003-discover.bru",
+      "00-smoke/flow-001/004-started.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-start.bru 00-smoke/flow-001/003-started.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-start.bru 00-smoke/flow-001/003-discover.bru 00-smoke/flow-001/004-started.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "direct-signing__neg__started__auth-forbidden-role",
@@ -123,7 +124,7 @@
         "key": "f72b5106-993d-5bec-aab9-4de5ca177d48",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#started",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__started__auth-forbidden-role --env test --bail)"
       },
       {
@@ -134,7 +135,7 @@
         "key": "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#started",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__http__started__route.confirm.119b560e-d346-59c0-9518-bb18f8922132__auth-unauthenticated --env test --bail)"
       },
       {
@@ -145,7 +146,7 @@
         "key": "crew_code",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#started",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__started__input-missing-required-crew_code --env test --bail)"
       },
       {
@@ -156,7 +157,7 @@
         "key": "confirmed_at",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#started",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__started__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
@@ -167,7 +168,7 @@
         "key": "119b560e-d346-59c0-9518-bb18f8922132",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#started",
-        "stepCount": 4,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__started__state-duplicate-singleton --env test --bail)"
       }
     ],

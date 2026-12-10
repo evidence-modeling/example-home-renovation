@@ -14,6 +14,13 @@
         "href": "/renovations/{contractId}/handover/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/renovations/{contractId}/handover/confirmation",
+          "name": "confirmation.handover",
+          "templated": true
+        }
+      ],
       "ev:contract": {
         "href": "/renovations/{contractId}",
         "templated": true

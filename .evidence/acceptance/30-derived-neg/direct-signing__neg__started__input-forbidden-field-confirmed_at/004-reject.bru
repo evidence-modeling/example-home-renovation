@@ -1,0 +1,36 @@
+meta {
+  name: direct-signing__neg__started__input-forbidden-field-confirmed_at#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/renovations/{{capture_36_1_1}}/start-work/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f04e157f-d101-52df-a9c2-512a3af90b15
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "confirmed_at": "forged-value",
+    "crew_code": "crew-07"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,33 @@
+meta {
+  name: direct-signing__neg__accepted__input-missing-required-accepted_scope#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/renovations/{{capture_50_1_1}}/handover/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

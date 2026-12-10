@@ -1,0 +1,33 @@
+{
+  "description": "业主按《竣工交付申请》验收工程，向装修服务商签发《竣工验收确认》。本次验收通过的施工范围为整屋基础装修。",
+  "summary": "standard-package#accepted",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/renovations/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/handover-requests/{handoverRequestId}",
+          "name": "request.handover",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/handover-confirmations/{handoverConfirmationId}",
+        "templated": true
+      }
+    },
+    "accepted_scope": "整屋基础装修",
+    "confirmed_at": "2026-04-20T12:00:00Z",
+    "id": "standard-package-accepted"
+  }
+}

@@ -10,6 +10,14 @@
           "templated": true
         }
       ],
+      "ev:child-handover": {
+        "href": "/renovations/{contractId}/handover",
+        "templated": true
+      },
+      "ev:child-start-work": {
+        "href": "/renovations/{contractId}/start-work",
+        "templated": true
+      },
       "ev:request-handover": {
         "href": "/renovations/{contractId}/handover",
         "templated": true
@@ -18,6 +26,13 @@
         "href": "/renovations/{contractId}/start-work",
         "templated": true
       },
+      "ev:upstream": [
+        {
+          "href": "/design-briefs/{briefId}",
+          "name": "rfp.design-brief",
+          "templated": true
+        }
+      ],
       "self": {
         "href": "/renovations/{contractId}",
         "templated": true

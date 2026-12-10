@@ -10,6 +10,18 @@
           "templated": true
         }
       ],
+      "ev:downstream": [
+        {
+          "href": "/renovations/{contractId}",
+          "name": "contract.renovation",
+          "templated": true
+        }
+      ],
+      "ev:proposals": {
+        "href": "/design-briefs/{briefId}/designs",
+        "name": "proposal.design",
+        "templated": true
+      },
       "ev:propose-design": {
         "href": "/design-briefs/{briefId}/designs",
         "templated": true

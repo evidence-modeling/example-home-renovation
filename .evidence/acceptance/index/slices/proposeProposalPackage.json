@@ -85,7 +85,8 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:sign-renovation"
+      "ev:sign-renovation",
+      "ev:contracts"
     ],
     "targetSlices": [
       "sign-from-proposal.packageContractRenovation"

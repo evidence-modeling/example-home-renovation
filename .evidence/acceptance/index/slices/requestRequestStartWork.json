@@ -100,8 +100,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-start-work"
+      "ev:confirm-start-work",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationStartWork"

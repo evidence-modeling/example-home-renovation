@@ -81,6 +81,9 @@
       "curies",
       "ev:request-start-work",
       "ev:proposal",
+      "ev:upstream",
+      "ev:child-handover",
+      "ev:child-start-work",
       "ev:request-handover"
     ],
     "targetSlices": [

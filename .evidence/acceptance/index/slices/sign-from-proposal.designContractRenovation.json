@@ -10,9 +10,9 @@
   "introducedIn": {
     "flowId": "custom-design",
     "flowFolder": "10-happy-path/flow-002",
-    "stepSeq": 4,
+    "stepSeq": 7,
     "stepRef": "custom-design#sign",
-    "bruFile": "10-happy-path/flow-002/004-sign.bru",
+    "bruFile": "10-happy-path/flow-002/007-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -88,8 +88,11 @@
       "self",
       "curies",
       "ev:proposal",
-      "ev:request-handover",
-      "ev:request-start-work"
+      "ev:request-start-work",
+      "ev:upstream",
+      "ev:child-handover",
+      "ev:child-start-work",
+      "ev:request-handover"
     ],
     "targetSlices": [
       "requestRequestHandover",
@@ -101,11 +104,14 @@
     "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
       "10-happy-path/flow-002/001-brief.bru",
-      "10-happy-path/flow-002/002-first-design.bru",
-      "10-happy-path/flow-002/003-revised-design.bru",
-      "10-happy-path/flow-002/004-sign.bru"
+      "10-happy-path/flow-002/002-discover.bru",
+      "10-happy-path/flow-002/003-first-design.bru",
+      "10-happy-path/flow-002/004-discover.bru",
+      "10-happy-path/flow-002/005-revised-design.bru",
+      "10-happy-path/flow-002/006-discover.bru",
+      "10-happy-path/flow-002/007-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-brief.bru 10-happy-path/flow-002/002-first-design.bru 10-happy-path/flow-002/003-revised-design.bru 10-happy-path/flow-002/004-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-brief.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-first-design.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-revised-design.bru 10-happy-path/flow-002/006-discover.bru 10-happy-path/flow-002/007-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "custom-design__neg__sign__auth-forbidden-role",
@@ -115,7 +121,7 @@
         "key": "add85db1-ef8e-5043-95e0-8f73932cdf00",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#sign",
-        "stepCount": 4,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__auth-forbidden-role --env test --bail)"
       },
       {
@@ -126,7 +132,7 @@
         "key": "route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#sign",
-        "stepCount": 4,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__http__sign__route.sign-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated --env test --bail)"
       },
       {
@@ -137,7 +143,7 @@
         "key": "work_scope",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#sign",
-        "stepCount": 4,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__input-missing-required-work_scope --env test --bail)"
       },
       {
@@ -148,7 +154,7 @@
         "key": "signed_at",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#sign",
-        "stepCount": 4,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__sign__input-forbidden-field-signed_at --env test --bail)"
       }
     ],

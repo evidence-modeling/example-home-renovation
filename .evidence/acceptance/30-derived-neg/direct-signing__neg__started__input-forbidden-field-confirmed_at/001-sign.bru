@@ -25,10 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_35_1_1: res.body?.id
-  address_35_1: req.getUrl()
-  address_35_1_1: res.body?._links?.["ev:request-start-work"]
-  identity_35_1: res.body?.id
+  capture_36_1_1: res.body?.id
+  address_36_1: req.getUrl()
+  address_36_1_1: res.body?._links?.["ev:request-start-work"]
+  identity_36_1: res.body?.id
 }
 
 assert {
@@ -61,6 +61,9 @@ tests {
   test("HAL link ev:request-start-work", function () {
     const value = res.body?._links?.["ev:request-start-work"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-handover is absent", function () {
+    expect(res.body?._links?.["ev:request-handover"]).to.equal(undefined);
   });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("客厅墙面翻新");

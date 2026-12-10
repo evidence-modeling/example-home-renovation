@@ -1,0 +1,35 @@
+meta {
+  name: direct-signing__neg__started__auth-forbidden-role#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/renovations/{{capture_32_1_1}}/start-work/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: f72b5106-993d-5bec-aab9-4de5ca177d48
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "crew_code": "crew-07"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

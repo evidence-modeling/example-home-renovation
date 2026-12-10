@@ -1,0 +1,35 @@
+meta {
+  name: custom-design__neg__first-design__input-missing-required-revision#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/design-briefs/{{capture_27_1_1}}/designs
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: add85db1-ef8e-5043-95e0-8f73932cdf00
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {
+    "work_scope": "厨房翻新"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

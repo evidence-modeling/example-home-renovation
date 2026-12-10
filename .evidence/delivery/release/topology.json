@@ -61,6 +61,9 @@
         "/houses"
       ],
       "routes": [
+        "route.list-from-60761307-7ffd-5309-b368-86b574eaf818.e6be410d-cc32-5ea6-9173-bde42eec7935",
+        "route.list-from-e0458137-66bc-5901-adc7-e5ac3b0d7013.cac2a808-316a-5b13-a943-8b414b06b0f9",
+        "route.list.60761307-7ffd-5309-b368-86b574eaf818",
         "route.open.cac2a808-316a-5b13-a943-8b414b06b0f9",
         "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
         "route.read.60761307-7ffd-5309-b368-86b574eaf818",
@@ -86,6 +89,7 @@
       ],
       "routes": [
         "route.propose.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
+        "route.read-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
         "route.read.5fd76559-f3e6-5cb9-9d31-ed518c95296e",
         "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935"
       ],
@@ -136,6 +140,10 @@
       "routes": [
         "route.confirm.119b560e-d346-59c0-9518-bb18f8922132",
         "route.confirm.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "route.read-from-6a56e701-e7a4-51a4-98f3-97fdf31b3a39.4828368e-aefb-5f80-b41b-510dcdc31e99",
+        "route.read-from-769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb.119b560e-d346-59c0-9518-bb18f8922132",
+        "route.read-from-e6be410d-cc32-5ea6-9173-bde42eec7935.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
+        "route.read-from-e6be410d-cc32-5ea6-9173-bde42eec7935.769a5c5a-d5a9-550f-9fd9-e7b2bf844ebb",
         "route.read.119b560e-d346-59c0-9518-bb18f8922132",
         "route.read.4828368e-aefb-5f80-b41b-510dcdc31e99",
         "route.read.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",

@@ -1,0 +1,40 @@
+{
+  "description": "业主（委托家庭）与装修服务商（装修工作室）直接签署《装修服务合同》。双方约定的施工范围是客厅墙面翻新。",
+  "summary": "direct-signing#sign",
+  "value": {
+    "_embedded": {
+      "ev:renovations": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/renovations/{contractId}",
+              "templated": true
+            }
+          },
+          "id": "direct-signing-sign"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/designs/{designId}/renovations",
+        "templated": true
+      }
+    },
+    "total": 1
+  }
+}

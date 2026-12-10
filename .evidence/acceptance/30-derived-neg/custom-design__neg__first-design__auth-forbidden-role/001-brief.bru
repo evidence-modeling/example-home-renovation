@@ -25,8 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_16_1_1: res.body?.id
-  identity_16_1: res.body?.id
+  capture_22_1_1: res.body?.id
+  address_22_1: req.getUrl()
+  address_22_1_1: res.getHeader("location")
+  identity_22_1: res.body?.id
 }
 
 assert {
@@ -57,9 +59,19 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
+  test("HAL link ev:proposals", function () {
+    const value = res.body?._links?.["ev:proposals"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
   test("HAL link ev:subject", function () {
     const value = res.body?._links?.["ev:subject"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:propose-design is absent", function () {
+    expect(res.body?._links?.["ev:propose-design"]).to.equal(undefined);
+  });
+  test("HAL link ev:sign-renovation is absent", function () {
+    expect(res.body?._links?.["ev:sign-renovation"]).to.equal(undefined);
   });
   test("$[\"work_scope\"]", function () {
     expect(res.body?.work_scope).to.equal("厨房与卫生间翻新");

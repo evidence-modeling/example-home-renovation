@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "direct-signing",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 4,
+    "stepSeq": 6,
     "stepRef": "direct-signing#handover",
-    "bruFile": "00-smoke/flow-001/004-handover.bru",
+    "bruFile": "00-smoke/flow-001/006-handover.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -102,8 +102,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-handover"
+      "ev:confirm-handover",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationHandover"
@@ -115,10 +116,12 @@
     "prefixFiles": [
       "00-smoke/flow-001/001-sign.bru",
       "00-smoke/flow-001/002-start.bru",
-      "00-smoke/flow-001/003-started.bru",
-      "00-smoke/flow-001/004-handover.bru"
+      "00-smoke/flow-001/003-discover.bru",
+      "00-smoke/flow-001/004-started.bru",
+      "00-smoke/flow-001/005-start.bru",
+      "00-smoke/flow-001/006-handover.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-start.bru 00-smoke/flow-001/003-started.bru 00-smoke/flow-001/004-handover.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-start.bru 00-smoke/flow-001/003-discover.bru 00-smoke/flow-001/004-started.bru 00-smoke/flow-001/005-start.bru 00-smoke/flow-001/006-handover.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "direct-signing__neg__handover__auth-forbidden-role",
@@ -128,7 +131,7 @@
         "key": "f72b5106-993d-5bec-aab9-4de5ca177d48",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#handover",
-        "stepCount": 4,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__handover__auth-forbidden-role --env test --bail)"
       },
       {
@@ -139,7 +142,7 @@
         "key": "route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#handover",
-        "stepCount": 4,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__http__handover__route.request.6a56e701-e7a4-51a4-98f3-97fdf31b3a39__auth-unauthenticated --env test --bail)"
       },
       {
@@ -150,7 +153,7 @@
         "key": "expired_at",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#handover",
-        "stepCount": 4,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__handover__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -161,7 +164,7 @@
         "key": "6a56e701-e7a4-51a4-98f3-97fdf31b3a39",
         "sourceFlowId": "direct-signing",
         "sourceStepRef": "direct-signing#handover",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-signing__neg__handover__state-duplicate-singleton --env test --bail)"
       }
     ],

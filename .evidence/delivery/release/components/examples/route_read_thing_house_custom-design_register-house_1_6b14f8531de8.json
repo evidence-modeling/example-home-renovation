@@ -9,6 +9,10 @@
           "templated": true
         }
       ],
+      "ev:child-design-briefs": {
+        "href": "/houses/{houseId}/design-briefs",
+        "templated": true
+      },
       "ev:open-design-brief": {
         "href": "/houses/{houseId}/design-briefs",
         "templated": true

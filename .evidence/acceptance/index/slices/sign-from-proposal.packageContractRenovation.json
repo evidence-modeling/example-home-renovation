@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "standard-package",
     "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 2,
+    "stepSeq": 3,
     "stepRef": "standard-package#sign",
-    "bruFile": "10-happy-path/flow-001/002-sign.bru",
+    "bruFile": "10-happy-path/flow-001/003-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -93,8 +93,11 @@
       "self",
       "curies",
       "ev:proposal",
-      "ev:request-handover",
-      "ev:request-start-work"
+      "ev:request-start-work",
+      "ev:upstream",
+      "ev:child-handover",
+      "ev:child-start-work",
+      "ev:request-handover"
     ],
     "targetSlices": [
       "requestRequestHandover",
@@ -106,9 +109,10 @@
     "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
       "10-happy-path/flow-001/001-offer.bru",
-      "10-happy-path/flow-001/002-sign.bru"
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-offer.bru 10-happy-path/flow-001/002-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-offer.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "standard-package__neg__sign__auth-forbidden-role",
@@ -118,7 +122,7 @@
         "key": "f315701f-6c79-5701-aeaa-88e1ce972e56",
         "sourceFlowId": "standard-package",
         "sourceStepRef": "standard-package#sign",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__sign__auth-forbidden-role --env test --bail)"
       },
       {
@@ -129,7 +133,7 @@
         "key": "route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935",
         "sourceFlowId": "standard-package",
         "sourceStepRef": "standard-package#sign",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__http__sign__route.sign-from-5fd76559-f3e6-5cb9-9d31-ed518c95296e.e6be410d-cc32-5ea6-9173-bde42eec7935__auth-unauthenticated --env test --bail)"
       },
       {
@@ -140,7 +144,7 @@
         "key": "work_scope",
         "sourceFlowId": "standard-package",
         "sourceStepRef": "standard-package#sign",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__sign__input-missing-required-work_scope --env test --bail)"
       },
       {
@@ -151,7 +155,7 @@
         "key": "signed_at",
         "sourceFlowId": "standard-package",
         "sourceStepRef": "standard-package#sign",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/standard-package__neg__sign__input-forbidden-field-signed_at --env test --bail)"
       }
     ],

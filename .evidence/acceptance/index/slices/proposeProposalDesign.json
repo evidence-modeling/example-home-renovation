@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "custom-design",
     "flowFolder": "10-happy-path/flow-002",
-    "stepSeq": 2,
+    "stepSeq": 3,
     "stepRef": "custom-design#first-design",
-    "bruFile": "10-happy-path/flow-002/002-first-design.bru",
+    "bruFile": "10-happy-path/flow-002/003-first-design.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -94,7 +94,8 @@
       "self",
       "curies",
       "ev:rfp",
-      "ev:sign-renovation"
+      "ev:sign-renovation",
+      "ev:contracts"
     ],
     "targetSlices": [
       "sign-from-proposal.designContractRenovation"
@@ -105,9 +106,10 @@
     "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
       "10-happy-path/flow-002/001-brief.bru",
-      "10-happy-path/flow-002/002-first-design.bru"
+      "10-happy-path/flow-002/002-discover.bru",
+      "10-happy-path/flow-002/003-first-design.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-brief.bru 10-happy-path/flow-002/002-first-design.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-brief.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-first-design.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "custom-design__neg__first-design__auth-forbidden-role",
@@ -117,7 +119,7 @@
         "key": "06a3e503-e8c7-55de-b8aa-fdeeda9eca56",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#first-design",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__auth-forbidden-role --env test --bail)"
       },
       {
@@ -128,7 +130,7 @@
         "key": "route.propose.60761307-7ffd-5309-b368-86b574eaf818",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#first-design",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__http__first-design__route.propose.60761307-7ffd-5309-b368-86b574eaf818__auth-unauthenticated --env test --bail)"
       },
       {
@@ -139,7 +141,7 @@
         "key": "revision",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#first-design",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-missing-required-revision --env test --bail)"
       },
       {
@@ -150,7 +152,7 @@
         "key": "expired_at",
         "sourceFlowId": "custom-design",
         "sourceStepRef": "custom-design#first-design",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/custom-design__neg__first-design__input-forbidden-field-expired_at --env test --bail)"
       }
     ],

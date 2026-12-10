@@ -89,8 +89,10 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "ev:proposals",
       "ev:subject",
       "ev:propose-design",
+      "ev:downstream",
       "ev:sign-renovation"
     ],
     "targetSlices": [
