@@ -1,0 +1,41 @@
+meta {
+  name: renovation-delivery__http__sign__route.sign-from-57a1d9bf-668b-42c6-8b6f-38fc54a739dc.f7f04439-9ec6-4a95-8120-56f15a759515__auth-unauthenticated#check
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_18}}
+}
+
+body:json {
+  {
+    "scope": "按中选方案改造玄关并保留卧室布局"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_76_5", "address_76_5_1", "ev:sign-renovation-contract", null, {"briefId":"capture_76_2_1"});
+}
+
+tests {
+  evidenceChecks.response(401, {"forbidden":["ev:request-construction-delivery"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

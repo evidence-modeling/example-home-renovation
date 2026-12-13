@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.homeowner-homeowner-owner",
+  "kind": "plays_role",
+  "sourceRef": "abd55ae9-adb0-4bf2-bd73-ebb84b48369d",
+  "targetRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+  "label": "维护所归属的房产档案"
+}

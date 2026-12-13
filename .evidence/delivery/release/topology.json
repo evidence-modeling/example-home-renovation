@@ -1,0 +1,191 @@
+{
+  "asyncSeams": [
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.b2429828-0481-4238-9a5d-c1cbee91d944"
+      ],
+      "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "requestRouteId": "route.request.ab7512b0-c848-4692-a1e1-c080dde5daa8"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.propose.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+        "route.sign-from-57a1d9bf-668b-42c6-8b6f-38fc54a739dc.f7f04439-9ec6-4a95-8120-56f15a759515"
+      ],
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "requestRouteId": "route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b"
+    }
+  ],
+  "contexts": [
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+        "57a1d9bf-668b-42c6-8b6f-38fc54a739dc"
+      ],
+      "id": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "kind": "channel",
+      "name": "装修设计招标",
+      "notes": "合同前上下文：并发高、无需强一致；签约后单向触发核心履约，不回写渠道状态。",
+      "rootRefs": [
+        "31794ba9-f806-4d62-a5c6-cb542fdccc3b"
+      ],
+      "routePrefixes": [
+        "/design-briefs",
+        "/design-plans",
+        "/houses"
+      ],
+      "routes": [
+        "route.list-from-e7f04c45-be4b-419a-b5a8-cbdae9807259.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+        "route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+        "route.propose.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+        "route.read-from-31794ba9-f806-4d62-a5c6-cb542fdccc3b.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+        "route.read-from-57a1d9bf-668b-42c6-8b6f-38fc54a739dc.f7f04439-9ec6-4a95-8120-56f15a759515",
+        "route.read.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+        "route.read.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+        "route.sign-from-57a1d9bf-668b-42c6-8b6f-38fc54a739dc.f7f04439-9ec6-4a95-8120-56f15a759515"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [],
+      "id": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "kind": "domain",
+      "name": "房产档案",
+      "notes": "领域上下文：管理持久化主体及标的物，可被多个业务上下文共享。",
+      "rootRefs": [
+        "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+      ],
+      "routePrefixes": [
+        "/houses"
+      ],
+      "routes": [
+        "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "route.create.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "route.replace.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "route.replace.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "route.update.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+        "b2429828-0481-4238-9a5d-c1cbee91d944",
+        "f7f04439-9ec6-4a95-8120-56f15a759515"
+      ],
+      "id": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "kind": "fulfillment",
+      "name": "房屋装修施工",
+      "notes": "合同上下文：拥有独立的履约账本，异常走补偿履约而非回滚。",
+      "rootRefs": [
+        "f7f04439-9ec6-4a95-8120-56f15a759515"
+      ],
+      "routePrefixes": [
+        "/construction-acceptances",
+        "/construction-deliveries",
+        "/renovation-contracts"
+      ],
+      "routes": [
+        "route.confirm.b2429828-0481-4238-9a5d-c1cbee91d944",
+        "route.read-from-ab7512b0-c848-4692-a1e1-c080dde5daa8.b2429828-0481-4238-9a5d-c1cbee91d944",
+        "route.read-from-f7f04439-9ec6-4a95-8120-56f15a759515.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+        "route.read.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+        "route.read.b2429828-0481-4238-9a5d-c1cbee91d944",
+        "route.read.f7f04439-9ec6-4a95-8120-56f15a759515",
+        "route.request.ab7512b0-c848-4692-a1e1-c080dde5daa8"
+      ],
+      "supplies": []
+    }
+  ],
+  "limitations": [
+    "派生属性 rfp.design-brief.expired_at、proposal.design-plan.expired_at、request.construction-delivery.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ],
+  "links": [
+    {
+      "from": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "id": "link.reads.4bcbf233-68a2-4c77-be14-558ea3cc48eb.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "kind": "reads",
+      "label": "读取房产",
+      "mode": "reference",
+      "to": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "viaRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+    },
+    {
+      "from": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "id": "link.reads.af191b1d-6371-4e74-b6fd-0649dca435c8.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "kind": "reads",
+      "label": "读取房产",
+      "mode": "reference",
+      "to": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "viaRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+    },
+    {
+      "from": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "id": "link.signs.af191b1d-6371-4e74-b6fd-0649dca435c8.4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "kind": "signs",
+      "label": "签约装修施工合同",
+      "mode": "sync",
+      "to": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "viaRef": "f7f04439-9ec6-4a95-8120-56f15a759515"
+    },
+    {
+      "from": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "id": "link.subject.4bcbf233-68a2-4c77-be14-558ea3cc48eb.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "kind": "subject",
+      "label": "关联房产",
+      "mode": "reference",
+      "to": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "viaRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+    },
+    {
+      "from": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "id": "link.subject.af191b1d-6371-4e74-b6fd-0649dca435c8.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "kind": "subject",
+      "label": "关联房产",
+      "mode": "reference",
+      "to": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "viaRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+    }
+  ],
+  "modelId": "home-renovation",
+  "modelName": "房屋装修招标与施工履约",
+  "variationPoints": [
+    {
+      "asyncSeamIds": [
+        "seam.pre_contract.31794ba9-f806-4d62-a5c6-cb542fdccc3b"
+      ],
+      "consumerContextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "id": "vp.channel.af191b1d-6371-4e74-b6fd-0649dca435c8.4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "kind": "pre_contract_channel",
+      "providerContextRefs": [
+        "af191b1d-6371-4e74-b6fd-0649dca435c8"
+      ],
+      "rationale": "合同前渠道经签约单向接入履约，可独立扩容或替换。",
+      "socketRef": "af191b1d-6371-4e74-b6fd-0649dca435c8"
+    }
+  ]
+}

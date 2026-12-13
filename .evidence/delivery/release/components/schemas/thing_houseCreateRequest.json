@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "address": {
+      "description": "房产地址",
+      "title": "房产地址",
+      "type": "string"
+    },
+    "area_sqm": {
+      "description": "登记面积（平方米）",
+      "title": "登记面积（平方米）",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "address",
+    "area_sqm"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,35 @@
+meta {
+  name: renovation-delivery__http__request-delivery__route.read.ab7512b0-c848-4692-a1e1-c080dde5daa8__auth-unauthenticated#check
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_19}}
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_84_8", "address_84_8_1", null);
+}
+
+tests {
+  evidenceChecks.response(401, {"forbidden":["ev:confirm-construction-acceptance"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

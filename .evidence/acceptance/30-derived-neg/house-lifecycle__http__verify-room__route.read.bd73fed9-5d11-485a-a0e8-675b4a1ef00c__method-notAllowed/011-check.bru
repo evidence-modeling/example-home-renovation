@@ -1,0 +1,35 @@
+meta {
+  name: house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__method-notAllowed#check
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/houses/{{capture_68_1_1}}/rooms/{{capture_68_8_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_13}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 405
+  res.body?.code: eq "route.methodNotAllowed"
+  res.body?.status: eq 405
+}
+
+tests {
+  evidenceChecks.response(405, {"allow":{"expected":["DELETE","GET","PUT","PATCH"],"method":"POST"}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,30 @@
+meta {
+  name: house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get#check
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/houses/{{capture_23_1_1}}/floor-plan
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

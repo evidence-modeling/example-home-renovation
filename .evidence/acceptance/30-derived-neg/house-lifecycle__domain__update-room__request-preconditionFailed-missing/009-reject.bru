@@ -1,0 +1,38 @@
+meta {
+  name: house-lifecycle__domain__update-room__request-preconditionFailed-missing#reject
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{host}}/houses/{{capture_56_1_1}}/rooms/{{capture_56_8_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "area_sqm": 25
+  }
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

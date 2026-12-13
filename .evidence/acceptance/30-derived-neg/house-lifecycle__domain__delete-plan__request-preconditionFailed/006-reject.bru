@@ -1,0 +1,33 @@
+meta {
+  name: house-lifecycle__domain__delete-plan__request-preconditionFailed#reject
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{host}}/houses/{{capture_43_1_1}}/floor-plan
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: "stale"
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

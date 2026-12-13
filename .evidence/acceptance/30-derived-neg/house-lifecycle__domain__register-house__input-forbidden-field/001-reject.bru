@@ -1,0 +1,40 @@
+meta {
+  name: house-lifecycle__domain__register-house__input-forbidden-field#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/houses
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_bd024c73489b70fa}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "address": "梧桐路 18 号",
+    "area_sqm": 92,
+    "id": "forbidden"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

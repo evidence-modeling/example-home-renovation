@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.house-homeowner",
+  "kind": "references",
+  "sourceRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+  "targetRef": "abd55ae9-adb0-4bf2-bd73-ebb84b48369d",
+  "label": "房产登记在业主名下",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

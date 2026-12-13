@@ -1,0 +1,31 @@
+meta {
+  name: design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing#check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/houses/__missing__
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 404
+  res.body?.code: eq "resource.missing"
+  res.body?.status: eq 404
+}
+
+tests {
+  evidenceChecks.response(404);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

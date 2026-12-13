@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/construction-acceptances/{constructionAcceptanceId}",
+          "templated": true
+        },
+        "start": {
+          "href": "/"
+        }
+      },
+      "confirmed_at": "2026-08-24T15:00:00Z",
+      "id": "home-renovation-accept-work",
+      "inspection_ref": "inspection-wt18-01"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "验收时间",
+      "format": "date-time",
+      "readOnly": true,
+      "title": "验收时间",
+      "type": "string"
+    },
+    "id": {
+      "description": "资源编号",
+      "readOnly": true,
+      "title": "资源编号",
+      "type": "string"
+    },
+    "inspection_ref": {
+      "description": "现场验收记录编号",
+      "title": "现场验收记录编号",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "inspection_ref",
+    "_links"
+  ],
+  "type": "object"
+}

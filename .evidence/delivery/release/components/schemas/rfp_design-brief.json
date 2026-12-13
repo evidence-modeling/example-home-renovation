@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/design-briefs/{briefId}",
+          "templated": true
+        },
+        "start": {
+          "href": "/"
+        }
+      },
+      "expired_at": "2026-08-13T10:00:00Z",
+      "house_id": "house-wutong-18",
+      "id": "home-renovation-open-brief",
+      "requirements": "改善玄关收纳并保留两间卧室",
+      "started_at": "2026-08-10T10:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "title": "截止时间",
+      "type": "string"
+    },
+    "house_id": {
+      "description": "装修房产编号",
+      "readOnly": true,
+      "title": "装修房产编号",
+      "type": "string"
+    },
+    "id": {
+      "description": "资源编号",
+      "readOnly": true,
+      "title": "资源编号",
+      "type": "string"
+    },
+    "requirements": {
+      "description": "设计要求",
+      "title": "设计要求",
+      "type": "string"
+    },
+    "started_at": {
+      "description": "开始时间",
+      "format": "date-time",
+      "readOnly": true,
+      "title": "开始时间",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "house_id",
+    "requirements",
+    "_links"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+  "key": "context.design-bidding",
+  "category": "context",
+  "kind": "pre_contract",
+  "name": "Design Bidding",
+  "label": "装修设计招标",
+  "rootRefs": ["31794ba9-f806-4d62-a5c6-cb542fdccc3b"]
+}

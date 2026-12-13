@@ -1,0 +1,38 @@
+meta {
+  name: renovation-delivery__neg__request-delivery__input-missing-required-checklist#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/renovation-contracts/{{capture_82_6_1}}/construction-delivery
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_c7178f83640bafd3}}
+  x-evidence-asof: {{asOf_19}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+  res.body?.errors?.[0]?.code: eq "input.invalid"
+  res.body?.errors?.[0]?.pointer: eq "/checklist"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

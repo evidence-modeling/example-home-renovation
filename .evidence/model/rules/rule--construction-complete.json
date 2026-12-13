@@ -1,0 +1,20 @@
+{
+  "type": "rule",
+  "id": "rule.construction-complete",
+  "kind": "completion",
+  "label": "现场验收记录确认交付完成",
+  "description": "现场验收记录确认交付完成",
+  "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "b2429828-0481-4238-9a5d-c1cbee91d944",
+    "requestRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8"
+  },
+  "bindings": {
+    "receipt": {
+      "ref": "b2429828-0481-4238-9a5d-c1cbee91d944"
+    }
+  },
+  "expression": "size(receipt.inspection_ref) > 0",
+  "resultType": "bool"
+}

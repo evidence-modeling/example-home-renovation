@@ -1,0 +1,35 @@
+meta {
+  name: design-bidding__http__submit-plan__route.read.57a1d9bf-668b-42c6-8b6f-38fc54a739dc__auth-unauthenticated#check
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_39_4", "address_39_4_1", null);
+}
+
+tests {
+  evidenceChecks.response(401, {"forbidden":["ev:sign-renovation-contract"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

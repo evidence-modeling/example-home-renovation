@@ -1,0 +1,12 @@
+{
+  "type": "fm_model",
+  "id": "home-renovation",
+  "name": "房屋装修招标与施工履约",
+  "description": "业主管理房产档案，在房产下发布设计需求，选定方案后签约并验收施工。",
+  "ruleLanguage": "CEL",
+  "entryContextRefs": [
+    "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+    "af191b1d-6371-4e74-b6fd-0649dca435c8",
+    "4bcbf233-68a2-4c77-be14-558ea3cc48eb"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "journey",
+  "id": "house-renovation",
+  "title": "从房产建档到装修验收",
+  "rootStoryId": "renovation-delivery",
+  "prerequisites": ["house-lifecycle"]
+}

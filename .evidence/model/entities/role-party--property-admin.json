@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "727af65b-6e5e-4168-9cd0-51f1785a112e",
+  "key": "role.property-admin",
+  "category": "role",
+  "kind": "party",
+  "name": "Property Registrar",
+  "label": "房产登记员",
+  "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777"
+}

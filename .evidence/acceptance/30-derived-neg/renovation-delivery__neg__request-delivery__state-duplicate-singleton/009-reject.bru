@@ -1,0 +1,38 @@
+meta {
+  name: renovation-delivery__neg__request-delivery__state-duplicate-singleton#reject
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/renovation-contracts/{{capture_85_6_1}}/construction-delivery
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_c7178f83640bafd3}}
+  x-evidence-asof: {{asOf_19}}
+}
+
+body:json {
+  {
+    "checklist": "核对玄关柜尺寸与卧室通行宽度"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+  res.body?.status: eq 409
+}
+
+tests {
+  evidenceChecks.response(409);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

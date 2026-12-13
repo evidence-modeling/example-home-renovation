@@ -1,0 +1,36 @@
+meta {
+  name: design-bidding#read-house
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/houses/house-wutong-18
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+vars:post-response {
+  capture_86_1_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.area_sqm: eq 92
+  res.body?.id: eq "house-wutong-18"
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+  evidenceChecks.value("$[\"address\"]", () => res.body?.address, () => "梧桐路 18 号", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

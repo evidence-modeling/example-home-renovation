@@ -1,0 +1,644 @@
+{
+  "paths": {
+    "workspaceIndexFile": ".evidence/INDEX.md",
+    "acceptanceDir": ".evidence/acceptance",
+    "releaseDir": ".evidence/delivery/release",
+    "openapiEntryFile": ".evidence/delivery/release/openapi.json",
+    "openapiPathsDir": ".evidence/delivery/release/paths",
+    "openapiSchemasDir": ".evidence/delivery/release/components/schemas",
+    "topologyFile": ".evidence/delivery/release/topology.json",
+    "rulesDir": ".evidence/model/rules",
+    "manifestFile": ".evidence/acceptance/index/manifest.json",
+    "triageFile": ".evidence/acceptance/index/triage.json"
+  },
+  "model": {
+    "id": "home-renovation",
+    "name": "房屋装修招标与施工履约",
+    "digest": "sha256:55b200f47773017c243d2b4f722068d79d0db4dda8440225728cc76d8bcf1629",
+    "mediaType": "application/hal+json"
+  },
+  "env": {
+    "host": "http://localhost:8080",
+    "environment": "test"
+  },
+  "contexts": [
+    {
+      "id": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "kind": "channel",
+      "name": "装修设计招标",
+      "routeCount": 8
+    },
+    {
+      "id": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "kind": "domain",
+      "name": "房产档案",
+      "routeCount": 14
+    },
+    {
+      "id": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "kind": "fulfillment",
+      "name": "房屋装修施工",
+      "routeCount": 7
+    }
+  ],
+  "tierCounts": {
+    "smoke": 2,
+    "happy": 2,
+    "rule_counterexample": 0,
+    "derived_negative": 87
+  },
+  "contract": {
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "avoidLoadingFullFiles": [
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "requestContextHeaders": {
+      "scheme": "bearer",
+      "auth": [
+        "Authorization"
+      ],
+      "asOf": "x-evidence-asof"
+    },
+    "nativeOnlyChecks": [
+      "idempotency.replay",
+      "idempotency.conflict",
+      "concurrency.singleton_race"
+    ],
+    "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "problemDetails": {
+      "mediaType": "application/problem+json",
+      "fields": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "instance",
+        "code"
+      ],
+      "fieldErrors": "errors[].pointer"
+    },
+    "pipelineOrder": [
+      {
+        "step": 1,
+        "check": "route_match",
+        "status": 404,
+        "code": "route.missing"
+      },
+      {
+        "step": 2,
+        "check": "role_auth",
+        "status": [
+          401,
+          403
+        ],
+        "code": "role.forbidden"
+      },
+      {
+        "step": 3,
+        "check": "forbidden_fields",
+        "status": 422,
+        "code": "input.forbiddenField"
+      },
+      {
+        "step": 4,
+        "check": "schema_validation",
+        "status": 422,
+        "code": "input.invalid"
+      },
+      {
+        "step": 5,
+        "check": "parent_and_state",
+        "status": [
+          404,
+          409
+        ],
+        "codes": [
+          "resource.missing",
+          "state.conflict"
+        ]
+      },
+      {
+        "step": 6,
+        "check": "rules_and_capabilities",
+        "status": [
+          409,
+          422,
+          502,
+          503
+        ],
+        "codes": [
+          "guard.rejected",
+          "invariant.violated",
+          "derivation.failed",
+          "capability.rejected",
+          "capability.contractViolation",
+          "capability.missingProvider"
+        ]
+      }
+    ],
+    "hypermedia": {
+      "mediaType": "application/hal+json",
+      "actionContainer": "_links",
+      "curie": {
+        "name": "ev",
+        "href": "https://evidence.local/rels/{rel}",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit available POST actions as _links[rel] with href and title. Set templated to true for URI templates.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ]
+    },
+    "backend": {
+      "immutability": "Append immutable business evidence. Record exceptions as new compensation or handoff facts, never edits to history.",
+      "instanceOwnership": "Bind the authenticated caller to the parties of the specific contract or inquiry. Verify parent-child ownership and keep causal parent instance IDs for navigation.",
+      "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
+      "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
+      "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
+      "contextBoundaries": "Business flows only read domain resources. Domain stories use selected aggregate writes with the latest strong ETag in If-Match after root creation. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
+      "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
+    }
+  },
+  "domainResources": {
+    "contexts": [
+      {
+        "id": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+        "name": "房产档案",
+        "rootRefs": [
+          "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "routeId": "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/houses.json#/get"
+        },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/houses--houseId--rooms.json#/get"
+        },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/houses--houseId--floor-plan.json#/get"
+        },
+        "bruno": {
+          "reads": [
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/003-read-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/015-verify-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru 00-smoke/flow-002/007-restore-plan.bru 00-smoke/flow-002/008-add-room.bru 00-smoke/flow-002/009-update-room.bru 00-smoke/flow-002/010-replace-room.bru 00-smoke/flow-002/011-verify-room.bru 00-smoke/flow-002/012-add-temp-room.bru 00-smoke/flow-002/013-delete-room.bru 00-smoke/flow-002/014-verify-house.bru 00-smoke/flow-002/015-verify-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-002/003-read-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-002/015-verify-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru 10-happy-path/flow-002/004-update-plan.bru 10-happy-path/flow-002/005-replace-plan.bru 10-happy-path/flow-002/006-delete-plan.bru 10-happy-path/flow-002/007-restore-plan.bru 10-happy-path/flow-002/008-add-room.bru 10-happy-path/flow-002/009-update-room.bru 10-happy-path/flow-002/010-replace-room.bru 10-happy-path/flow-002/011-verify-room.bru 10-happy-path/flow-002/012-add-temp-room.bru 10-happy-path/flow-002/013-delete-room.bru 10-happy-path/flow-002/014-verify-house.bru 10-happy-path/flow-002/015-verify-plan.bru --env test --bail)"
+            }
+          ],
+          "checks": [
+            {
+              "id": "house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__resource-missing",
+              "folder": "30-derived-neg/house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__resource-missing",
+              "origin": "derived",
+              "rule": "resource.missing",
+              "key": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+              "sourceFlowId": "house-lifecycle",
+              "sourceStepRef": "house-lifecycle#read-plan",
+              "stepCount": 3,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__resource-missing --env test --bail)"
+            },
+            {
+              "id": "house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get",
+              "folder": "30-derived-neg/house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get",
+              "origin": "derived",
+              "rule": "cache.conditional_get",
+              "key": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+              "sourceFlowId": "house-lifecycle",
+              "sourceStepRef": "house-lifecycle#read-plan",
+              "stepCount": 4,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get --env test --bail)"
+            }
+          ]
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/houses--houseId.json#/get"
+        },
+        "bruno": {
+          "reads": [
+            {
+              "flowId": "design-bidding",
+              "file": "00-smoke/flow-001/001-read-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-read-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/014-verify-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru 00-smoke/flow-002/007-restore-plan.bru 00-smoke/flow-002/008-add-room.bru 00-smoke/flow-002/009-update-room.bru 00-smoke/flow-002/010-replace-room.bru 00-smoke/flow-002/011-verify-room.bru 00-smoke/flow-002/012-add-temp-room.bru 00-smoke/flow-002/013-delete-room.bru 00-smoke/flow-002/014-verify-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "renovation-delivery",
+              "file": "10-happy-path/flow-001/001-read-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-read-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-002/014-verify-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru 10-happy-path/flow-002/004-update-plan.bru 10-happy-path/flow-002/005-replace-plan.bru 10-happy-path/flow-002/006-delete-plan.bru 10-happy-path/flow-002/007-restore-plan.bru 10-happy-path/flow-002/008-add-room.bru 10-happy-path/flow-002/009-update-room.bru 10-happy-path/flow-002/010-replace-room.bru 10-happy-path/flow-002/011-verify-room.bru 10-happy-path/flow-002/012-add-temp-room.bru 10-happy-path/flow-002/013-delete-room.bru 10-happy-path/flow-002/014-verify-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-002/016-read-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru 10-happy-path/flow-002/004-update-plan.bru 10-happy-path/flow-002/005-replace-plan.bru 10-happy-path/flow-002/006-delete-plan.bru 10-happy-path/flow-002/007-restore-plan.bru 10-happy-path/flow-002/008-add-room.bru 10-happy-path/flow-002/009-update-room.bru 10-happy-path/flow-002/010-replace-room.bru 10-happy-path/flow-002/011-verify-room.bru 10-happy-path/flow-002/012-add-temp-room.bru 10-happy-path/flow-002/013-delete-room.bru 10-happy-path/flow-002/014-verify-house.bru 10-happy-path/flow-002/015-verify-plan.bru 10-happy-path/flow-002/016-read-house.bru --env test --bail)"
+            }
+          ],
+          "checks": [
+            {
+              "id": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing",
+              "folder": "30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing",
+              "origin": "derived",
+              "rule": "resource.missing",
+              "key": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+              "sourceFlowId": "design-bidding",
+              "sourceStepRef": "design-bidding#read-house",
+              "stepCount": 1,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing --env test --bail)"
+            },
+            {
+              "id": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__method-notAllowed",
+              "folder": "30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__method-notAllowed",
+              "origin": "derived",
+              "rule": "method.notAllowed",
+              "key": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+              "sourceFlowId": "design-bidding",
+              "sourceStepRef": "design-bidding#read-house",
+              "stepCount": 1,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__method-notAllowed --env test --bail)"
+            },
+            {
+              "id": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+              "folder": "30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+              "origin": "derived",
+              "rule": "cache.conditional_get",
+              "key": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+              "sourceFlowId": "design-bidding",
+              "sourceStepRef": "design-bidding#read-house",
+              "stepCount": 2,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get --env test --bail)"
+            }
+          ]
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self",
+          "collection",
+          "ev:child-design-briefs",
+          "ev:child-floor-plan",
+          "ev:child-rooms",
+          "ev:open-design-brief"
+        ]
+      },
+      {
+        "routeId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/houses--houseId--rooms--roomId.json#/get"
+        },
+        "bruno": {
+          "reads": [
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/011-verify-room.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru 00-smoke/flow-002/007-restore-plan.bru 00-smoke/flow-002/008-add-room.bru 00-smoke/flow-002/009-update-room.bru 00-smoke/flow-002/010-replace-room.bru 00-smoke/flow-002/011-verify-room.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-002/011-verify-room.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru 10-happy-path/flow-002/004-update-plan.bru 10-happy-path/flow-002/005-replace-plan.bru 10-happy-path/flow-002/006-delete-plan.bru 10-happy-path/flow-002/007-restore-plan.bru 10-happy-path/flow-002/008-add-room.bru 10-happy-path/flow-002/009-update-room.bru 10-happy-path/flow-002/010-replace-room.bru 10-happy-path/flow-002/011-verify-room.bru --env test --bail)"
+            }
+          ],
+          "checks": [
+            {
+              "id": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__resource-missing",
+              "folder": "30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__resource-missing",
+              "origin": "derived",
+              "rule": "resource.missing",
+              "key": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+              "sourceFlowId": "house-lifecycle",
+              "sourceStepRef": "house-lifecycle#verify-room",
+              "stepCount": 11,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__resource-missing --env test --bail)"
+            },
+            {
+              "id": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__method-notAllowed",
+              "folder": "30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__method-notAllowed",
+              "origin": "derived",
+              "rule": "method.notAllowed",
+              "key": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+              "sourceFlowId": "house-lifecycle",
+              "sourceStepRef": "house-lifecycle#verify-room",
+              "stepCount": 11,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__method-notAllowed --env test --bail)"
+            },
+            {
+              "id": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get",
+              "folder": "30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get",
+              "origin": "derived",
+              "rule": "cache.conditional_get",
+              "key": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+              "sourceFlowId": "house-lifecycle",
+              "sourceStepRef": "house-lifecycle#verify-room",
+              "stepCount": 12,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get --env test --bail)"
+            }
+          ]
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      }
+    ],
+    "seeds": [
+      {
+        "ref": "design-bidding#read-house",
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "path": "/houses/house-wutong-18",
+        "dependsOn": [],
+        "values": {
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
+        },
+        "instanceId": "house-wutong-18",
+        "flowIds": [
+          "design-bidding",
+          "renovation-delivery",
+          "house-renovation"
+        ]
+      }
+    ]
+  },
+  "slices": [
+    {
+      "sliceKey": "confirmConfirmationConstructionAcceptance",
+      "routeId": "route.confirm.b2429828-0481-4238-9a5d-c1cbee91d944",
+      "method": "POST",
+      "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+      "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestConstructionDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b8f7aa221ad741c12d39859ac49503fff56a0e2ad0cac1aab3ad64f58cc37f7e",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationConstructionAcceptance.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "createThingFloorPlan",
+      "routeId": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
+      "method": "POST",
+      "path": "/houses/{houseId}/floor-plan",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingHouse"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:c323b40a92163daeae37e4a2b077fd5b9ab7e21bc81a076447b57098ca814cb4",
+      "file": ".evidence/acceptance/index/slices/createThingFloorPlan.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "createThingHouse",
+      "routeId": "route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "method": "POST",
+      "path": "/houses",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a468447c0128b5498305b67519963e1aed8f798104f6572088323a23528e4032",
+      "file": ".evidence/acceptance/index/slices/createThingHouse.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "createThingRoom",
+      "routeId": "route.create.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "method": "POST",
+      "path": "/houses/{houseId}/rooms",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingFloorPlan",
+        "createThingHouse"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d898c152bbf01fdd4799bd06ad6c382dce6fa327902371b14d21caf6b3783eb2",
+      "file": ".evidence/acceptance/index/slices/createThingRoom.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "deleteThingFloorPlan",
+      "routeId": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
+      "method": "DELETE",
+      "path": "/houses/{houseId}/floor-plan",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingFloorPlan",
+        "replaceThingFloorPlan"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9422c1f5ceb85fdfab0f5aebc011c07675946dd18063bdfb19ebe10d26e1e46b",
+      "file": ".evidence/acceptance/index/slices/deleteThingFloorPlan.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "deleteThingRoom",
+      "routeId": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "method": "DELETE",
+      "path": "/houses/{houseId}/rooms/{roomId}",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingRoom"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:26c24d8230d2ec9d61fbafd5b067d02b1bbaef882beab7cda4f312a5717a184f",
+      "file": ".evidence/acceptance/index/slices/deleteThingRoom.json"
+    },
+    {
+      "sliceKey": "openRfpDesignBrief",
+      "routeId": "route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "method": "POST",
+      "path": "/houses/{houseId}/design-briefs",
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "tier": "smoke",
+      "dependsOn": [
+        "deleteThingRoom"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:4892b9f9ad53c3f8699e75cabf1c4e11aefc7cdca98dafc9abf41c46c27a1b10",
+      "file": ".evidence/acceptance/index/slices/openRfpDesignBrief.json"
+    },
+    {
+      "sliceKey": "proposeProposalDesignPlan",
+      "routeId": "route.propose.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "method": "POST",
+      "path": "/design-briefs/{briefId}/design-plan",
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpDesignBrief"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8d6f4891f9c337739b0db1394ef383fd58fa865bbd3e68d6aa5de1e16b56fc01",
+      "file": ".evidence/acceptance/index/slices/proposeProposalDesignPlan.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "replaceThingFloorPlan",
+      "routeId": "route.replace.82c207a6-49af-4574-9152-2f6a66ecd723",
+      "method": "PUT",
+      "path": "/houses/{houseId}/floor-plan",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingFloorPlan",
+        "updateThingFloorPlan"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ff63e24037667700f624077ec641f68bf24c32fb814a5ae7ae4ddf2fe7d3a7eb",
+      "file": ".evidence/acceptance/index/slices/replaceThingFloorPlan.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "replaceThingRoom",
+      "routeId": "route.replace.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "method": "PUT",
+      "path": "/houses/{houseId}/rooms/{roomId}",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingRoom",
+        "updateThingRoom"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:29dc5c4cdad05fcbf79e775eb257b44c69dec9236f4b201514c9594b6ffd3789",
+      "file": ".evidence/acceptance/index/slices/replaceThingRoom.json"
+    },
+    {
+      "sliceKey": "requestRequestConstructionDelivery",
+      "routeId": "route.request.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "method": "POST",
+      "path": "/renovation-contracts/{contractId}/construction-delivery",
+      "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "tier": "happy",
+      "dependsOn": [
+        "sign-from-proposal.design-planContractRenovationContract"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:69d7b99aa8740d09e2de855c70d84d53114a41c2c60663716e2efe2189ce0f02",
+      "file": ".evidence/acceptance/index/slices/requestRequestConstructionDelivery.json"
+    },
+    {
+      "sliceKey": "sign-from-proposal.design-planContractRenovationContract",
+      "routeId": "route.sign-from-57a1d9bf-668b-42c6-8b6f-38fc54a739dc.f7f04439-9ec6-4a95-8120-56f15a759515",
+      "method": "POST",
+      "path": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalDesignPlan"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:936c4d349c46c805ffbdb8ba0c13acd8f069d4dfccb0f2cc23a2773591a48d94",
+      "file": ".evidence/acceptance/index/slices/sign-from-proposal.design-planContractRenovationContract.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "updateThingFloorPlan",
+      "routeId": "route.update.82c207a6-49af-4574-9152-2f6a66ecd723",
+      "method": "PATCH",
+      "path": "/houses/{houseId}/floor-plan",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingFloorPlan"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:97481a8dfdb44d1529e9bb2da606fb4e8bcc4752350bd46bdcb1e805e5bda784",
+      "file": ".evidence/acceptance/index/slices/updateThingFloorPlan.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "updateThingRoom",
+      "routeId": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "method": "PATCH",
+      "path": "/houses/{houseId}/rooms/{roomId}",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingRoom"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:90e514f9974a7965d40cf3f68216f25d4759e626e9e4af9747aad22923c577dc",
+      "file": ".evidence/acceptance/index/slices/updateThingRoom.json"
+    }
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "ruleCounterexamples": null,
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 rfp.design-brief.expired_at、proposal.design-plan.expired_at、request.construction-delivery.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "id": "abd55ae9-adb0-4bf2-bd73-ebb84b48369d",
+  "key": "party.homeowner",
+  "category": "participant",
+  "kind": "party",
+  "name": "Homeowner",
+  "label": "业主",
+  "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "资源编号",
+      "meaning": "资源编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "业主姓名",
+      "meaning": "业主姓名",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

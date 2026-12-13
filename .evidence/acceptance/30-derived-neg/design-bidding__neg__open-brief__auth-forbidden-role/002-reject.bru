@@ -1,0 +1,38 @@
+meta {
+  name: design-bidding__neg__open-brief__auth-forbidden-role#reject
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/houses/{{capture_13_1_1}}/design-briefs
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_cc5504a6481c73d9}}
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "requirements": "改善玄关收纳并保留两间卧室"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

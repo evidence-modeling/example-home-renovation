@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "name": "home-renovation acceptance",
+  "type": "collection",
+  "scripts": {
+    "flow": "sequential"
+  }
+}

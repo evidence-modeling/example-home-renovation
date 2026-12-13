@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+  "key": "role.designer",
+  "category": "role",
+  "kind": "party",
+  "name": "Renovation Designer",
+  "label": "装修设计师",
+  "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8"
+}

@@ -1,0 +1,38 @@
+meta {
+  name: renovation-delivery__neg__sign__input-missing-required-scope#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/design-briefs/{{capture_77_2_1}}/design-plan/renovation-contracts
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_80048ad22119d03f}}
+  x-evidence-asof: {{asOf_18}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+  res.body?.errors?.[0]?.code: eq "input.invalid"
+  res.body?.errors?.[0]?.pointer: eq "/scope"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

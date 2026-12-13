@@ -1,0 +1,51 @@
+{
+  "type": "entity",
+  "id": "f7f04439-9ec6-4a95-8120-56f15a759515",
+  "key": "contract.renovation-contract",
+  "category": "evidence",
+  "kind": "contract",
+  "name": "Renovation Contract",
+  "label": "装修施工合同",
+  "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "资源编号",
+      "meaning": "资源编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签约时间",
+      "meaning": "签约时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "occurrence",
+      "keyData": true
+    },
+    {
+      "name": "house_id",
+      "label": "装修房产编号",
+      "meaning": "装修房产编号",
+      "valueType": "id",
+      "required": true,
+      "source": {
+        "kind": "domain-source",
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "attribute": "id"
+      }
+    },
+    {
+      "name": "scope",
+      "label": "施工范围",
+      "meaning": "施工范围",
+      "valueType": "string",
+      "required": true
+    }
+  ],
+  "roleRefs": [
+    "4206f960-9f47-4a48-a8e2-03e81b12106b",
+    "106e200e-a81d-435f-a11a-3de9aed81901"
+  ]
+}

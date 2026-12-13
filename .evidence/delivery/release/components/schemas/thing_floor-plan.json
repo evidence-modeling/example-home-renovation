@@ -1,0 +1,83 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/houses/{houseId}/floor-plan",
+          "templated": true
+        },
+        "start": {
+          "href": "/"
+        }
+      },
+      "drawing_code": "FP-WT18",
+      "id": "thing.floor-plan-2",
+      "layout": "两室一厅",
+      "notes": "玄关待复核"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/houses/{houseId}/floor-plan",
+          "templated": true
+        },
+        "start": {
+          "href": "/"
+        }
+      },
+      "drawing_code": "FP-WT18-R2",
+      "id": "thing.floor-plan-3",
+      "layout": "两室一厅带玄关"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "drawing_code": {
+      "description": "图纸归档编号",
+      "readOnly": true,
+      "title": "图纸归档编号",
+      "type": "string"
+    },
+    "id": {
+      "description": "资源编号",
+      "readOnly": true,
+      "title": "资源编号",
+      "type": "string"
+    },
+    "layout": {
+      "description": "户型布局",
+      "title": "户型布局",
+      "type": "string"
+    },
+    "notes": {
+      "description": "图纸备注",
+      "title": "图纸备注",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "drawing_code",
+    "layout",
+    "_links"
+  ],
+  "type": "object"
+}

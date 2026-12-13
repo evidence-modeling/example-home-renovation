@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/construction-deliveries/{constructionDeliveryId}",
+          "templated": true
+        },
+        "start": {
+          "href": "/"
+        }
+      },
+      "checklist": "核对玄关柜尺寸与卧室通行宽度",
+      "expired_at": "2026-08-26T10:00:00Z",
+      "id": "home-renovation-request-delivery",
+      "started_at": "2026-08-24T10:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "checklist": {
+      "description": "交付核对清单",
+      "title": "交付核对清单",
+      "type": "string"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "title": "截止时间",
+      "type": "string"
+    },
+    "id": {
+      "description": "资源编号",
+      "readOnly": true,
+      "title": "资源编号",
+      "type": "string"
+    },
+    "requestState": {
+      "description": "履约请求当前所处的业务状态",
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "title": "履约请求状态",
+      "type": "string"
+    },
+    "started_at": {
+      "description": "开始时间",
+      "format": "date-time",
+      "readOnly": true,
+      "title": "开始时间",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "checklist",
+    "_links"
+  ],
+  "type": "object"
+}

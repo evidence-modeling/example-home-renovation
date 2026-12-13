@@ -1,0 +1,35 @@
+meta {
+  name: design-bidding__http__open-brief__route.read.31794ba9-f806-4d62-a5c6-cb542fdccc3b__auth-unauthenticated#check
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_22_2", "address_22_2_1", null);
+}
+
+tests {
+  evidenceChecks.response(401, {"forbidden":["ev:propose-design-plan"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

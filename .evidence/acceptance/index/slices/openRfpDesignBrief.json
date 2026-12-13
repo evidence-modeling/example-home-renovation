@@ -1,0 +1,161 @@
+{
+  "sliceKey": "openRfpDesignBrief",
+  "tier": "smoke",
+  "dependsOn": [
+    "deleteThingRoom"
+  ],
+  "dependsOnDomainSeeds": true,
+  "introducedIn": {
+    "flowId": "design-bidding",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 2,
+    "stepRef": "design-bidding#open-brief",
+    "bruFile": "00-smoke/flow-001/002-open-brief.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "operation": ".evidence/delivery/release/paths/houses--houseId--design-briefs.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/rfp_design-brief.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "operation": ".evidence/delivery/release/paths/design-briefs--briefId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/rfp_design-brief.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.design-brief-deadline",
+        "file": ".evidence/model/rules/rule--design-brief-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.31794ba9-f806-4d62-a5c6-cb542fdccc3b"
+      ],
+      "variationPointIds": [
+        "vp.channel.af191b1d-6371-4e74-b6fd-0649dca435c8.4bcbf233-68a2-4c77-be14-558ea3cc48eb"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+    "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+    "purpose": "open",
+    "allowedRoles": [
+      "d212e3e5-c592-4240-a91d-c130f871fb8e"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "house_id",
+        "reason": "service-value"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+    ],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "d212e3e5-c592-4240-a91d-c130f871fb8e",
+      "b67a3d59-be60-4ad2-9d4f-91697845bb3a"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:subject",
+      "ev:propose-design-plan",
+      "ev:proposals"
+    ],
+    "targetSlices": [
+      "proposeProposalDesignPlan"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-read-house.bru",
+      "00-smoke/flow-001/002-open-brief.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-read-house.bru 00-smoke/flow-001/002-open-brief.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "design-bidding__neg__open-brief__auth-forbidden-role",
+        "folder": "30-derived-neg/design-bidding__neg__open-brief__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+        "sourceFlowId": "design-bidding",
+        "sourceStepRef": "design-bidding#open-brief",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__neg__open-brief__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "design-bidding__http__open-brief__route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b__auth-unauthenticated",
+        "folder": "30-derived-neg/design-bidding__http__open-brief__route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+        "sourceFlowId": "design-bidding",
+        "sourceStepRef": "design-bidding#open-brief",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__http__open-brief__route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "design-bidding__neg__open-brief__input-missing-required-requirements",
+        "folder": "30-derived-neg/design-bidding__neg__open-brief__input-missing-required-requirements",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "requirements",
+        "sourceFlowId": "design-bidding",
+        "sourceStepRef": "design-bidding#open-brief",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__neg__open-brief__input-missing-required-requirements --env test --bail)"
+      },
+      {
+        "id": "design-bidding__neg__open-brief__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/design-bidding__neg__open-brief__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "design-bidding",
+        "sourceStepRef": "design-bidding#open-brief",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__neg__open-brief__input-forbidden-field-expired_at --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

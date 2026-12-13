@@ -1,0 +1,59 @@
+{
+  "type": "entity",
+  "id": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+  "key": "rfp.design-brief",
+  "category": "evidence",
+  "kind": "rfp",
+  "name": "Design Brief",
+  "label": "装修设计需求书",
+  "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "资源编号",
+      "meaning": "资源编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "开始时间",
+      "meaning": "开始时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "start",
+      "keyData": true
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "deadline",
+      "keyData": true,
+      "derivedByRuleRef": "rule.design-brief-deadline"
+    },
+    {
+      "name": "house_id",
+      "label": "装修房产编号",
+      "meaning": "装修房产编号",
+      "valueType": "id",
+      "required": true,
+      "source": {
+        "kind": "domain-source",
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "attribute": "id"
+      }
+    },
+    {
+      "name": "requirements",
+      "label": "设计要求",
+      "meaning": "设计要求",
+      "valueType": "string",
+      "required": true
+    }
+  ],
+  "responsibleRoleRef": "d212e3e5-c592-4240-a91d-c130f871fb8e",
+  "entryPlacement": "anchored"
+}

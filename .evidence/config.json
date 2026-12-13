@@ -1,0 +1,8 @@
+{
+  "delivery": {
+    "auth": {
+      "scheme": "bearer",
+      "publicReadContexts": ["domain"]
+    }
+  }
+}

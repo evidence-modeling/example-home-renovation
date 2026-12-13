@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.room-house",
+  "kind": "references",
+  "sourceRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+  "targetRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+  "label": "房间归属房产",
+  "sourceCardinality": {
+    "min": 1,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

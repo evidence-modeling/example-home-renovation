@@ -1,0 +1,64 @@
+{
+  "type": "story",
+  "id": "renovation-delivery",
+  "title": "签订装修合同并验收施工",
+  "kind": "primary",
+  "primaryContextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+  "steps": [
+    {
+      "id": "sign",
+      "activity": "签署",
+      "workObjectRef": "f7f04439-9ec6-4a95-8120-56f15a759515",
+      "actorRef": "d212e3e5-c592-4240-a91d-c130f871fb8e",
+      "targetActorRef": "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+      "asOf": "2026-08-10T12:00:00Z",
+      "basedOn": ["design-bidding#submit-plan"],
+      "values": {
+        "id": "home-renovation-sign",
+        "signed_at": "2026-08-10T12:00:00Z",
+        "house_id": "house-wutong-18",
+        "scope": "按中选方案改造玄关并保留卧室布局"
+      },
+      "narration": "招标业主接受中选设计方案，签署指定房产的施工合同。",
+      "sequence": 1
+    },
+    {
+      "id": "request-delivery",
+      "activity": "提交",
+      "workObjectRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "actorRef": "106e200e-a81d-435f-a11a-3de9aed81901",
+      "targetActorRef": "4206f960-9f47-4a48-a8e2-03e81b12106b",
+      "asOf": "2026-08-24T10:00:00Z",
+      "basedOn": ["sign"],
+      "values": {
+        "id": "home-renovation-request-delivery",
+        "started_at": "2026-08-24T10:00:00Z",
+        "expired_at": "2026-08-26T10:00:00Z",
+        "checklist": "核对玄关柜尺寸与卧室通行宽度"
+      },
+      "narration": "施工方完成装修后提交交付申请，请委托方现场验收。",
+      "sequence": 2
+    },
+    {
+      "id": "accept-work",
+      "activity": "验收",
+      "workObjectRef": "b2429828-0481-4238-9a5d-c1cbee91d944",
+      "actorRef": "4206f960-9f47-4a48-a8e2-03e81b12106b",
+      "targetActorRef": "106e200e-a81d-435f-a11a-3de9aed81901",
+      "asOf": "2026-08-24T15:00:00Z",
+      "basedOn": ["request-delivery"],
+      "values": {
+        "id": "home-renovation-accept-work",
+        "confirmed_at": "2026-08-24T15:00:00Z",
+        "inspection_ref": "inspection-wt18-01"
+      },
+      "narration": "委托方核对玄关和卧室改造，出具竣工验收确认。",
+      "sequence": 3
+    }
+  ],
+  "prerequisites": [
+    {
+      "storyId": "design-bidding"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.construction-delivery-deadline",
+  "kind": "derivation",
+  "label": "计算有效期限",
+  "description": "开始后 48 小时有效",
+  "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+  "bindings": {
+    "self": {
+      "ref": "ab7512b0-c848-4692-a1e1-c080dde5daa8"
+    }
+  },
+  "expression": "self.started_at + duration('48h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+    "attribute": "expired_at"
+  }
+}

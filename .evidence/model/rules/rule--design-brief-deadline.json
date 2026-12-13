@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.design-brief-deadline",
+  "kind": "derivation",
+  "label": "计算有效期限",
+  "description": "开始后 72 小时有效",
+  "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+  "bindings": {
+    "self": {
+      "ref": "31794ba9-f806-4d62-a5c6-cb542fdccc3b"
+    }
+  },
+  "expression": "self.started_at + duration('72h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+    "attribute": "expired_at"
+  }
+}

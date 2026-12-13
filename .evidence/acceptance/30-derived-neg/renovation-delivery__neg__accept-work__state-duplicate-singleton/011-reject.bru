@@ -1,0 +1,38 @@
+meta {
+  name: renovation-delivery__neg__accept-work__state-duplicate-singleton#reject
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/renovation-contracts/{{capture_91_6_1}}/construction-delivery/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_119728e76a8100bc}}
+  x-evidence-asof: {{asOf_20}}
+}
+
+body:json {
+  {
+    "inspection_ref": "inspection-wt18-01"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+  res.body?.status: eq 409
+}
+
+tests {
+  evidenceChecks.response(409);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

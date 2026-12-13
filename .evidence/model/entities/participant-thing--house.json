@@ -1,0 +1,34 @@
+{
+  "type": "entity",
+  "id": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+  "key": "thing.house",
+  "category": "participant",
+  "kind": "thing",
+  "name": "House",
+  "label": "房产",
+  "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "资源编号",
+      "meaning": "资源编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "address",
+      "label": "房产地址",
+      "meaning": "房产地址",
+      "valueType": "string",
+      "required": true
+    },
+    {
+      "name": "area_sqm",
+      "label": "登记面积（平方米）",
+      "meaning": "登记面积（平方米）",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "roleRefs": ["727af65b-6e5e-4168-9cd0-51f1785a112e"]
+}

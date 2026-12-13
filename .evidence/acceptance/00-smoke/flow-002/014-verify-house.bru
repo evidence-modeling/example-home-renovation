@@ -1,0 +1,36 @@
+meta {
+  name: house-lifecycle#verify-house
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{host}}/houses/{{capture_2_1_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_16}}
+}
+
+assert {
+  res.status: eq 200
+  res.body?.area_sqm: eq 92
+}
+
+script:post-response {
+  bru.setVar("etag_2_14", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self"]});
+  evidenceChecks.value("$[\"address\"]", () => res.body?.address, () => "梧桐路 18 号", false);
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_2_1"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

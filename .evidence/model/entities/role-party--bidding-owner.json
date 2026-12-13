@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "d212e3e5-c592-4240-a91d-c130f871fb8e",
+  "key": "role.bidding-owner",
+  "category": "role",
+  "kind": "party",
+  "name": "Bidding Homeowner",
+  "label": "招标业主",
+  "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8"
+}

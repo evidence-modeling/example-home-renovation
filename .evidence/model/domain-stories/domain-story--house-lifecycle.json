@@ -1,0 +1,168 @@
+{
+  "type": "domain_story",
+  "id": "house-lifecycle",
+  "title": "登记房产并维护户型图和房间",
+  "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+  "rootEntityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+  "steps": [
+    {
+      "id": "register-house",
+      "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "operation": "create",
+      "actingRoleRef": "727af65b-6e5e-4168-9cd0-51f1785a112e",
+      "values": {
+        "address": "梧桐路 18 号",
+        "area_sqm": 92
+      },
+      "asOf": "2026-08-10T09:00:00Z"
+    },
+    {
+      "id": "create-plan",
+      "entityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "operation": "create",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "parentStepRef": "register-house",
+      "values": {
+        "drawing_code": "FP-WT18",
+        "layout": "两室一厅",
+        "notes": "玄关待复核"
+      },
+      "asOf": "2026-08-10T09:01:00Z"
+    },
+    {
+      "id": "read-plan",
+      "entityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "operation": "read",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "create-plan",
+      "values": {},
+      "asOf": "2026-08-10T09:02:00Z"
+    },
+    {
+      "id": "update-plan",
+      "entityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "operation": "update",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "create-plan",
+      "values": {
+        "layout": "两室一厅带玄关"
+      },
+      "asOf": "2026-08-10T09:03:00Z"
+    },
+    {
+      "id": "replace-plan",
+      "entityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "operation": "replace",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "create-plan",
+      "values": {
+        "layout": "两室一厅带玄关"
+      },
+      "asOf": "2026-08-10T09:04:00Z"
+    },
+    {
+      "id": "delete-plan",
+      "entityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "operation": "delete",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "create-plan",
+      "values": {},
+      "asOf": "2026-08-10T09:05:00Z"
+    },
+    {
+      "id": "restore-plan",
+      "entityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "operation": "create",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "parentStepRef": "register-house",
+      "values": {
+        "drawing_code": "FP-WT18-R2",
+        "layout": "两室一厅带玄关"
+      },
+      "asOf": "2026-08-10T09:06:00Z"
+    },
+    {
+      "id": "add-room",
+      "entityRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "operation": "create",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "parentStepRef": "register-house",
+      "values": {
+        "name": "客厅",
+        "area_sqm": 24
+      },
+      "asOf": "2026-08-10T09:07:00Z"
+    },
+    {
+      "id": "update-room",
+      "entityRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "operation": "update",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "add-room",
+      "values": {
+        "area_sqm": 25
+      },
+      "asOf": "2026-08-10T09:08:00Z"
+    },
+    {
+      "id": "replace-room",
+      "entityRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "operation": "replace",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "add-room",
+      "values": {
+        "name": "起居室",
+        "area_sqm": 25
+      },
+      "asOf": "2026-08-10T09:09:00Z"
+    },
+    {
+      "id": "verify-room",
+      "entityRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "operation": "read",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "add-room",
+      "values": {},
+      "asOf": "2026-08-10T09:10:00Z"
+    },
+    {
+      "id": "add-temp-room",
+      "entityRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "operation": "create",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "parentStepRef": "register-house",
+      "values": {
+        "name": "临时隔间",
+        "area_sqm": 4
+      },
+      "asOf": "2026-08-10T09:11:00Z"
+    },
+    {
+      "id": "delete-room",
+      "entityRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "operation": "delete",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "add-temp-room",
+      "values": {},
+      "asOf": "2026-08-10T09:12:00Z"
+    },
+    {
+      "id": "verify-house",
+      "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "operation": "read",
+      "actingRoleRef": "727af65b-6e5e-4168-9cd0-51f1785a112e",
+      "targetStepRef": "register-house",
+      "values": {},
+      "asOf": "2026-08-10T09:13:00Z"
+    },
+    {
+      "id": "verify-plan",
+      "entityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "operation": "read",
+      "actingRoleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "targetStepRef": "restore-plan",
+      "values": {},
+      "asOf": "2026-08-10T09:14:00Z"
+    }
+  ]
+}

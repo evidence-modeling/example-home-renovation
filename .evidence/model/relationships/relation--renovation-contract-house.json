@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.renovation-contract-house",
+  "kind": "references",
+  "sourceRef": "f7f04439-9ec6-4a95-8120-56f15a759515",
+  "targetRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+  "label": "施工合同标明同一房产",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

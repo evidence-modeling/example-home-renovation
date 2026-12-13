@@ -1,0 +1,45 @@
+meta {
+  name: house-lifecycle#replace-room
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{host}}/houses/{{capture_73_1_1}}/rooms/{{capture_73_8_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_73_9}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {
+    "area_sqm": 25,
+    "name": "起居室"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body?.area_sqm: eq 25
+}
+
+script:post-response {
+  bru.setVar("etag_73_10", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_73_8"), true);
+  evidenceChecks.value("$[\"name\"]", () => res.body?.name, () => "起居室", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

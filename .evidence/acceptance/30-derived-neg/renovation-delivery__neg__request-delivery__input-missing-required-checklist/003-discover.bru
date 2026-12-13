@@ -1,0 +1,39 @@
+meta {
+  name: design-bidding#submit-plan#discover
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_cc5504a6481c73d9}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+vars:post-response {
+  address_82_3: req.getUrl()
+  address_82_3_1: res.body?._links?.["ev:propose-design-plan"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_82_2", "address_82_2_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:subject","ev:propose-design-plan"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

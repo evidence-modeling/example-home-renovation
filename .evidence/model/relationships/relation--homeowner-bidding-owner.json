@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.homeowner-bidding-owner",
+  "kind": "plays_role",
+  "sourceRef": "abd55ae9-adb0-4bf2-bd73-ebb84b48369d",
+  "targetRef": "d212e3e5-c592-4240-a91d-c130f871fb8e",
+  "label": "业主发起设计招标"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "106e200e-a81d-435f-a11a-3de9aed81901",
+  "key": "role.contractor",
+  "category": "role",
+  "kind": "party",
+  "name": "Renovation Contractor",
+  "label": "装修施工方",
+  "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb"
+}

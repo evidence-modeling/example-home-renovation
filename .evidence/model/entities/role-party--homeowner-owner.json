@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+  "key": "role.homeowner-owner",
+  "category": "role",
+  "kind": "party",
+  "name": "Household Maintainer",
+  "label": "房产档案维护人",
+  "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777"
+}

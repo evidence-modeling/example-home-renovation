@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.design-plan-design-brief",
+  "kind": "references",
+  "sourceRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+  "targetRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+  "label": "回应设计需求",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

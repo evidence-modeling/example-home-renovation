@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/houses/{houseId}/rooms/{roomId}",
+          "templated": true
+        },
+        "start": {
+          "href": "/"
+        }
+      },
+      "area_sqm": 25,
+      "id": "thing.room-4",
+      "name": "起居室"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "area_sqm": {
+      "description": "房间面积（平方米）",
+      "title": "房间面积（平方米）",
+      "type": "integer"
+    },
+    "id": {
+      "description": "资源编号",
+      "readOnly": true,
+      "title": "资源编号",
+      "type": "string"
+    },
+    "name": {
+      "description": "房间名称",
+      "title": "房间名称",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "area_sqm",
+    "_links"
+  ],
+  "type": "object"
+}

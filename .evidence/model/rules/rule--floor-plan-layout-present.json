@@ -1,0 +1,27 @@
+{
+  "type": "rule",
+  "id": "rule.floor-plan-layout-present",
+  "kind": "precondition",
+  "label": "户型布局须有内容",
+  "description": "户型布局须有内容",
+  "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+  "trigger": {
+    "event": "before_write",
+    "subjectRef": "82c207a6-49af-4574-9152-2f6a66ecd723"
+  },
+  "bindings": {},
+  "expression": "operation == 'delete' || size(next.layout) > 0",
+  "resultType": "bool",
+  "counterexamples": [
+    {
+      "id": "empty-layout",
+      "title": "拒绝空白户型布局",
+      "storyId": "house-lifecycle",
+      "atStepId": "update-plan",
+      "inputs": {
+        "layout": ""
+      },
+      "expectedStatus": 409
+    }
+  ]
+}

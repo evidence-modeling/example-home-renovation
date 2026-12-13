@@ -1,0 +1,44 @@
+meta {
+  name: house-lifecycle#update-room
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{host}}/houses/{{capture_70_1_1}}/rooms/{{capture_70_8_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_70_8}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "area_sqm": 25
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body?.area_sqm: eq 25
+}
+
+script:post-response {
+  bru.setVar("etag_70_9", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_70_8"), true);
+  evidenceChecks.value("$[\"name\"]", () => res.body?.name, () => "客厅", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

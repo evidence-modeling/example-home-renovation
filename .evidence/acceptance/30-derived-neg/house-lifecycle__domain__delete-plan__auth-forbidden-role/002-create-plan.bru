@@ -1,0 +1,51 @@
+meta {
+  name: house-lifecycle#create-plan
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/houses/{{capture_45_1_1}}/floor-plan
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_45_1}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {
+    "drawing_code": "FP-WT18",
+    "layout": "两室一厅",
+    "notes": "玄关待复核"
+  }
+}
+
+vars:post-response {
+  capture_45_2_1: res.body?.id
+  identity_45_2: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.drawing_code: eq "FP-WT18"
+}
+
+script:post-response {
+  bru.setVar("etag_45_2", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":true,"required":["self"]});
+  evidenceChecks.value("$[\"layout\"]", () => res.body?.layout, () => "两室一厅", false);
+  evidenceChecks.value("$[\"notes\"]", () => res.body?.notes, () => "玄关待复核", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

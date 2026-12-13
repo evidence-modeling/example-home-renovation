@@ -1,0 +1,1109 @@
+{
+  "modelId": "home-renovation",
+  "problems": [
+    {
+      "category": "not_found",
+      "code": "route.missing"
+    },
+    {
+      "category": "transient_error",
+      "code": "route.methodNotAllowed"
+    },
+    {
+      "category": "field_validation",
+      "code": "request.malformed"
+    },
+    {
+      "category": "transient_error",
+      "code": "request.notAcceptable"
+    },
+    {
+      "category": "state_conflict",
+      "code": "request.preconditionFailed"
+    },
+    {
+      "category": "auth_required",
+      "code": "auth.unauthenticated"
+    },
+    {
+      "category": "permission_denied",
+      "code": "role.forbidden"
+    },
+    {
+      "category": "not_found",
+      "code": "resource.missing"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.invalid"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.forbiddenField"
+    },
+    {
+      "category": "business_rule",
+      "code": "guard.rejected"
+    },
+    {
+      "category": "business_rule",
+      "code": "invariant.violated"
+    },
+    {
+      "category": "business_rule",
+      "code": "derivation.failed"
+    },
+    {
+      "category": "state_conflict",
+      "code": "state.conflict"
+    },
+    {
+      "category": "state_conflict",
+      "code": "idempotency.conflict"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.missingProvider"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.rejected"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.contractViolation"
+    },
+    {
+      "category": "transient_error",
+      "code": "internal.error"
+    }
+  ],
+  "resources": [
+    {
+      "entityKey": "rfp.design-brief",
+      "entityRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "initialState": "recorded",
+      "label": "装修设计需求书",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:propose-design-plan / proposeProposalDesignPlan",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:propose-design-plan",
+              "method": "POST",
+              "operationId": "proposeProposalDesignPlan",
+              "path": "/design-briefs/{briefId}/design-plan",
+              "targetResource": "proposal.design-plan",
+              "targetState": "recorded",
+              "title": "提交装修设计方案，回应装修设计需求书"
+            },
+            {
+              "halRel": "ev:proposals",
+              "method": "GET",
+              "operationId": "read-from-rfp.design-briefProposalDesignPlan",
+              "path": "/design-briefs/{briefId}/design-plan",
+              "targetResource": "proposal.design-plan",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingHouse",
+              "path": "/houses/{houseId}",
+              "targetResource": "thing.house",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "proposal.design-plan",
+      "entityRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "initialState": "recorded",
+      "label": "装修设计方案",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:sign-renovation-contract / sign-from-proposal.design-planContractRenovationContract",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:sign-renovation-contract",
+              "method": "POST",
+              "operationId": "sign-from-proposal.design-planContractRenovationContract",
+              "path": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+              "targetResource": "contract.renovation-contract",
+              "targetState": "recorded",
+              "title": "接受装修设计方案并签署装修施工合同"
+            },
+            {
+              "halRel": "ev:contracts",
+              "method": "GET",
+              "operationId": "read-from-proposal.design-planContractRenovationContract",
+              "path": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+              "targetResource": "contract.renovation-contract",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:rfp",
+              "method": "GET",
+              "operationId": "readRfpDesignBrief",
+              "path": "/design-briefs/{briefId}",
+              "targetResource": "rfp.design-brief",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "contract.renovation-contract",
+      "entityRef": "f7f04439-9ec6-4a95-8120-56f15a759515",
+      "initialState": "recorded",
+      "label": "装修施工合同",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-construction-delivery / requestRequestConstructionDelivery",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-construction-delivery",
+              "method": "POST",
+              "operationId": "requestRequestConstructionDelivery",
+              "path": "/renovation-contracts/{contractId}/construction-delivery",
+              "targetResource": "request.construction-delivery",
+              "targetState": "open",
+              "title": "发起施工交付申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingHouse",
+              "path": "/houses/{houseId}",
+              "targetResource": "thing.house",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-construction-delivery",
+              "method": "GET",
+              "operationId": "read-from-contract.renovation-contractRequestConstructionDelivery",
+              "path": "/renovation-contracts/{contractId}/construction-delivery",
+              "targetResource": "request.construction-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:proposal",
+              "method": "GET",
+              "operationId": "readProposalDesignPlan",
+              "path": "/design-plans/{designPlanId}",
+              "targetResource": "proposal.design-plan",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "thing.floor-plan",
+      "entityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "initialState": "recorded",
+      "label": "户型图",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "thing.house",
+      "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "initialState": "recorded",
+      "label": "房产",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:open-design-brief / openRfpDesignBrief",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:open-design-brief",
+              "method": "POST",
+              "operationId": "openRfpDesignBrief",
+              "path": "/houses/{houseId}/design-briefs",
+              "targetResource": "rfp.design-brief",
+              "targetState": "recorded",
+              "title": "发起装修设计需求书"
+            },
+            {
+              "halRel": "ev:child-design-briefs",
+              "method": "GET",
+              "operationId": "list-from-thing.houseRfpDesignBrief",
+              "path": "/houses/{houseId}/design-briefs",
+              "targetResource": "rfp.design-brief",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:child-floor-plan",
+              "method": "GET",
+              "operationId": "readThingFloorPlan",
+              "path": "/houses/{houseId}/floor-plan",
+              "targetResource": "thing.floor-plan",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-rooms",
+              "method": "GET",
+              "operationId": "listThingRoom",
+              "path": "/houses/{houseId}/rooms",
+              "targetResource": "thing.room",
+              "title": "读取资源集合"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "thing.room",
+      "entityRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "initialState": "recorded",
+      "label": "房间",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.construction-acceptance",
+      "entityRef": "b2429828-0481-4238-9a5d-c1cbee91d944",
+      "initialState": "recorded",
+      "label": "竣工验收确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractRenovationContract",
+              "path": "/renovation-contracts/{contractId}",
+              "targetResource": "contract.renovation-contract",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestConstructionDelivery",
+              "path": "/construction-deliveries/{constructionDeliveryId}",
+              "targetResource": "request.construction-delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.construction-delivery",
+      "entityRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "initialState": "open",
+      "label": "施工交付申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationConstructionAcceptance\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-construction-acceptance",
+              "method": "POST",
+              "operationId": "confirmConfirmationConstructionAcceptance",
+              "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+              "targetResource": "confirmation.construction-acceptance",
+              "targetState": "recorded",
+              "title": "登记竣工验收确认",
+              "transitions": [
+                {
+                  "ruleRef": "rule.construction-complete",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.construction-deliveryConfirmationConstructionAcceptance",
+              "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+              "targetResource": "confirmation.construction-acceptance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractRenovationContract",
+              "path": "/renovation-contracts/{contractId}",
+              "targetResource": "contract.renovation-contract",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationConstructionAcceptance",
+              "path": "/construction-acceptances/{constructionAcceptanceId}",
+              "targetResource": "confirmation.construction-acceptance",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.construction-deliveryConfirmationConstructionAcceptance",
+              "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+              "targetResource": "confirmation.construction-acceptance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractRenovationContract",
+              "path": "/renovation-contracts/{contractId}",
+              "targetResource": "contract.renovation-contract",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationConstructionAcceptance",
+              "path": "/construction-acceptances/{constructionAcceptanceId}",
+              "targetResource": "confirmation.construction-acceptance",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.construction-deliveryConfirmationConstructionAcceptance",
+              "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+              "targetResource": "confirmation.construction-acceptance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractRenovationContract",
+              "path": "/renovation-contracts/{contractId}",
+              "targetResource": "contract.renovation-contract",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationConstructionAcceptance",
+              "path": "/construction-acceptances/{constructionAcceptanceId}",
+              "targetResource": "confirmation.construction-acceptance",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationConstructionAcceptance"
+          ],
+          "requestRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+          "ruleRef": "rule.construction-complete",
+          "to": "completed"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "entryRels": [
+        "ev:houses"
+      ],
+      "label": "装修施工方",
+      "operations": [
+        {
+          "halRel": "ev:houses",
+          "method": "GET",
+          "operationId": "listThingHouse",
+          "path": "/houses",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": "ev:child-rooms",
+          "method": "GET",
+          "operationId": "listThingRoom",
+          "path": "/houses/{houseId}/rooms",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:child-floor-plan",
+          "method": "GET",
+          "operationId": "readThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingHouse",
+          "path": "/houses/{houseId}",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:child-construction-delivery",
+          "method": "GET",
+          "operationId": "read-from-contract.renovation-contractRequestConstructionDelivery",
+          "path": "/renovation-contracts/{contractId}/construction-delivery",
+          "resource": "request.construction-delivery"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.construction-deliveryConfirmationConstructionAcceptance",
+          "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+          "resource": "confirmation.construction-acceptance"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationConstructionAcceptance",
+          "path": "/construction-acceptances/{constructionAcceptanceId}",
+          "resource": "confirmation.construction-acceptance"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractRenovationContract",
+          "path": "/renovation-contracts/{contractId}",
+          "resource": "contract.renovation-contract"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestConstructionDelivery",
+          "path": "/construction-deliveries/{constructionDeliveryId}",
+          "resource": "request.construction-delivery"
+        },
+        {
+          "halRel": "ev:request-construction-delivery",
+          "method": "POST",
+          "operationId": "requestRequestConstructionDelivery",
+          "path": "/renovation-contracts/{contractId}/construction-delivery",
+          "resource": "request.construction-delivery"
+        }
+      ],
+      "resources": [
+        "confirmation.construction-acceptance",
+        "contract.renovation-contract",
+        "request.construction-delivery",
+        "thing.floor-plan",
+        "thing.house",
+        "thing.room"
+      ],
+      "roleRef": "106e200e-a81d-435f-a11a-3de9aed81901"
+    },
+    {
+      "entryRels": [
+        "ev:houses"
+      ],
+      "label": "装修委托方",
+      "operations": [
+        {
+          "halRel": "ev:houses",
+          "method": "GET",
+          "operationId": "listThingHouse",
+          "path": "/houses",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": "ev:child-rooms",
+          "method": "GET",
+          "operationId": "listThingRoom",
+          "path": "/houses/{houseId}/rooms",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:child-floor-plan",
+          "method": "GET",
+          "operationId": "readThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingHouse",
+          "path": "/houses/{houseId}",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:confirm-construction-acceptance",
+          "method": "POST",
+          "operationId": "confirmConfirmationConstructionAcceptance",
+          "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+          "resource": "confirmation.construction-acceptance"
+        },
+        {
+          "halRel": "ev:child-construction-delivery",
+          "method": "GET",
+          "operationId": "read-from-contract.renovation-contractRequestConstructionDelivery",
+          "path": "/renovation-contracts/{contractId}/construction-delivery",
+          "resource": "request.construction-delivery"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.construction-deliveryConfirmationConstructionAcceptance",
+          "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+          "resource": "confirmation.construction-acceptance"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationConstructionAcceptance",
+          "path": "/construction-acceptances/{constructionAcceptanceId}",
+          "resource": "confirmation.construction-acceptance"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractRenovationContract",
+          "path": "/renovation-contracts/{contractId}",
+          "resource": "contract.renovation-contract"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestConstructionDelivery",
+          "path": "/construction-deliveries/{constructionDeliveryId}",
+          "resource": "request.construction-delivery"
+        }
+      ],
+      "resources": [
+        "confirmation.construction-acceptance",
+        "contract.renovation-contract",
+        "request.construction-delivery",
+        "thing.floor-plan",
+        "thing.house",
+        "thing.room"
+      ],
+      "roleRef": "4206f960-9f47-4a48-a8e2-03e81b12106b"
+    },
+    {
+      "entryRels": [
+        "ev:houses"
+      ],
+      "label": "房产档案维护人",
+      "operations": [
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": null,
+          "method": "POST",
+          "operationId": "createThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": null,
+          "method": "POST",
+          "operationId": "createThingRoom",
+          "path": "/houses/{houseId}/rooms",
+          "resource": "thing.room"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": null,
+          "method": "DELETE",
+          "operationId": "deleteThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": null,
+          "method": "DELETE",
+          "operationId": "deleteThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:houses",
+          "method": "GET",
+          "operationId": "listThingHouse",
+          "path": "/houses",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": "ev:child-rooms",
+          "method": "GET",
+          "operationId": "listThingRoom",
+          "path": "/houses/{houseId}/rooms",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:child-floor-plan",
+          "method": "GET",
+          "operationId": "readThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingHouse",
+          "path": "/houses/{houseId}",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": null,
+          "method": "PUT",
+          "operationId": "replaceThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": null,
+          "method": "PUT",
+          "operationId": "replaceThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": null,
+          "method": "PATCH",
+          "operationId": "updateThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": null,
+          "method": "PATCH",
+          "operationId": "updateThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        }
+      ],
+      "resources": [
+        "thing.floor-plan",
+        "thing.house",
+        "thing.room"
+      ],
+      "roleRef": "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+    },
+    {
+      "entryRels": [
+        "ev:create-house",
+        "ev:houses"
+      ],
+      "label": "房产登记员",
+      "operations": [
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "66a59747-0508-452c-b3e9-97a2b1ec4e4c"
+            ],
+            "requiresIfMatch": false,
+            "rootRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+          },
+          "halRel": "ev:create-house",
+          "method": "POST",
+          "operationId": "createThingHouse",
+          "path": "/houses",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": "ev:houses",
+          "method": "GET",
+          "operationId": "listThingHouse",
+          "path": "/houses",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": "ev:child-rooms",
+          "method": "GET",
+          "operationId": "listThingRoom",
+          "path": "/houses/{houseId}/rooms",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:child-floor-plan",
+          "method": "GET",
+          "operationId": "readThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingHouse",
+          "path": "/houses/{houseId}",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        }
+      ],
+      "resources": [
+        "thing.floor-plan",
+        "thing.house",
+        "thing.room"
+      ],
+      "roleRef": "727af65b-6e5e-4168-9cd0-51f1785a112e"
+    },
+    {
+      "entryRels": [],
+      "label": "anonymous",
+      "operations": [
+        {
+          "halRel": "ev:houses",
+          "method": "GET",
+          "operationId": "listThingHouse",
+          "path": "/houses",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": "ev:child-rooms",
+          "method": "GET",
+          "operationId": "listThingRoom",
+          "path": "/houses/{houseId}/rooms",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:child-floor-plan",
+          "method": "GET",
+          "operationId": "readThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingHouse",
+          "path": "/houses/{houseId}",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        }
+      ],
+      "resources": [
+        "thing.floor-plan",
+        "thing.house",
+        "thing.room"
+      ],
+      "roleRef": "anonymous"
+    },
+    {
+      "entryRels": [
+        "ev:houses"
+      ],
+      "label": "装修设计师",
+      "operations": [
+        {
+          "halRel": "ev:child-design-briefs",
+          "method": "GET",
+          "operationId": "list-from-thing.houseRfpDesignBrief",
+          "path": "/houses/{houseId}/design-briefs",
+          "resource": "rfp.design-brief"
+        },
+        {
+          "halRel": "ev:propose-design-plan",
+          "method": "POST",
+          "operationId": "proposeProposalDesignPlan",
+          "path": "/design-briefs/{briefId}/design-plan",
+          "resource": "proposal.design-plan"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.design-planContractRenovationContract",
+          "path": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+          "resource": "contract.renovation-contract"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "read-from-rfp.design-briefProposalDesignPlan",
+          "path": "/design-briefs/{briefId}/design-plan",
+          "resource": "proposal.design-plan"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalDesignPlan",
+          "path": "/design-plans/{designPlanId}",
+          "resource": "proposal.design-plan"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpDesignBrief",
+          "path": "/design-briefs/{briefId}",
+          "resource": "rfp.design-brief"
+        },
+        {
+          "halRel": "ev:houses",
+          "method": "GET",
+          "operationId": "listThingHouse",
+          "path": "/houses",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": "ev:child-rooms",
+          "method": "GET",
+          "operationId": "listThingRoom",
+          "path": "/houses/{houseId}/rooms",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:child-floor-plan",
+          "method": "GET",
+          "operationId": "readThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingHouse",
+          "path": "/houses/{houseId}",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        }
+      ],
+      "resources": [
+        "contract.renovation-contract",
+        "proposal.design-plan",
+        "rfp.design-brief",
+        "thing.floor-plan",
+        "thing.house",
+        "thing.room"
+      ],
+      "roleRef": "b67a3d59-be60-4ad2-9d4f-91697845bb3a"
+    },
+    {
+      "entryRels": [
+        "ev:houses"
+      ],
+      "label": "招标业主",
+      "operations": [
+        {
+          "halRel": "ev:child-design-briefs",
+          "method": "GET",
+          "operationId": "list-from-thing.houseRfpDesignBrief",
+          "path": "/houses/{houseId}/design-briefs",
+          "resource": "rfp.design-brief"
+        },
+        {
+          "halRel": "ev:open-design-brief",
+          "method": "POST",
+          "operationId": "openRfpDesignBrief",
+          "path": "/houses/{houseId}/design-briefs",
+          "resource": "rfp.design-brief"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.design-planContractRenovationContract",
+          "path": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+          "resource": "contract.renovation-contract"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "read-from-rfp.design-briefProposalDesignPlan",
+          "path": "/design-briefs/{briefId}/design-plan",
+          "resource": "proposal.design-plan"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalDesignPlan",
+          "path": "/design-plans/{designPlanId}",
+          "resource": "proposal.design-plan"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpDesignBrief",
+          "path": "/design-briefs/{briefId}",
+          "resource": "rfp.design-brief"
+        },
+        {
+          "halRel": "ev:sign-renovation-contract",
+          "method": "POST",
+          "operationId": "sign-from-proposal.design-planContractRenovationContract",
+          "path": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+          "resource": "contract.renovation-contract"
+        },
+        {
+          "halRel": "ev:houses",
+          "method": "GET",
+          "operationId": "listThingHouse",
+          "path": "/houses",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": "ev:child-rooms",
+          "method": "GET",
+          "operationId": "listThingRoom",
+          "path": "/houses/{houseId}/rooms",
+          "resource": "thing.room"
+        },
+        {
+          "halRel": "ev:child-floor-plan",
+          "method": "GET",
+          "operationId": "readThingFloorPlan",
+          "path": "/houses/{houseId}/floor-plan",
+          "resource": "thing.floor-plan"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingHouse",
+          "path": "/houses/{houseId}",
+          "resource": "thing.house"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readThingRoom",
+          "path": "/houses/{houseId}/rooms/{roomId}",
+          "resource": "thing.room"
+        }
+      ],
+      "resources": [
+        "contract.renovation-contract",
+        "proposal.design-plan",
+        "rfp.design-brief",
+        "thing.floor-plan",
+        "thing.house",
+        "thing.room"
+      ],
+      "roleRef": "d212e3e5-c592-4240-a91d-c130f871fb8e"
+    }
+  ]
+}

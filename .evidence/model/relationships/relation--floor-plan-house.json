@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.floor-plan-house",
+  "kind": "references",
+  "sourceRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+  "targetRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+  "label": "户型图归属房产",
+  "sourceCardinality": {
+    "min": 1,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

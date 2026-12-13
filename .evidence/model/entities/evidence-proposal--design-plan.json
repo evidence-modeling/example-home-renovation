@@ -1,0 +1,46 @@
+{
+  "type": "entity",
+  "id": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+  "key": "proposal.design-plan",
+  "category": "evidence",
+  "kind": "proposal",
+  "name": "Design Plan",
+  "label": "装修设计方案",
+  "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "资源编号",
+      "meaning": "资源编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "开始时间",
+      "meaning": "开始时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "start",
+      "keyData": true
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "deadline",
+      "keyData": true,
+      "derivedByRuleRef": "rule.design-plan-deadline"
+    },
+    {
+      "name": "design",
+      "label": "设计说明",
+      "meaning": "设计说明",
+      "valueType": "string",
+      "required": true
+    }
+  ],
+  "responsibleRoleRef": "b67a3d59-be60-4ad2-9d4f-91697845bb3a"
+}

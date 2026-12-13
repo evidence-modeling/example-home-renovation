@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.design-build-firm-designer",
+  "kind": "plays_role",
+  "sourceRef": "2aa8d91d-1caa-4cfc-b3b2-a1134fefdf8a",
+  "targetRef": "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+  "label": "工作室提交设计方案"
+}

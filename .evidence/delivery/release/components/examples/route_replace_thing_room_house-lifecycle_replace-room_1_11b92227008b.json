@@ -1,0 +1,1 @@
+{"summary":"house-lifecycle#replace-room","value":{"_links":{"curies":[{"href":"https://evidence.local/rels/{rel}","name":"ev","templated":true}],"self":{"href":"/houses/{houseId}/rooms/{roomId}","templated":true},"start":{"href":"/"}},"area_sqm":25,"id":"thing.room-4","name":"起居室"}}

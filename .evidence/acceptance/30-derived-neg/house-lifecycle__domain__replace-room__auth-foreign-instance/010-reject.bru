@@ -1,0 +1,40 @@
+meta {
+  name: house-lifecycle__domain__replace-room__auth-foreign-instance#reject
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{host}}/houses/{{capture_65_1_1}}/rooms/{{capture_65_8_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_65_9}}
+  Authorization: Bearer {{auth_foreign_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {
+    "area_sqm": 25,
+    "name": "起居室"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

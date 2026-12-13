@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "drawing_code": {
+      "description": "图纸归档编号",
+      "title": "图纸归档编号",
+      "type": "string"
+    },
+    "layout": {
+      "description": "户型布局",
+      "title": "户型布局",
+      "type": "string"
+    },
+    "notes": {
+      "description": "图纸备注",
+      "title": "图纸备注",
+      "type": "string"
+    }
+  },
+  "required": [
+    "drawing_code",
+    "layout"
+  ],
+  "type": "object"
+}

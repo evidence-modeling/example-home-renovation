@@ -1,0 +1,38 @@
+meta {
+  name: design-bidding__neg__submit-plan__auth-forbidden-role#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/design-briefs/{{capture_28_2_1}}/design-plan
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_80048ad22119d03f}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "design": "保留两间卧室，沿玄关布置通顶收纳柜"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

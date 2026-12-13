@@ -1,0 +1,33 @@
+meta {
+  name: house-lifecycle__domain__delete-room__auth-foreign-instance#reject
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{host}}/houses/{{capture_74_1_1}}/rooms/{{capture_74_12_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_74_12}}
+  Authorization: Bearer {{auth_foreign_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

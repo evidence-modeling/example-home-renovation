@@ -1,0 +1,329 @@
+{
+  "components": {
+    "examples": {
+      "route_confirm_confirmation_construction-acceptance_renovation-delivery_accept-work_1_ac73b533003b": {
+        "$ref": "./components/examples/route_confirm_confirmation_construction-acceptance_renovation-delivery_accept-work_1_ac73b533003b.json"
+      },
+      "route_confirm_confirmation_construction-acceptance_renovation-delivery_accept-work_1_d484b7c6f4f3": {
+        "$ref": "./components/examples/route_confirm_confirmation_construction-acceptance_renovation-delivery_accept-work_1_d484b7c6f4f3.json"
+      },
+      "route_create_thing_floor-plan_house-lifecycle_create-plan_1_2abeb6eeb6c8": {
+        "$ref": "./components/examples/route_create_thing_floor-plan_house-lifecycle_create-plan_1_2abeb6eeb6c8.json"
+      },
+      "route_create_thing_floor-plan_house-lifecycle_create-plan_1_9865bcd1bb1f": {
+        "$ref": "./components/examples/route_create_thing_floor-plan_house-lifecycle_create-plan_1_9865bcd1bb1f.json"
+      },
+      "route_create_thing_floor-plan_house-lifecycle_restore-plan_2_2ae94a4d978c": {
+        "$ref": "./components/examples/route_create_thing_floor-plan_house-lifecycle_restore-plan_2_2ae94a4d978c.json"
+      },
+      "route_create_thing_floor-plan_house-lifecycle_restore-plan_2_39a1dba5e5a2": {
+        "$ref": "./components/examples/route_create_thing_floor-plan_house-lifecycle_restore-plan_2_39a1dba5e5a2.json"
+      },
+      "route_create_thing_house_house-lifecycle_register-house_1_a4bef5c36711": {
+        "$ref": "./components/examples/route_create_thing_house_house-lifecycle_register-house_1_a4bef5c36711.json"
+      },
+      "route_create_thing_house_house-lifecycle_register-house_1_fbfaafd4df93": {
+        "$ref": "./components/examples/route_create_thing_house_house-lifecycle_register-house_1_fbfaafd4df93.json"
+      },
+      "route_create_thing_room_house-lifecycle_add-room_1_50c4a8988c56": {
+        "$ref": "./components/examples/route_create_thing_room_house-lifecycle_add-room_1_50c4a8988c56.json"
+      },
+      "route_create_thing_room_house-lifecycle_add-room_1_7c2055c5396b": {
+        "$ref": "./components/examples/route_create_thing_room_house-lifecycle_add-room_1_7c2055c5396b.json"
+      },
+      "route_create_thing_room_house-lifecycle_add-temp-room_2_2603b12eaba9": {
+        "$ref": "./components/examples/route_create_thing_room_house-lifecycle_add-temp-room_2_2603b12eaba9.json"
+      },
+      "route_create_thing_room_house-lifecycle_add-temp-room_2_e4552af9b6c2": {
+        "$ref": "./components/examples/route_create_thing_room_house-lifecycle_add-temp-room_2_e4552af9b6c2.json"
+      },
+      "route_list-from-thing_house_rfp_design-brief_design-bidding_open-brief_1_e9af2131f18f": {
+        "$ref": "./components/examples/route_list-from-thing_house_rfp_design-brief_design-bidding_open-brief_1_e9af2131f18f.json"
+      },
+      "route_list_thing_house_design-bidding_read-house_1_22e9e085f9e8": {
+        "$ref": "./components/examples/route_list_thing_house_design-bidding_read-house_1_22e9e085f9e8.json"
+      },
+      "route_open_rfp_design-brief_design-bidding_open-brief_1_1dde3a2fff9c": {
+        "$ref": "./components/examples/route_open_rfp_design-brief_design-bidding_open-brief_1_1dde3a2fff9c.json"
+      },
+      "route_open_rfp_design-brief_design-bidding_open-brief_1_23f6392f603f": {
+        "$ref": "./components/examples/route_open_rfp_design-brief_design-bidding_open-brief_1_23f6392f603f.json"
+      },
+      "route_propose_proposal_design-plan_design-bidding_submit-plan_1_81f6da22a6f7": {
+        "$ref": "./components/examples/route_propose_proposal_design-plan_design-bidding_submit-plan_1_81f6da22a6f7.json"
+      },
+      "route_propose_proposal_design-plan_design-bidding_submit-plan_1_a3aa983c3607": {
+        "$ref": "./components/examples/route_propose_proposal_design-plan_design-bidding_submit-plan_1_a3aa983c3607.json"
+      },
+      "route_read-from-contract_renovation-contract_request_construction-delivery_renovation-delivery_request-delivery_1_c9c85f6cb48c": {
+        "$ref": "./components/examples/route_read-from-contract_renovation-contract_request_construction-delivery_renovation-delivery_request-delivery_1_c9c85f6cb48c.json"
+      },
+      "route_read-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1_d4795f2fddb0": {
+        "$ref": "./components/examples/route_read-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1_d4795f2fddb0.json"
+      },
+      "route_read-from-request_construction-delivery_confirmation_construction-acceptance_renovation-delivery_accept-work_1_30e20a3cd9de": {
+        "$ref": "./components/examples/route_read-from-request_construction-delivery_confirmation_construction-acceptance_renovation-delivery_accept-work_1_30e20a3cd9de.json"
+      },
+      "route_read-from-rfp_design-brief_proposal_design-plan_design-bidding_submit-plan_1_c2e236518940": {
+        "$ref": "./components/examples/route_read-from-rfp_design-brief_proposal_design-plan_design-bidding_submit-plan_1_c2e236518940.json"
+      },
+      "route_read_confirmation_construction-acceptance_renovation-delivery_accept-work_1": {
+        "$ref": "./components/examples/route_read_confirmation_construction-acceptance_renovation-delivery_accept-work_1.json"
+      },
+      "route_read_confirmation_construction-acceptance_renovation-delivery_accept-work_1_22e83c29bdd8": {
+        "$ref": "./components/examples/route_read_confirmation_construction-acceptance_renovation-delivery_accept-work_1_22e83c29bdd8.json"
+      },
+      "route_read_contract_renovation-contract_renovation-delivery_sign_1": {
+        "$ref": "./components/examples/route_read_contract_renovation-contract_renovation-delivery_sign_1.json"
+      },
+      "route_read_contract_renovation-contract_renovation-delivery_sign_1_232bc3217e34": {
+        "$ref": "./components/examples/route_read_contract_renovation-contract_renovation-delivery_sign_1_232bc3217e34.json"
+      },
+      "route_read_proposal_design-plan_design-bidding_submit-plan_1": {
+        "$ref": "./components/examples/route_read_proposal_design-plan_design-bidding_submit-plan_1.json"
+      },
+      "route_read_proposal_design-plan_design-bidding_submit-plan_1_56c06d7a9961": {
+        "$ref": "./components/examples/route_read_proposal_design-plan_design-bidding_submit-plan_1_56c06d7a9961.json"
+      },
+      "route_read_request_construction-delivery_renovation-delivery_request-delivery_1": {
+        "$ref": "./components/examples/route_read_request_construction-delivery_renovation-delivery_request-delivery_1.json"
+      },
+      "route_read_request_construction-delivery_renovation-delivery_request-delivery_1_72bb91b61656": {
+        "$ref": "./components/examples/route_read_request_construction-delivery_renovation-delivery_request-delivery_1_72bb91b61656.json"
+      },
+      "route_read_rfp_design-brief_design-bidding_open-brief_1": {
+        "$ref": "./components/examples/route_read_rfp_design-brief_design-bidding_open-brief_1.json"
+      },
+      "route_read_rfp_design-brief_design-bidding_open-brief_1_1d74f00d1488": {
+        "$ref": "./components/examples/route_read_rfp_design-brief_design-bidding_open-brief_1_1d74f00d1488.json"
+      },
+      "route_read_thing_floor-plan_house-lifecycle_read-plan_1": {
+        "$ref": "./components/examples/route_read_thing_floor-plan_house-lifecycle_read-plan_1.json"
+      },
+      "route_read_thing_floor-plan_house-lifecycle_read-plan_1_c4b174129cf5": {
+        "$ref": "./components/examples/route_read_thing_floor-plan_house-lifecycle_read-plan_1_c4b174129cf5.json"
+      },
+      "route_read_thing_floor-plan_house-lifecycle_verify-plan_2": {
+        "$ref": "./components/examples/route_read_thing_floor-plan_house-lifecycle_verify-plan_2.json"
+      },
+      "route_read_thing_floor-plan_house-lifecycle_verify-plan_2_e44e9169019b": {
+        "$ref": "./components/examples/route_read_thing_floor-plan_house-lifecycle_verify-plan_2_e44e9169019b.json"
+      },
+      "route_read_thing_house_design-bidding_read-house_1": {
+        "$ref": "./components/examples/route_read_thing_house_design-bidding_read-house_1.json"
+      },
+      "route_read_thing_house_design-bidding_read-house_1_84001fe343f1": {
+        "$ref": "./components/examples/route_read_thing_house_design-bidding_read-house_1_84001fe343f1.json"
+      },
+      "route_read_thing_house_house-lifecycle_verify-house_2": {
+        "$ref": "./components/examples/route_read_thing_house_house-lifecycle_verify-house_2.json"
+      },
+      "route_read_thing_house_house-lifecycle_verify-house_2_f54378c6b083": {
+        "$ref": "./components/examples/route_read_thing_house_house-lifecycle_verify-house_2_f54378c6b083.json"
+      },
+      "route_read_thing_room_house-lifecycle_verify-room_1": {
+        "$ref": "./components/examples/route_read_thing_room_house-lifecycle_verify-room_1.json"
+      },
+      "route_read_thing_room_house-lifecycle_verify-room_1_dcec7f76d221": {
+        "$ref": "./components/examples/route_read_thing_room_house-lifecycle_verify-room_1_dcec7f76d221.json"
+      },
+      "route_replace_thing_floor-plan_house-lifecycle_replace-plan_1_8e58313eac05": {
+        "$ref": "./components/examples/route_replace_thing_floor-plan_house-lifecycle_replace-plan_1_8e58313eac05.json"
+      },
+      "route_replace_thing_floor-plan_house-lifecycle_replace-plan_1_ae528fcb7c5a": {
+        "$ref": "./components/examples/route_replace_thing_floor-plan_house-lifecycle_replace-plan_1_ae528fcb7c5a.json"
+      },
+      "route_replace_thing_room_house-lifecycle_replace-room_1_11b92227008b": {
+        "$ref": "./components/examples/route_replace_thing_room_house-lifecycle_replace-room_1_11b92227008b.json"
+      },
+      "route_replace_thing_room_house-lifecycle_replace-room_1_512d5dbaa3d3": {
+        "$ref": "./components/examples/route_replace_thing_room_house-lifecycle_replace-room_1_512d5dbaa3d3.json"
+      },
+      "route_request_request_construction-delivery_renovation-delivery_request-delivery_1_7e4a951aece0": {
+        "$ref": "./components/examples/route_request_request_construction-delivery_renovation-delivery_request-delivery_1_7e4a951aece0.json"
+      },
+      "route_request_request_construction-delivery_renovation-delivery_request-delivery_1_80f7b35d0c8c": {
+        "$ref": "./components/examples/route_request_request_construction-delivery_renovation-delivery_request-delivery_1_80f7b35d0c8c.json"
+      },
+      "route_sign-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1_04518c1a3e0c": {
+        "$ref": "./components/examples/route_sign-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1_04518c1a3e0c.json"
+      },
+      "route_sign-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1_31b427f82d6e": {
+        "$ref": "./components/examples/route_sign-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1_31b427f82d6e.json"
+      },
+      "route_update_thing_floor-plan_house-lifecycle_update-plan_1_48124b4a71f8": {
+        "$ref": "./components/examples/route_update_thing_floor-plan_house-lifecycle_update-plan_1_48124b4a71f8.json"
+      },
+      "route_update_thing_floor-plan_house-lifecycle_update-plan_1_d021564694f8": {
+        "$ref": "./components/examples/route_update_thing_floor-plan_house-lifecycle_update-plan_1_d021564694f8.json"
+      },
+      "route_update_thing_room_house-lifecycle_update-room_1_487779e7876e": {
+        "$ref": "./components/examples/route_update_thing_room_house-lifecycle_update-room_1_487779e7876e.json"
+      },
+      "route_update_thing_room_house-lifecycle_update-room_1_c35c0525687b": {
+        "$ref": "./components/examples/route_update_thing_room_house-lifecycle_update-room_1_c35c0525687b.json"
+      }
+    },
+    "schemas": {
+      "ApiRoot": {
+        "$ref": "./components/schemas/ApiRoot.json"
+      },
+      "HALLink": {
+        "$ref": "./components/schemas/HALLink.json"
+      },
+      "HALLinks": {
+        "$ref": "./components/schemas/HALLinks.json"
+      },
+      "ProblemDetails": {
+        "$ref": "./components/schemas/ProblemDetails.json"
+      },
+      "confirmation_construction-acceptance": {
+        "$ref": "./components/schemas/confirmation_construction-acceptance.json"
+      },
+      "contract_renovation-contract": {
+        "$ref": "./components/schemas/contract_renovation-contract.json"
+      },
+      "proposal_design-plan": {
+        "$ref": "./components/schemas/proposal_design-plan.json"
+      },
+      "request_construction-delivery": {
+        "$ref": "./components/schemas/request_construction-delivery.json"
+      },
+      "rfp_design-brief": {
+        "$ref": "./components/schemas/rfp_design-brief.json"
+      },
+      "rfp_design-briefCollection": {
+        "$ref": "./components/schemas/rfp_design-briefCollection.json"
+      },
+      "rfp_design-briefSummary": {
+        "$ref": "./components/schemas/rfp_design-briefSummary.json"
+      },
+      "thing_floor-plan": {
+        "$ref": "./components/schemas/thing_floor-plan.json"
+      },
+      "thing_floor-planCreateRequest": {
+        "$ref": "./components/schemas/thing_floor-planCreateRequest.json"
+      },
+      "thing_floor-planPatchRequest": {
+        "$ref": "./components/schemas/thing_floor-planPatchRequest.json"
+      },
+      "thing_floor-planReplaceRequest": {
+        "$ref": "./components/schemas/thing_floor-planReplaceRequest.json"
+      },
+      "thing_house": {
+        "$ref": "./components/schemas/thing_house.json"
+      },
+      "thing_houseCollection": {
+        "$ref": "./components/schemas/thing_houseCollection.json"
+      },
+      "thing_houseCreateRequest": {
+        "$ref": "./components/schemas/thing_houseCreateRequest.json"
+      },
+      "thing_houseSummary": {
+        "$ref": "./components/schemas/thing_houseSummary.json"
+      },
+      "thing_room": {
+        "$ref": "./components/schemas/thing_room.json"
+      },
+      "thing_roomCollection": {
+        "$ref": "./components/schemas/thing_roomCollection.json"
+      },
+      "thing_roomCreateRequest": {
+        "$ref": "./components/schemas/thing_roomCreateRequest.json"
+      },
+      "thing_roomPatchRequest": {
+        "$ref": "./components/schemas/thing_roomPatchRequest.json"
+      },
+      "thing_roomReplaceRequest": {
+        "$ref": "./components/schemas/thing_roomReplaceRequest.json"
+      },
+      "thing_roomSummary": {
+        "$ref": "./components/schemas/thing_roomSummary.json"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "业务上下文只创建和读取凭证。领域写入受聚合边界、角色与强 ETag 保护。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
+    "title": "房屋装修招标与施工履约",
+    "version": "0.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "$ref": "./paths/root-8a5edab28263.json"
+    },
+    "/construction-acceptances/{constructionAcceptanceId}": {
+      "$ref": "./paths/construction-acceptances--constructionAcceptanceId.json"
+    },
+    "/construction-deliveries/{constructionDeliveryId}": {
+      "$ref": "./paths/construction-deliveries--constructionDeliveryId.json"
+    },
+    "/design-briefs/{briefId}": {
+      "$ref": "./paths/design-briefs--briefId.json"
+    },
+    "/design-briefs/{briefId}/design-plan": {
+      "$ref": "./paths/design-briefs--briefId--design-plan.json"
+    },
+    "/design-briefs/{briefId}/design-plan/renovation-contracts": {
+      "$ref": "./paths/design-briefs--briefId--design-plan--renovation-contracts.json"
+    },
+    "/design-plans/{designPlanId}": {
+      "$ref": "./paths/design-plans--designPlanId.json"
+    },
+    "/houses": {
+      "$ref": "./paths/houses.json"
+    },
+    "/houses/{houseId}": {
+      "$ref": "./paths/houses--houseId.json"
+    },
+    "/houses/{houseId}/design-briefs": {
+      "$ref": "./paths/houses--houseId--design-briefs.json"
+    },
+    "/houses/{houseId}/floor-plan": {
+      "$ref": "./paths/houses--houseId--floor-plan.json"
+    },
+    "/houses/{houseId}/rooms": {
+      "$ref": "./paths/houses--houseId--rooms.json"
+    },
+    "/houses/{houseId}/rooms/{roomId}": {
+      "$ref": "./paths/houses--houseId--rooms--roomId.json"
+    },
+    "/renovation-contracts/{contractId}": {
+      "$ref": "./paths/renovation-contracts--contractId.json"
+    },
+    "/renovation-contracts/{contractId}/construction-delivery": {
+      "$ref": "./paths/renovation-contracts--contractId--construction-delivery.json"
+    },
+    "/renovation-contracts/{contractId}/construction-delivery/confirmation": {
+      "$ref": "./paths/renovation-contracts--contractId--construction-delivery--confirmation.json"
+    }
+  },
+  "tags": [
+    {
+      "description": "维护领域聚合及其子资源。",
+      "name": "flow:domain"
+    },
+    {
+      "description": "发起征询与提交方案。",
+      "name": "flow:pre_contract"
+    },
+    {
+      "description": "签署契约，确立双方权责。",
+      "name": "flow:signing"
+    },
+    {
+      "description": "发起履约请求与登记确认凭证。",
+      "name": "flow:fulfillment"
+    },
+    {
+      "description": "读取凭证与领域资源详情、集合及关联台账。",
+      "name": "flow:queries"
+    }
+  ]
+}

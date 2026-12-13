@@ -1,0 +1,47 @@
+{
+  "type": "entity",
+  "id": "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+  "key": "request.construction-delivery",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "name": "Construction Delivery Request",
+  "label": "施工交付申请",
+  "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "资源编号",
+      "meaning": "资源编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "开始时间",
+      "meaning": "开始时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "start",
+      "keyData": true
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "timeRole": "deadline",
+      "keyData": true,
+      "derivedByRuleRef": "rule.construction-delivery-deadline"
+    },
+    {
+      "name": "checklist",
+      "label": "交付核对清单",
+      "meaning": "交付核对清单",
+      "valueType": "string",
+      "required": true
+    }
+  ],
+  "responsibleRoleRef": "106e200e-a81d-435f-a11a-3de9aed81901",
+  "fulfillmentAction": "按选定方案完成装修，并提交交付核对清单"
+}

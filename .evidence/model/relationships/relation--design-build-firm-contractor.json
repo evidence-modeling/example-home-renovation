@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.design-build-firm-contractor",
+  "kind": "plays_role",
+  "sourceRef": "2aa8d91d-1caa-4cfc-b3b2-a1134fefdf8a",
+  "targetRef": "106e200e-a81d-435f-a11a-3de9aed81901",
+  "label": "工作室承担装修施工"
+}

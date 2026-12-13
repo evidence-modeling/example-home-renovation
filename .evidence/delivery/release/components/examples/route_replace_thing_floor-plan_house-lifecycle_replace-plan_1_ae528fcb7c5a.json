@@ -1,0 +1,1 @@
+{"summary":"house-lifecycle#replace-plan","value":{"_links":{"curies":[{"href":"https://evidence.local/rels/{rel}","name":"ev","templated":true}],"self":{"href":"/houses/{houseId}/floor-plan","templated":true},"start":{"href":"/"}},"drawing_code":"FP-WT18","id":"thing.floor-plan-2","layout":"两室一厅带玄关"}}

@@ -1,0 +1,39 @@
+meta {
+  name: renovation-delivery#request-delivery#discover
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_c7178f83640bafd3}}
+  x-evidence-asof: {{asOf_19}}
+}
+
+vars:post-response {
+  address_89_7: req.getUrl()
+  address_89_7_1: res.body?._links?.["ev:request-construction-delivery"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_89_6", "address_89_6_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:proposal","ev:subject","ev:request-construction-delivery"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

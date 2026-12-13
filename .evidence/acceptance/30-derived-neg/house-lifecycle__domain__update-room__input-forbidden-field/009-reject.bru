@@ -1,0 +1,40 @@
+meta {
+  name: house-lifecycle__domain__update-room__input-forbidden-field#reject
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{host}}/houses/{{capture_60_1_1}}/rooms/{{capture_60_8_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_60_8}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "area_sqm": 25,
+    "id": "forbidden"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

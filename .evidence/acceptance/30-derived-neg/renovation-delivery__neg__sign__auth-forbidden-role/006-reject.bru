@@ -1,0 +1,38 @@
+meta {
+  name: renovation-delivery__neg__sign__auth-forbidden-role#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/design-briefs/{{capture_75_2_1}}/design-plan/renovation-contracts
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_cc5504a6481c73d9}}
+  x-evidence-asof: {{asOf_18}}
+}
+
+body:json {
+  {
+    "scope": "按中选方案改造玄关并保留卧室布局"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,41 @@
+meta {
+  name: renovation-delivery__http__accept-work__route.confirm.b2429828-0481-4238-9a5d-c1cbee91d944__auth-unauthenticated#check
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_20}}
+}
+
+body:json {
+  {
+    "inspection_ref": "inspection-wt18-01"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_87_9", "address_87_9_1", "ev:confirm-construction-acceptance", null, {"contractId":"capture_87_6_1"});
+}
+
+tests {
+  evidenceChecks.response(401);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

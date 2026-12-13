@@ -1,0 +1,1 @@
+{"summary":"design-bidding#read-house","value":{"_links":{"curies":[{"href":"https://evidence.local/rels/{rel}","name":"ev","templated":true}],"self":{"href":"/houses/{houseId}","templated":true},"start":{"href":"/"}},"address":"梧桐路 18 号","area_sqm":92,"id":"house-wutong-18"}}

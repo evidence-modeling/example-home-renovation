@@ -1,0 +1,41 @@
+meta {
+  name: house-lifecycle__domain__create-plan__state-duplicate-singleton#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/houses/{{capture_24_1_1}}/floor-plan
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_24_2}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {
+    "drawing_code": "FP-WT18",
+    "layout": "两室一厅",
+    "notes": "玄关待复核"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+  res.body?.status: eq 409
+}
+
+tests {
+  evidenceChecks.response(409);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

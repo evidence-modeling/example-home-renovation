@@ -1,0 +1,42 @@
+{
+  "type": "entity",
+  "id": "82c207a6-49af-4574-9152-2f6a66ecd723",
+  "key": "thing.floor-plan",
+  "category": "participant",
+  "kind": "thing",
+  "name": "Floor Plan",
+  "label": "户型图",
+  "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "资源编号",
+      "meaning": "资源编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "drawing_code",
+      "label": "图纸归档编号",
+      "meaning": "图纸归档编号",
+      "valueType": "string",
+      "required": true,
+      "immutable": true
+    },
+    {
+      "name": "layout",
+      "label": "户型布局",
+      "meaning": "户型布局",
+      "valueType": "string",
+      "required": true
+    },
+    {
+      "name": "notes",
+      "label": "图纸备注",
+      "meaning": "图纸备注",
+      "valueType": "string",
+      "required": false
+    }
+  ],
+  "roleRefs": ["66a59747-0508-452c-b3e9-97a2b1ec4e4c"]
+}

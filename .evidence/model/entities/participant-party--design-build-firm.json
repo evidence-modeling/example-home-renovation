@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "id": "2aa8d91d-1caa-4cfc-b3b2-a1134fefdf8a",
+  "key": "party.design-build-firm",
+  "category": "participant",
+  "kind": "party",
+  "name": "Design and Build Firm",
+  "label": "装潢工作室",
+  "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "资源编号",
+      "meaning": "资源编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "工作室名称",
+      "meaning": "工作室名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+meta {
+  name: design-bidding#open-brief
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/houses/{{capture_86_1_1}}/design-briefs
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_80048ad22119d03f}}
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "requirements": "改善玄关收纳并保留两间卧室"
+  }
+}
+
+vars:post-response {
+  capture_86_2_1: res.body?.id
+  address_86_2: req.getUrl()
+  address_86_2_1: res.headers.location
+  identity_86_2: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-08-13T10:00:00Z"
+  res.body?.house_id: eq "house-wutong-18"
+  res.body?.started_at: eq "2026-08-10T10:00:00Z"
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:subject"],"forbidden":["ev:propose-design-plan"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"requirements\"]", () => res.body?.requirements, () => "改善玄关收纳并保留两间卧室", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

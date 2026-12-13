@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.construction-delivery-renovation-contract",
+  "kind": "references",
+  "sourceRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+  "targetRef": "f7f04439-9ec6-4a95-8120-56f15a759515",
+  "label": "交付合同约定的施工项目",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

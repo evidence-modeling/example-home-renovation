@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "title": "截止时间",
+      "type": "string"
+    },
+    "house_id": {
+      "description": "装修房产编号",
+      "readOnly": true,
+      "title": "装修房产编号",
+      "type": "string"
+    },
+    "id": {
+      "description": "资源编号",
+      "readOnly": true,
+      "title": "资源编号",
+      "type": "string"
+    },
+    "started_at": {
+      "description": "开始时间",
+      "format": "date-time",
+      "readOnly": true,
+      "title": "开始时间",
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id",
+    "house_id"
+  ],
+  "type": "object"
+}

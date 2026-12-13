@@ -1,0 +1,40 @@
+meta {
+  name: renovation-delivery#accept-work#discover
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_119728e76a8100bc}}
+  x-evidence-asof: {{asOf_20}}
+}
+
+vars:post-response {
+  address_90_9: req.getUrl()
+  address_90_9_1: res.body?._links?.["ev:confirm-construction-acceptance"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_90_8", "address_90_8_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-construction-acceptance"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.design-plan-deadline",
+  "kind": "derivation",
+  "label": "计算有效期限",
+  "description": "开始后 48 小时有效",
+  "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+  "bindings": {
+    "self": {
+      "ref": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc"
+    }
+  },
+  "expression": "self.started_at + duration('48h')",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+    "attribute": "expired_at"
+  }
+}
