@@ -41,7 +41,7 @@
       "valueType": "id",
       "required": true,
       "source": {
-        "kind": "domain-source",
+        "kind": "reference",
         "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
         "attribute": "id"
       }
