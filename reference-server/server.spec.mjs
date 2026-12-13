@@ -81,6 +81,69 @@ try {
   const absent = await fetch(`${target}${fixture.path}/floor-plan`);
   assert.equal(absent.status, 404);
   assert.equal((await absent.json()).code, 'resource.missing');
+
+  const lifecycle = suite.flows.find(({ id }) => id === 'house-lifecycle');
+  const [registerHouse] = lifecycle.steps;
+  const readPlan = lifecycle.steps.find(
+    ({ ref }) => ref === 'house-lifecycle#read-plan',
+  );
+  const biddingOwner = roleIds['role.bidding-owner'];
+  const businessWriteChecks = suite.flows.flatMap((item) => {
+    const rejection = item.steps.at(-1);
+    if (
+      item.derivation?.rule !== 'auth.forbidden_role' ||
+      !rejection.route.path.endsWith('/floor-plan')
+    )
+      return [];
+    return [
+      {
+        ...item,
+        id: `bidding-owner-${rejection.route.method.toLowerCase()}-floor-plan`,
+        steps: [
+          ...item.steps.slice(0, -1),
+          { ...rejection, actingRoleRef: biddingOwner },
+        ],
+      },
+    ];
+  });
+  assert.equal(businessWriteChecks.length, 4);
+  const stubChecks = await runPlaywrightSuite(
+    {
+      ...suite,
+      flows: [
+        ...businessWriteChecks,
+        {
+          ...lifecycle,
+          id: 'read-uncreated-floor-plan',
+          steps: [
+            registerHouse,
+            {
+              ...readPlan,
+              dependencies: [registerHouse.ref],
+              status: 404,
+              responseSchemaRef: undefined,
+              requiredLinkRels: [],
+              assertions: { '$.code': 'resource.missing' },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      targetUrl: 'http://stub.evidence.invalid',
+      scope: '@stub',
+      stubMap: new Map(),
+      stubContract: await loadStubContracts(
+        workspace,
+        [property],
+        suite.modelId,
+      ),
+      strictDrift: true,
+      timeoutMs: suite.execution.acceptance.timeoutMs,
+      concurrency: 1,
+    },
+  );
+  assert.deepEqual(stubChecks.filter(failed), []);
   console.log(
     `PASS: home-renovation property (${new Set(steps.map(({ flow }) => flow)).size} flows, ${steps.length} HTTP steps)`,
   );
@@ -145,7 +208,7 @@ try {
       const response = await fetch(`${target}${housePath}/floor-plan`, {
         method,
         headers: {
-          authorization: `Bearer ${profiles.primary[roleIds['role.bidding-owner']].token}`,
+          authorization: `Bearer ${profiles.primary[biddingOwner].token}`,
           'if-match': etag,
           ...(body && { 'content-type': 'application/json' }),
         },
