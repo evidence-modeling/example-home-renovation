@@ -851,7 +851,7 @@
         "readThingHouse"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:36d1870bfa55175bdf903b5a04b0a54c6b32d686753d5b52e6caac624e86e770",
+      "digest": "sha256:20b5497309da67a8c3cdd5eaf959f81deb83b5784d24fc75544e4d4f5a1d1b21",
       "file": ".evidence/acceptance/index/slices/createThingFloorPlan.json"
     },
     {
@@ -887,7 +887,7 @@
         "readThingHouse"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:78c01210dcabdb35477f70253aed1cd08d5ebb75b9c77a41307097b90ca83411",
+      "digest": "sha256:aa6fd62d6338df27ce5f1e066f6f3c890d86e56d2c5ea32806ec6ab8520ee9d7",
       "file": ".evidence/acceptance/index/slices/createThingRoom.json"
     },
     {
@@ -907,7 +907,7 @@
         "replaceThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6d107a01c6b337bc4ff27b9557aa958127202b6f4057d2992e3456e52df9a5c7",
+      "digest": "sha256:ed56d90c60fddc709f1787af81617e41bf54fe05c38637961436144d12aa1bae",
       "file": ".evidence/acceptance/index/slices/deleteThingFloorPlan.json"
     },
     {
@@ -926,7 +926,7 @@
         "readThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:931a27747e0befb5eb654809ef4ca77c744bf165c2f6061df9264c4bf509a0c1",
+      "digest": "sha256:a505f2fb905c33edff3bda961e04ce6eae8972320dd3bd28d9e87af060ba4646",
       "file": ".evidence/acceptance/index/slices/deleteThingRoom.json"
     },
     {
@@ -1235,7 +1235,7 @@
         "updateThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1a88096e6fed601b79401fb3973b4e19f027c5fa5611d287ba9b4765611fdf94",
+      "digest": "sha256:5c98e246db4decb40b756063fabc6aa3324b27179a9be4f0efbb2d50c4ac0227",
       "file": ".evidence/acceptance/index/slices/replaceThingFloorPlan.json"
     },
     {
@@ -1255,7 +1255,7 @@
         "updateThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:54dc99b905a4367cc78e890e835caf21db073dd010784f75f6dc5afa6e55db37",
+      "digest": "sha256:ec0eacc0d8ca90216fda99fd83770007bf0981097029d776f4546ac1edf08346",
       "file": ".evidence/acceptance/index/slices/replaceThingRoom.json"
     },
     {
@@ -1310,7 +1310,7 @@
         "readThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2e23c880ad5904372306bf56b2102cf14269601b53a75a25dc9698495e77f3f3",
+      "digest": "sha256:8a07ae79894a76d6972a568fd594b42732e3fd3ab17b823dfa601c27bf2a7cdb",
       "file": ".evidence/acceptance/index/slices/updateThingFloorPlan.json"
     },
     {
@@ -1329,7 +1329,7 @@
         "readThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:43ac5cd9b50db24a59df84a75e0659944bbab0f2a8c52ab408459cb9f825abfb",
+      "digest": "sha256:05a26b2e0f6a7fe4afbaaf164904f574a184823858fe544395c1124827e42b18",
       "file": ".evidence/acceptance/index/slices/updateThingRoom.json"
     }
   ],

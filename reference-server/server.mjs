@@ -4,6 +4,10 @@ import { createServer } from 'node:http';
 import { json } from 'node:stream/consumers';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
+  ownershipRejectionContract,
+  workspaceConfigSchema,
+} from '../../../libs/evidence-schema/dist/index.js';
+import {
   halType,
   httpSurface,
   sendJson,
@@ -15,6 +19,10 @@ const workspace = new URL('../', import.meta.url);
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`.evidence/${path}`, workspace), 'utf8'));
 const { domainResources } = read('acceptance/index/manifest.json');
+const { acceptance } = workspaceConfigSchema.parse(read('config.json'));
+const ownershipRejection = ownershipRejectionContract(
+  acceptance.ownership.rejectionStatus,
+);
 const entities = readdirSync(new URL('.evidence/model/entities/', workspace));
 const roles = entities
   .filter((file) => file.startsWith('role-party--'))
@@ -169,7 +177,7 @@ export function createReferenceServer() {
       const house = houses.get(houseId);
       if (houseId && !house) return fail(404, 'resource.missing');
       if (house && house.owner !== actor.owner)
-        return fail(403, 'role.forbidden');
+        return fail(ownershipRejection.status, ownershipRejection.code);
       const prior = house && record(house);
       if (!create && !prior) return fail(404, 'resource.missing');
       if (house && req.headers['if-match'] !== currentTag(house))
