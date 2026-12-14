@@ -14,7 +14,7 @@
   "model": {
     "id": "home-renovation",
     "name": "房屋装修招标与施工履约",
-    "digest": "sha256:87f0ed459dba44dc0737d0f3d6b36fc41b7412125cfb3e7b1cceb2f2d90cbee5",
+    "digest": "sha256:1bcac7818881af1d97f7cd72a5b9f35220f44c19c78b931e13e61f564c3b8ae6",
     "mediaType": "application/hal+json"
   },
   "env": {

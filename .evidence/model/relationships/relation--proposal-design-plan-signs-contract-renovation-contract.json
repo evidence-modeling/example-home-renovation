@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.proposal.design-plan-signs-contract.renovation-contract",
+  "kind": "signs",
+  "sourceRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+  "targetRef": "f7f04439-9ec6-4a95-8120-56f15a759515",
+  "label": "接受设计方案并签约",
+  "sourceCardinality": {
+    "min": 1,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 0,
+    "max": 1
+  }
+}

@@ -722,7 +722,7 @@
   "collection.bru": "5218032511bb43a76fa41f0e19da1de085cde4888d52674ad5bc81a924f834b0",
   "environments/test.bru": "69af65fc07a3a2bf6b946c1f01722a6c4ff80e694f257e7652803bb4ea1fb9ea",
   "evidence-acceptance.json": "3c91410bedebd5a1c51a6f95d1a4fcec50a9924b75266a94ab8de4eda8843237",
-  "index/manifest.json": "adbf819f755ddf60959237f47b420f7c099405385346f2bb172a99c3838f80f5",
+  "index/manifest.json": "70eeb5c46b5b83502bc1756bd3f10b71713049585fc6bd25a6fdf1301ff21d17",
   "index/slices/confirmConfirmationConstructionAcceptance.json": "073843c549ce88e32be0aaa12c25eb86309d2e13b350307a4d3d1778aac3f3c1",
   "index/slices/createThingFloorPlan.json": "995ee7964ae0b8109d0c0156e969d0f8fcbaabe95ec30db4c166ebdcf86a94eb",
   "index/slices/createThingHouse.json": "fa09f409114cfc6f9b9f53d81975d54dfd2eed154ecf8ca5c37ad1eee139886d",
