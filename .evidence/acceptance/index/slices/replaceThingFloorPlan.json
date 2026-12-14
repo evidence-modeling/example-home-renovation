@@ -79,10 +79,7 @@
     "lineageRefs": [],
     "causalPredecessors": [],
     "capabilities": [],
-    "readAllowedRoles": [
-      "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
-      "727af65b-6e5e-4168-9cd0-51f1785a112e"
-    ]
+    "readAllowedRoles": []
   },
   "navigation": {
     "outgoingLinks": [

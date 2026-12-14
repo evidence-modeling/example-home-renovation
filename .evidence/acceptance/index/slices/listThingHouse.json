@@ -39,9 +39,7 @@
     "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
     "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
     "purpose": "read",
-    "allowedRoles": [
-      "727af65b-6e5e-4168-9cd0-51f1785a112e"
-    ],
+    "allowedRoles": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -55,9 +53,7 @@
     "lineageRefs": [],
     "causalPredecessors": [],
     "capabilities": [],
-    "readAllowedRoles": [
-      "727af65b-6e5e-4168-9cd0-51f1785a112e"
-    ]
+    "readAllowedRoles": []
   },
   "navigation": {
     "outgoingLinks": [

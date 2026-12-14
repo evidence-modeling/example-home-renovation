@@ -39,10 +39,7 @@
     "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
     "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
     "purpose": "read",
-    "allowedRoles": [
-      "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
-      "727af65b-6e5e-4168-9cd0-51f1785a112e"
-    ],
+    "allowedRoles": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -56,10 +53,7 @@
     "lineageRefs": [],
     "causalPredecessors": [],
     "capabilities": [],
-    "readAllowedRoles": [
-      "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
-      "727af65b-6e5e-4168-9cd0-51f1785a112e"
-    ]
+    "readAllowedRoles": []
   },
   "navigation": {
     "outgoingLinks": [
