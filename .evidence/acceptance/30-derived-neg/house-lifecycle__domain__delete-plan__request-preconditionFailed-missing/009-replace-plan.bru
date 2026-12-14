@@ -12,7 +12,7 @@ put {
 
 headers {
   Content-Type: application/json
-  If-Match: {{etag_49_8}}
+  If-Match: {{etag_50_8}}
   Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
   x-evidence-asof: {{asOf_7}}
 }
@@ -29,16 +29,16 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_49_8", "address_49_8_1", "ev:replace-floor-plan", null, {"houseId":"capture_49_2_1"});
+  globalThis.followEvidenceLink("address_50_8", "address_50_8_1", "ev:replace-floor-plan", null, {"houseId":"capture_50_2_1"});
 }
 
 script:post-response {
-  bru.setVar("etag_49_9", res.getHeader("etag"));
+  bru.setVar("etag_50_9", res.getHeader("etag"));
 }
 
 tests {
   evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
-  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_49_4"), true);
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_50_4"), true);
   evidenceChecks.value("$[\"layout\"]", () => res.body?.layout, () => "两室一厅带玄关", false);
 }
 

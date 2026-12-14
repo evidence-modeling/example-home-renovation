@@ -221,7 +221,7 @@ export function createReferenceServer() {
       if (child === 'floor-plan' && !candidate.layout.length)
         return fail(409, 'guard.rejected', 'rule.floor-plan-layout-present');
       if (child === 'rooms' && candidate.area_sqm > house.values.area_sqm)
-        return fail(422, 'invariant.violated', 'rule.room-fits-house');
+        return fail(409, 'invariant.violated', 'rule.room-fits-house');
       const self =
         create && child !== 'floor-plan' ? `${path}/${candidate.id}` : path;
       if (!house) houses.set(candidate.id, makeHouse(candidate, actor.owner));

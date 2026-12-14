@@ -24,7 +24,7 @@
   "model": {
     "id": "home-renovation",
     "name": "房屋装修招标与施工履约",
-    "digest": "sha256:3c61a804a7469bd52ecb017ad5f543730c5dc0f155248af14cfe913da6f21ff1",
+    "digest": "sha256:32a3a33553323f95fbee66eec6fcbb783d1265eb63bfbbb0bb4b68128f550655",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -54,8 +54,8 @@
   "tierCounts": {
     "smoke": 2,
     "happy": 7,
-    "rule_counterexample": 0,
-    "derived_negative": 93
+    "rule_counterexample": 2,
+    "derived_negative": 91
   },
   "contract": {
     "readOnlyPaths": [
@@ -832,7 +832,7 @@
         "requestRequestConstructionDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:570a717d8fa790017ee96cedf595c6edbc97d852e29098343afd291bd610540a",
+      "digest": "sha256:b35fdf34fa48d6d96d2714b6635fbe80e872c3882326a393ccef7a7595e5c632",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationConstructionAcceptance.json"
     },
     {
@@ -851,7 +851,7 @@
         "readThingHouse"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:56b957ffb2c7e0c6831e7ef3454f37737dc97a998a072192c4570197cbcb3021",
+      "digest": "sha256:36d1870bfa55175bdf903b5a04b0a54c6b32d686753d5b52e6caac624e86e770",
       "file": ".evidence/acceptance/index/slices/createThingFloorPlan.json"
     },
     {
@@ -887,7 +887,7 @@
         "readThingHouse"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bb797a3db0c3a68830cb8fbcebd4a77f5ce6494b518bd557763bcf16b64dee3c",
+      "digest": "sha256:78c01210dcabdb35477f70253aed1cd08d5ebb75b9c77a41307097b90ca83411",
       "file": ".evidence/acceptance/index/slices/createThingRoom.json"
     },
     {
@@ -907,7 +907,7 @@
         "replaceThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9d325ed4d8edcd38553d8813bb099412930c66c0780795a60635738b537541bd",
+      "digest": "sha256:6d107a01c6b337bc4ff27b9557aa958127202b6f4057d2992e3456e52df9a5c7",
       "file": ".evidence/acceptance/index/slices/deleteThingFloorPlan.json"
     },
     {
@@ -926,7 +926,7 @@
         "readThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:47b22051c28c46923f43a545af4b649b7126e294146847b365d3427dde23fb4c",
+      "digest": "sha256:931a27747e0befb5eb654809ef4ca77c744bf165c2f6061df9264c4bf509a0c1",
       "file": ".evidence/acceptance/index/slices/deleteThingRoom.json"
     },
     {
@@ -958,7 +958,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0ca503fc4919f6a27202360d6d1d186797bb0d50c1c418b420d8965c937fb61f",
+      "digest": "sha256:dcbc5c6bfd9aa2b82d040785d84e195d14fc9f54ce913199aef0cdfb9522572f",
       "file": ".evidence/acceptance/index/slices/listThingHouse.json"
     },
     {
@@ -975,7 +975,7 @@
         "createThingHouse"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:4584edb6626213d4b5c24ce3f955162b43c090f3cbb92fd15c1203be5ce8a7bc",
+      "digest": "sha256:ad0ee7044367ee8aaa1b71211cf72ec64e76e2eb4227010d3bea29cb9de38584",
       "file": ".evidence/acceptance/index/slices/listThingRoom.json"
     },
     {
@@ -992,7 +992,7 @@
         "deleteThingRoom"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:43f42ff1a4795a7d2e7f708bce7168cd8db1638d50084ee5d2c7cf92b697b5f3",
+      "digest": "sha256:8d309c385155283271d2c954102b144ad9f3d6a34240f475f7d027a9ccaf5aa1",
       "file": ".evidence/acceptance/index/slices/openRfpDesignBrief.json"
     },
     {
@@ -1010,7 +1010,7 @@
         "readRfpDesignBrief"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d2a0868ed2d6ea32fc87d75afa8abf983f56993486ea871cf20cc7765435b441",
+      "digest": "sha256:7334b58afbcb25d9d8e6ad31f7d97a29ec451267f147054da073d1cc39e929dd",
       "file": ".evidence/acceptance/index/slices/proposeProposalDesignPlan.json"
     },
     {
@@ -1061,7 +1061,7 @@
         "sign-from-proposal.design-planContractRenovationContract"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0c041fe0b93e77e326f88a2b8e0af2dc4e4f58e9c36eca66a62a6615634cc0ee",
+      "digest": "sha256:ec29b71c45d6ba8e17cbd1bec7901458bf1b1cbdbf5758931eb66f44efb1b9e1",
       "file": ".evidence/acceptance/index/slices/read-from-request.construction-deliveryConfirmationConstructionAcceptance.json"
     },
     {
@@ -1096,7 +1096,7 @@
         "confirmConfirmationConstructionAcceptance"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:19dc6987bdd670f81ce9dfc6663936c5af4f5da589af331f64c47fad2ae6c3d9",
+      "digest": "sha256:0cfdfd712a358bbbd27fc4d3e5c7122d65af624c2357d79d30c6771b9854da73",
       "file": ".evidence/acceptance/index/slices/readConfirmationConstructionAcceptance.json"
     },
     {
@@ -1113,7 +1113,7 @@
         "sign-from-proposal.design-planContractRenovationContract"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0d813c05f9c09decbec104265d89bcd407bc53e10f65083a83b7a074d5f061f0",
+      "digest": "sha256:ba0cf7540b64bdc988deb5bd583c992777ac1d1340e8392bdf7de1fb23589fec",
       "file": ".evidence/acceptance/index/slices/readContractRenovationContract.json"
     },
     {
@@ -1147,7 +1147,7 @@
         "requestRequestConstructionDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8636260c73aa6e6a9090a4ab85f94d5cded05deed6af8ca24b27398c1138e155",
+      "digest": "sha256:ab282b659e910947dbf46adf05ff104ae6452be1686a2805f2ce74f2ba819df3",
       "file": ".evidence/acceptance/index/slices/readRequestConstructionDelivery.json"
     },
     {
@@ -1164,7 +1164,7 @@
         "openRfpDesignBrief"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b82c64ff08eceba7107320dd682a8ad38600da554561c86842cb8c860d871e3b",
+      "digest": "sha256:910816d5f1527457964ce1a66d1d2fa7a07be9eac804a262a6c454aa74d95564",
       "file": ".evidence/acceptance/index/slices/readRfpDesignBrief.json"
     },
     {
@@ -1182,7 +1182,7 @@
         "createThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:565ec6166e72aba24de19c4a9f9f63d52249ce65199e2d381d717f8f47bc7f3b",
+      "digest": "sha256:10fa26a3b39d3ba15b96dc091818d39bbae928887393ab03b1c7c93b6fc68732",
       "file": ".evidence/acceptance/index/slices/readThingFloorPlan.json"
     },
     {
@@ -1215,7 +1215,7 @@
         "createThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:28f6fdd4107133b0123262d916d96b96b469bc8103ddcd46eab860fb1ba5be56",
+      "digest": "sha256:9698bd65f3f51ec767aa865766a96989433fa04d85071a64bc6bf0f7d62e221b",
       "file": ".evidence/acceptance/index/slices/readThingRoom.json"
     },
     {
@@ -1235,7 +1235,7 @@
         "updateThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e82b8aee1406688ab22623926a783ecc7ed9717dbd72b384943c3587293e9539",
+      "digest": "sha256:1a88096e6fed601b79401fb3973b4e19f027c5fa5611d287ba9b4765611fdf94",
       "file": ".evidence/acceptance/index/slices/replaceThingFloorPlan.json"
     },
     {
@@ -1255,7 +1255,7 @@
         "updateThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5363a361d29dc555ab51c53bb87e1f67efed90e91873446caf31c9d01f58e327",
+      "digest": "sha256:54dc99b905a4367cc78e890e835caf21db073dd010784f75f6dc5afa6e55db37",
       "file": ".evidence/acceptance/index/slices/replaceThingRoom.json"
     },
     {
@@ -1273,7 +1273,7 @@
         "sign-from-proposal.design-planContractRenovationContract"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9b78e21aa07cc6f087ae18cd7a403ec5a2dba9aef2510183e10c138183fe17bc",
+      "digest": "sha256:0da37d49091583e3f1abfb13d938dd53a10a0ee47ef535fd44bf520c0ec6a479",
       "file": ".evidence/acceptance/index/slices/requestRequestConstructionDelivery.json"
     },
     {
@@ -1291,7 +1291,7 @@
         "readProposalDesignPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:93e687ff5476e5f98544226b5484528e79c05685b9d10d444e78c396adc02ae7",
+      "digest": "sha256:8a7a878e6333d705ae456d0d583280f5a61914e8c6b6b22dce9a539c93e10939",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.design-planContractRenovationContract.json"
     },
     {
@@ -1310,7 +1310,7 @@
         "readThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ac4a3cc41113ba7a70466190306c99486e024aa06b69cce5260b2fc38a7f8445",
+      "digest": "sha256:2e23c880ad5904372306bf56b2102cf14269601b53a75a25dc9698495e77f3f3",
       "file": ".evidence/acceptance/index/slices/updateThingFloorPlan.json"
     },
     {
@@ -1329,15 +1329,15 @@
         "readThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:3273ddc959f4fd387891d8b0ad6081a31430b8ec97ea69bb725036357080492a",
+      "digest": "sha256:43ac5cd9b50db24a59df84a75e0659944bbab0f2a8c52ab408459cb9f825abfb",
       "file": ".evidence/acceptance/index/slices/updateThingRoom.json"
     }
   ],
   "gates": {
     "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
     "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
-    "ruleCounterexamples": null,
-    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 30-derived-neg -r --env test)"
+    "ruleCounterexamples": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples -r --env test)",
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 20-rule-counterexamples 30-derived-neg -r --env test)"
   },
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],

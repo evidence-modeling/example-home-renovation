@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{host}}/houses/{{capture_53_2_1}}/floor-plan
+  url: {{host}}/houses/{{capture_11_2_1}}/floor-plan
   body: none
   auth: none
 }
@@ -17,8 +17,8 @@ headers {
 }
 
 vars:post-response {
-  address_53_8: req.getUrl()
-  address_53_8_1: res.body?._links?.["ev:replace-floor-plan"]
+  address_11_8: req.getUrl()
+  address_11_8_1: res.body?._links?.["ev:replace-floor-plan"]
 }
 
 assert {
@@ -26,7 +26,7 @@ assert {
 }
 
 script:post-response {
-  bru.setVar("etag_53_8", res.getHeader("etag"));
+  bru.setVar("etag_11_8", res.getHeader("etag"));
 }
 
 tests {

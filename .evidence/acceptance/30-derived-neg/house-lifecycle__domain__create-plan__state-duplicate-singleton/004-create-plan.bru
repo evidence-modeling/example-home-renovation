@@ -12,7 +12,7 @@ post {
 
 headers {
   Content-Type: application/json
-  If-Match: {{etag_34_3}}
+  If-Match: {{etag_36_3}}
   Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
   x-evidence-asof: {{asOf_4}}
 }
@@ -26,8 +26,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_34_4_1: res.body?.id
-  identity_34_4: res.body?.id
+  capture_36_4_1: res.body?.id
+  identity_36_4: res.body?.id
 }
 
 assert {
@@ -36,11 +36,11 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_34_3", "address_34_3_1", "ev:create-floor-plan", null, {"houseId":"capture_34_2_1"});
+  globalThis.followEvidenceLink("address_36_3", "address_36_3_1", "ev:create-floor-plan", null, {"houseId":"capture_36_2_1"});
 }
 
 script:post-response {
-  bru.setVar("etag_34_4", res.getHeader("etag"));
+  bru.setVar("etag_36_4", res.getHeader("etag"));
 }
 
 tests {

@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{host}}/houses/{{capture_33_2_1}}/floor-plan
+  url: {{host}}/houses/{{capture_35_2_1}}/floor-plan
   body: none
   auth: none
 }
@@ -21,7 +21,7 @@ assert {
 
 script:post-response {
   bru.setVar("conditional_etag", res.getHeader("etag"));
-  bru.setVar("etag_33_5", res.getHeader("etag"));
+  bru.setVar("etag_35_5", res.getHeader("etag"));
 }
 
 tests {

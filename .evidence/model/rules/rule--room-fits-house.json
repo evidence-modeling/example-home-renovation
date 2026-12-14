@@ -27,8 +27,7 @@
       "atStepId": "add-room",
       "inputs": {
         "area_sqm": 93
-      },
-      "expectedStatus": 422
+      }
     }
   ]
 }

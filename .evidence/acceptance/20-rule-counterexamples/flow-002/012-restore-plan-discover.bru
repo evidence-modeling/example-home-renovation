@@ -1,11 +1,11 @@
 meta {
-  name: house-lifecycle#create-plan-discover
+  name: house-lifecycle#restore-plan-discover
   type: http
-  seq: 3
+  seq: 12
 }
 
 get {
-  url: {{host}}/houses/{{capture_35_2_1}}
+  url: {{host}}/houses/{{capture_11_2_1}}
   body: none
   auth: none
 }
@@ -13,12 +13,12 @@ get {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
-  x-evidence-asof: {{asOf_4}}
+  x-evidence-asof: {{asOf_9}}
 }
 
 vars:post-response {
-  address_35_3: req.getUrl()
-  address_35_3_1: res.body?._links?.["ev:create-floor-plan"]
+  address_11_12: req.getUrl()
+  address_11_12_1: res.body?._links?.["ev:create-floor-plan"]
 }
 
 assert {
@@ -26,7 +26,7 @@ assert {
 }
 
 script:post-response {
-  bru.setVar("etag_35_3", res.getHeader("etag"));
+  bru.setVar("etag_11_12", res.getHeader("etag"));
 }
 
 tests {

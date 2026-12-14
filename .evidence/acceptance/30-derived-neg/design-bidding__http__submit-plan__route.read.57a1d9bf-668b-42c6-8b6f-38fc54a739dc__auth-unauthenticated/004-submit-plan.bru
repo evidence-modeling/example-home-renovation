@@ -23,9 +23,9 @@ body:json {
 }
 
 vars:post-response {
-  address_32_4: req.getUrl()
-  address_32_4_1: res.headers.location
-  identity_32_4: res.body?.id
+  address_34_4: req.getUrl()
+  address_34_4_1: res.headers.location
+  identity_34_4: res.body?.id
 }
 
 assert {
@@ -35,7 +35,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_32_3", "address_32_3_1", "ev:propose-design-plan", null, {"briefId":"capture_32_2_1"});
+  globalThis.followEvidenceLink("address_34_3", "address_34_3_1", "ev:propose-design-plan", null, {"briefId":"capture_34_2_1"});
 }
 
 tests {

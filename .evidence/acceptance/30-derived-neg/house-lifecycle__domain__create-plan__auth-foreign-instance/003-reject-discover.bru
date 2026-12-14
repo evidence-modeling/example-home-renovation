@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{host}}/houses/{{capture_28_2_1}}
+  url: {{host}}/houses/{{capture_30_2_1}}
   body: none
   auth: none
 }
@@ -21,7 +21,7 @@ assert {
 }
 
 script:post-response {
-  bru.setVar("etag_28_3", res.getHeader("etag"));
+  bru.setVar("etag_30_3", res.getHeader("etag"));
 }
 
 tests {

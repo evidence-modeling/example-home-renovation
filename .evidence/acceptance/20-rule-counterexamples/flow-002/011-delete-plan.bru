@@ -12,7 +12,7 @@ delete {
 
 headers {
   Content-Type: application/json
-  If-Match: {{etag_53_10}}
+  If-Match: {{etag_11_10}}
   Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
   x-evidence-asof: {{asOf_8}}
 }
@@ -22,11 +22,11 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_53_10", "address_53_10_1", "ev:delete-floor-plan", null, {"houseId":"capture_53_2_1"});
+  globalThis.followEvidenceLink("address_11_10", "address_11_10_1", "ev:delete-floor-plan", null, {"houseId":"capture_11_2_1"});
 }
 
 script:post-response {
-  bru.setVar("etag_53_11", res.getHeader("etag"));
+  bru.setVar("etag_11_11", res.getHeader("etag"));
 }
 
 tests {

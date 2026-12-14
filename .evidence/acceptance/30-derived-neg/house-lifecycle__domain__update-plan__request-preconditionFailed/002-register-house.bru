@@ -24,8 +24,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_36_2_1: res.body?.id
-  identity_36_2: res.body?.id
+  capture_37_2_1: res.body?.id
+  identity_37_2: res.body?.id
 }
 
 assert {
@@ -34,11 +34,11 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_36_1", "address_36_1_1", "ev:create-house", null, {});
+  globalThis.followEvidenceLink("address_37_1", "address_37_1_1", "ev:create-house", null, {});
 }
 
 script:post-response {
-  bru.setVar("etag_36_2", res.getHeader("etag"));
+  bru.setVar("etag_37_2", res.getHeader("etag"));
 }
 
 tests {

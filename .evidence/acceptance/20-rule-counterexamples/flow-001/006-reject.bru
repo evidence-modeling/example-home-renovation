@@ -1,18 +1,18 @@
 meta {
-  name: house-lifecycle__domain__update-plan__domain-before-write#reject
+  name: rule__rule.floor-plan-layout-present__empty-layout#reject
   type: http
   seq: 6
 }
 
 patch {
-  url: {{host}}/houses/{{capture_35_2_1}}/floor-plan
+  url: {{host}}/houses/{{capture_10_2_1}}/floor-plan
   body: json
   auth: none
 }
 
 headers {
   Content-Type: application/json
-  If-Match: {{etag_35_5}}
+  If-Match: {{etag_10_5}}
   Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
   x-evidence-asof: {{asOf_6}}
 }

@@ -125,15 +125,16 @@
     "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "house-lifecycle__domain__add-room__domain-on-write",
-        "folder": "30-derived-neg/house-lifecycle__domain__add-room__domain-on-write",
-        "origin": "derived",
-        "rule": "domain.on_write",
-        "key": "rule.room-fits-house",
+        "id": "rule__rule.room-fits-house__oversized-room",
+        "folder": "20-rule-counterexamples/flow-002",
+        "origin": "rule_counterexample",
+        "ruleRef": "rule.room-fits-house",
+        "key": "oversized-room",
+        "title": "拒绝面积大于整套房产的房间",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#add-room",
         "stepCount": 14,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__add-room__domain-on-write --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples/flow-002 --env test --bail)"
       },
       {
         "id": "house-lifecycle__domain__add-room__request-preconditionFailed",

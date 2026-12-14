@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{host}}/houses/{{capture_42_2_1}}/floor-plan
+  url: {{host}}/houses/{{capture_43_2_1}}/floor-plan
   body: none
   auth: none
 }
@@ -21,12 +21,12 @@ assert {
 }
 
 script:post-response {
-  bru.setVar("etag_42_5", res.getHeader("etag"));
+  bru.setVar("etag_43_5", res.getHeader("etag"));
 }
 
 tests {
   evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self"]});
-  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_42_4"), true);
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_43_4"), true);
   evidenceChecks.value("$[\"layout\"]", () => res.body?.layout, () => "两室一厅", false);
   evidenceChecks.value("$[\"notes\"]", () => res.body?.notes, () => "玄关待复核", false);
 }

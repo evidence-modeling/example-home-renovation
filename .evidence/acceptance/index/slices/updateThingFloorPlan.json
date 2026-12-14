@@ -109,15 +109,16 @@
     "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "house-lifecycle__domain__update-plan__domain-before-write",
-        "folder": "30-derived-neg/house-lifecycle__domain__update-plan__domain-before-write",
-        "origin": "derived",
-        "rule": "domain.before_write",
-        "key": "rule.floor-plan-layout-present",
+        "id": "rule__rule.floor-plan-layout-present__empty-layout",
+        "folder": "20-rule-counterexamples/flow-001",
+        "origin": "rule_counterexample",
+        "ruleRef": "rule.floor-plan-layout-present",
+        "key": "empty-layout",
+        "title": "拒绝空白户型布局",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#update-plan",
         "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__update-plan__domain-before-write --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples/flow-001 --env test --bail)"
       },
       {
         "id": "house-lifecycle__domain__update-plan__request-preconditionFailed",
