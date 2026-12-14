@@ -1,0 +1,31 @@
+meta {
+  name: house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__resource-missing#check
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{host}}/houses/__missing__/floor-plan
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_5}}
+}
+
+assert {
+  res.status: eq 404
+  res.body?.code: eq "resource.missing"
+  res.body?.status: eq 404
+}
+
+tests {
+  evidenceChecks.response(404);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

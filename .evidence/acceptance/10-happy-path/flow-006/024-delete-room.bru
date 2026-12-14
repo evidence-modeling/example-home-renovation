@@ -1,0 +1,39 @@
+meta {
+  name: house-lifecycle#delete-room
+  type: http
+  seq: 24
+}
+
+delete {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_8_23}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_8_23", "address_8_23_1", "ev:delete-room", null, {"houseId":"capture_8_2_1","roomId":"capture_8_22_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_8_24", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(204, {"strongVersion":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

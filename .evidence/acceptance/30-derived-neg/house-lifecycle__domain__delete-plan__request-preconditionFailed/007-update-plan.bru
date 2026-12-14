@@ -1,0 +1,49 @@
+meta {
+  name: house-lifecycle#update-plan
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_48_6}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "layout": "两室一厅带玄关"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body?.drawing_code: eq "FP-WT18"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_48_6", "address_48_6_1", "ev:update-floor-plan", null, {"houseId":"capture_48_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_48_7", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_48_4"), true);
+  evidenceChecks.value("$[\"layout\"]", () => res.body?.layout, () => "两室一厅带玄关", false);
+  evidenceChecks.value("$[\"notes\"]", () => res.body?.notes, () => "玄关待复核", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

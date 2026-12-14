@@ -1,18 +1,22 @@
 {
   "scope": "domain",
+  "activatedByStories": [
+    "house-lifecycle"
+  ],
   "sliceKey": "deleteThingFloorPlan",
   "tier": "smoke",
   "dependsOn": [
     "createThingFloorPlan",
+    "readThingFloorPlan",
     "replaceThingFloorPlan"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "house-lifecycle",
     "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 6,
+    "stepSeq": 11,
     "stepRef": "house-lifecycle#delete-plan",
-    "bruFile": "00-smoke/flow-002/006-delete-plan.bru",
+    "bruFile": "00-smoke/flow-002/011-delete-plan.bru",
     "expectedStatus": 204,
     "asyncPoll": null
   },
@@ -71,26 +75,42 @@
     "lineageRefs": [],
     "causalPredecessors": [],
     "capabilities": [],
-    "readAllowedRoles": []
+    "readAllowedRoles": [
+      "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "727af65b-6e5e-4168-9cd0-51f1785a112e"
+    ]
   },
   "navigation": {
     "outgoingLinks": [
-      "self"
+      "self",
+      "curies",
+      "ev:update-floor-plan",
+      "ev:replace-floor-plan",
+      "ev:delete-floor-plan"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "readThingFloorPlan",
+      "replaceThingFloorPlan",
+      "updateThingFloorPlan"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-002/001-register-house.bru",
-      "00-smoke/flow-002/002-create-plan.bru",
-      "00-smoke/flow-002/003-read-plan.bru",
-      "00-smoke/flow-002/004-update-plan.bru",
-      "00-smoke/flow-002/005-replace-plan.bru",
-      "00-smoke/flow-002/006-delete-plan.bru"
+      "00-smoke/flow-002/001-register-house-discover.bru",
+      "00-smoke/flow-002/002-register-house.bru",
+      "00-smoke/flow-002/003-create-plan-discover.bru",
+      "00-smoke/flow-002/004-create-plan.bru",
+      "00-smoke/flow-002/005-read-plan.bru",
+      "00-smoke/flow-002/006-update-plan-discover.bru",
+      "00-smoke/flow-002/007-update-plan.bru",
+      "00-smoke/flow-002/008-replace-plan-discover.bru",
+      "00-smoke/flow-002/009-replace-plan.bru",
+      "00-smoke/flow-002/010-delete-plan-discover.bru",
+      "00-smoke/flow-002/011-delete-plan.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "house-lifecycle__domain__delete-plan__request-preconditionFailed",
@@ -100,7 +120,7 @@
         "key": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#delete-plan",
-        "stepCount": 6,
+        "stepCount": 10,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-plan__request-preconditionFailed --env test --bail)"
       },
       {
@@ -111,19 +131,8 @@
         "key": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#delete-plan",
-        "stepCount": 6,
+        "stepCount": 10,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-plan__request-preconditionFailed-missing --env test --bail)"
-      },
-      {
-        "id": "house-lifecycle__domain__delete-plan__auth-forbidden-role",
-        "folder": "30-derived-neg/house-lifecycle__domain__delete-plan__auth-forbidden-role",
-        "origin": "derived",
-        "rule": "auth.forbidden_role",
-        "key": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
-        "sourceFlowId": "house-lifecycle",
-        "sourceStepRef": "house-lifecycle#delete-plan",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-plan__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "house-lifecycle__http__delete-plan__route.delete.82c207a6-49af-4574-9152-2f6a66ecd723__auth-unauthenticated",
@@ -133,8 +142,19 @@
         "key": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#delete-plan",
-        "stepCount": 6,
+        "stepCount": 10,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__delete-plan__route.delete.82c207a6-49af-4574-9152-2f6a66ecd723__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "house-lifecycle__domain__delete-plan__auth-forbidden-role",
+        "folder": "30-derived-neg/house-lifecycle__domain__delete-plan__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "sourceFlowId": "house-lifecycle",
+        "sourceStepRef": "house-lifecycle#delete-plan",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-plan__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "house-lifecycle__domain__delete-plan__auth-foreign-instance",
@@ -144,7 +164,7 @@
         "key": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#delete-plan",
-        "stepCount": 6,
+        "stepCount": 11,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-plan__auth-foreign-instance --env test --bail)"
       }
     ],

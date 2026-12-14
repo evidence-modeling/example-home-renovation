@@ -1,0 +1,33 @@
+meta {
+  name: house-lifecycle__domain__delete-room__request-preconditionFailed#reject
+  type: http
+  seq: 23
+}
+
+delete {
+  url: {{host}}/houses/{{capture_75_2_1}}/rooms/{{capture_75_22_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: "stale"
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

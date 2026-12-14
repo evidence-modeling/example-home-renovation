@@ -1,0 +1,160 @@
+{
+  "activatedByStories": [
+    "read.context-renovation-7e3583888db4"
+  ],
+  "sliceKey": "readConfirmationConstructionAcceptance",
+  "tier": "happy",
+  "dependsOn": [
+    "confirmConfirmationConstructionAcceptance"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-renovation-7e3583888db4",
+    "flowFolder": "10-happy-path/flow-007",
+    "stepSeq": 42,
+    "stepRef": "read.context-renovation-7e3583888db4#get-5",
+    "bruFile": "10-happy-path/flow-007/042-get-5.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.b2429828-0481-4238-9a5d-c1cbee91d944",
+      "operation": ".evidence/delivery/release/paths/construction-acceptances--constructionAcceptanceId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/confirmation_construction-acceptance.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.construction-complete",
+        "file": ".evidence/model/rules/rule--construction-complete.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "b2429828-0481-4238-9a5d-c1cbee91d944",
+    "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+    "purpose": "read",
+    "allowedRoles": [
+      "106e200e-a81d-435f-a11a-3de9aed81901",
+      "4206f960-9f47-4a48-a8e2-03e81b12106b"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "106e200e-a81d-435f-a11a-3de9aed81901",
+      "4206f960-9f47-4a48-a8e2-03e81b12106b"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:contract",
+      "ev:request"
+    ],
+    "targetSlices": [
+      "readContractRenovationContract",
+      "readRequestConstructionDelivery"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-007",
+    "prefixFiles": [
+      "10-happy-path/flow-007/001-register-house-discover.bru",
+      "10-happy-path/flow-007/002-register-house.bru",
+      "10-happy-path/flow-007/003-create-plan-discover.bru",
+      "10-happy-path/flow-007/004-create-plan.bru",
+      "10-happy-path/flow-007/005-read-plan.bru",
+      "10-happy-path/flow-007/006-update-plan-discover.bru",
+      "10-happy-path/flow-007/007-update-plan.bru",
+      "10-happy-path/flow-007/008-replace-plan-discover.bru",
+      "10-happy-path/flow-007/009-replace-plan.bru",
+      "10-happy-path/flow-007/010-delete-plan-discover.bru",
+      "10-happy-path/flow-007/011-delete-plan.bru",
+      "10-happy-path/flow-007/012-restore-plan-discover.bru",
+      "10-happy-path/flow-007/013-restore-plan.bru",
+      "10-happy-path/flow-007/014-add-room-discover.bru",
+      "10-happy-path/flow-007/015-add-room.bru",
+      "10-happy-path/flow-007/016-update-room-discover.bru",
+      "10-happy-path/flow-007/017-update-room.bru",
+      "10-happy-path/flow-007/018-replace-room-discover.bru",
+      "10-happy-path/flow-007/019-replace-room.bru",
+      "10-happy-path/flow-007/020-verify-room.bru",
+      "10-happy-path/flow-007/021-add-temp-room-discover.bru",
+      "10-happy-path/flow-007/022-add-temp-room.bru",
+      "10-happy-path/flow-007/023-delete-room-discover.bru",
+      "10-happy-path/flow-007/024-delete-room.bru",
+      "10-happy-path/flow-007/025-verify-house.bru",
+      "10-happy-path/flow-007/026-verify-plan.bru",
+      "10-happy-path/flow-007/027-read-house.bru",
+      "10-happy-path/flow-007/028-open-brief.bru",
+      "10-happy-path/flow-007/029-discover.bru",
+      "10-happy-path/flow-007/030-submit-plan.bru",
+      "10-happy-path/flow-007/031-discover.bru",
+      "10-happy-path/flow-007/032-sign.bru",
+      "10-happy-path/flow-007/033-discover.bru",
+      "10-happy-path/flow-007/034-request-delivery.bru",
+      "10-happy-path/flow-007/035-discover.bru",
+      "10-happy-path/flow-007/036-accept-work.bru",
+      "10-happy-path/flow-007/037-request-delivery.bru",
+      "10-happy-path/flow-007/038-get-1.bru",
+      "10-happy-path/flow-007/039-get-2.bru",
+      "10-happy-path/flow-007/040-get-3.bru",
+      "10-happy-path/flow-007/041-get-4.bru",
+      "10-happy-path/flow-007/042-get-5.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru 10-happy-path/flow-007/017-update-room.bru 10-happy-path/flow-007/018-replace-room-discover.bru 10-happy-path/flow-007/019-replace-room.bru 10-happy-path/flow-007/020-verify-room.bru 10-happy-path/flow-007/021-add-temp-room-discover.bru 10-happy-path/flow-007/022-add-temp-room.bru 10-happy-path/flow-007/023-delete-room-discover.bru 10-happy-path/flow-007/024-delete-room.bru 10-happy-path/flow-007/025-verify-house.bru 10-happy-path/flow-007/026-verify-plan.bru 10-happy-path/flow-007/027-read-house.bru 10-happy-path/flow-007/028-open-brief.bru 10-happy-path/flow-007/029-discover.bru 10-happy-path/flow-007/030-submit-plan.bru 10-happy-path/flow-007/031-discover.bru 10-happy-path/flow-007/032-sign.bru 10-happy-path/flow-007/033-discover.bru 10-happy-path/flow-007/034-request-delivery.bru 10-happy-path/flow-007/035-discover.bru 10-happy-path/flow-007/036-accept-work.bru 10-happy-path/flow-007/037-request-delivery.bru 10-happy-path/flow-007/038-get-1.bru 10-happy-path/flow-007/039-get-2.bru 10-happy-path/flow-007/040-get-3.bru 10-happy-path/flow-007/041-get-4.bru 10-happy-path/flow-007/042-get-5.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "read.context-renovation-7e3583888db4__http__get-5__route.read.b2429828-0481-4238-9a5d-c1cbee91d944__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-renovation-7e3583888db4__http__get-5__route.read.b2429828-0481-4238-9a5d-c1cbee91d944__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.b2429828-0481-4238-9a5d-c1cbee91d944",
+        "sourceFlowId": "read.context-renovation-7e3583888db4",
+        "sourceStepRef": "read.context-renovation-7e3583888db4#get-5",
+        "stepCount": 43,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-renovation-7e3583888db4__http__get-5__route.read.b2429828-0481-4238-9a5d-c1cbee91d944__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "renovation-delivery__http__accept-work__route.read.b2429828-0481-4238-9a5d-c1cbee91d944__auth-unauthenticated",
+        "folder": "30-derived-neg/renovation-delivery__http__accept-work__route.read.b2429828-0481-4238-9a5d-c1cbee91d944__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.b2429828-0481-4238-9a5d-c1cbee91d944",
+        "sourceFlowId": "renovation-delivery",
+        "sourceStepRef": "renovation-delivery#accept-work",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renovation-delivery__http__accept-work__route.read.b2429828-0481-4238-9a5d-c1cbee91d944__auth-unauthenticated --env test --bail)"
+      }
+    ]
+  }
+}

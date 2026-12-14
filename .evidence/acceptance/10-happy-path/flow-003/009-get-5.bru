@@ -1,0 +1,30 @@
+meta {
+  name: read.context-design-bidding-6bfc27a58807#get-5
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}/design-plans/{{capture_5_4_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_80048ad22119d03f}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

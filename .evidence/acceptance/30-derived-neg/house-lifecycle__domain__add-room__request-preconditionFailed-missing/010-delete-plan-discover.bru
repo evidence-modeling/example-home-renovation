@@ -1,0 +1,39 @@
+meta {
+  name: house-lifecycle#delete-plan-discover
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{host}}/houses/{{capture_55_2_1}}/floor-plan
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+vars:post-response {
+  address_55_10: req.getUrl()
+  address_55_10_1: res.body?._links?.["ev:delete-floor-plan"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_55_10", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self","curies","ev:delete-floor-plan"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,28 @@
+{
+  "type": "read_story",
+  "id": "read.context-property-242ba6dcf275",
+  "title": "查阅登记房产并维护户型图和房间 · 房产档案",
+  "origin": "ai_derived",
+  "primaryContextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+  "prerequisites": [
+    {
+      "storyId": "house-lifecycle"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "727af65b-6e5e-4168-9cd0-51f1785a112e",
+      "targetEntityRef": "bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "727af65b-6e5e-4168-9cd0-51f1785a112e",
+      "targetEntityRef": "82c207a6-49af-4574-9152-2f6a66ecd723",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

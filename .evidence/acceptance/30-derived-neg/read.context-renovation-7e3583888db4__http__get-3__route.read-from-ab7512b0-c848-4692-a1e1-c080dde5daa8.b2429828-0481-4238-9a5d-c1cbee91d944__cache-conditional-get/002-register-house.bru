@@ -1,0 +1,52 @@
+meta {
+  name: house-lifecycle#register-house
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_bd024c73489b70fa}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "address": "梧桐路 18 号",
+    "area_sqm": 92
+  }
+}
+
+vars:post-response {
+  capture_101_2_1: res.body?.id
+  identity_101_2: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.area_sqm: eq 92
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_101_1", "address_101_1_1", "ev:create-house", null, {});
+}
+
+script:post-response {
+  bru.setVar("etag_101_2", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.value("$[\"address\"]", () => res.body?.address, () => "梧桐路 18 号", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

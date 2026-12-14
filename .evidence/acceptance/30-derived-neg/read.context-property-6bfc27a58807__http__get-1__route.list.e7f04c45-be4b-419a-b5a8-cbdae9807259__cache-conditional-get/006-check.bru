@@ -1,0 +1,30 @@
+meta {
+  name: read.context-property-6bfc27a58807__http__get-1__route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get#check
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}/houses
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,30 @@
+meta {
+  name: read.context-design-bidding-6bfc27a58807#get-2
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}/houses/{{capture_5_1_1}}/design-briefs
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_cc5504a6481c73d9}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

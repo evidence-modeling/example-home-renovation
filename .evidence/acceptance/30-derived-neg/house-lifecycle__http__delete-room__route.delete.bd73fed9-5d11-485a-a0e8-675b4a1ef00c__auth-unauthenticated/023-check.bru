@@ -1,0 +1,32 @@
+meta {
+  name: house-lifecycle__http__delete-room__route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__auth-unauthenticated#check
+  type: http
+  seq: 23
+}
+
+delete {
+  url: {{host}}/houses/{{capture_77_2_1}}/rooms/{{capture_77_22_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_77_22}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+tests {
+  evidenceChecks.response(401);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

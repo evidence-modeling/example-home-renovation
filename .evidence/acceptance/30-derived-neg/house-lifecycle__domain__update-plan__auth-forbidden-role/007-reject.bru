@@ -1,0 +1,39 @@
+meta {
+  name: house-lifecycle__domain__update-plan__auth-forbidden-role#reject
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{host}}/houses/{{capture_40_2_1}}/floor-plan
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_40_6}}
+  Authorization: Bearer {{auth_primary_bd024c73489b70fa}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "layout": "两室一厅带玄关"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,39 @@
+meta {
+  name: house-lifecycle#delete-room-discover
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{host}}/houses/{{capture_100_2_1}}/rooms/{{capture_100_22_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+vars:post-response {
+  address_100_23: req.getUrl()
+  address_100_23_1: res.body?._links?.["ev:delete-room"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_100_23", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self","curies","ev:delete-room"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

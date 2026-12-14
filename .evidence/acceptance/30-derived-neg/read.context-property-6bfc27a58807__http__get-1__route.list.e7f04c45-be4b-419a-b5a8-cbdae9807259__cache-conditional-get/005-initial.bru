@@ -1,0 +1,33 @@
+meta {
+  name: read.context-property-6bfc27a58807__http__get-1__route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get#check#initial
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{host}}/houses
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

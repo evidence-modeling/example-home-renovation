@@ -1,0 +1,31 @@
+meta {
+  name: read.context-renovation-7e3583888db4__http__get-5__route.read.b2429828-0481-4238-9a5d-c1cbee91d944__cache-conditional-get#check
+  type: http
+  seq: 43
+}
+
+get {
+  url: {{host}}/construction-acceptances/{{capture_102_36_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_119728e76a8100bc}}
+  x-evidence-asof: {{asOf_20}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

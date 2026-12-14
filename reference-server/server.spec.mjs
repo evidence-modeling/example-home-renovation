@@ -83,7 +83,9 @@ try {
   assert.equal((await absent.json()).code, 'resource.missing');
 
   const lifecycle = suite.flows.find(({ id }) => id === 'house-lifecycle');
-  const [registerHouse] = lifecycle.steps;
+  const registerHouse = lifecycle.steps.find(
+    ({ ref }) => ref === 'house-lifecycle#register-house',
+  );
   const readPlan = lifecycle.steps.find(
     ({ ref }) => ref === 'house-lifecycle#read-plan',
   );
@@ -116,7 +118,10 @@ try {
           ...lifecycle,
           id: 'read-uncreated-floor-plan',
           steps: [
-            registerHouse,
+            ...lifecycle.steps.slice(
+              0,
+              lifecycle.steps.indexOf(registerHouse) + 1,
+            ),
             {
               ...readPlan,
               dependencies: [registerHouse.ref],

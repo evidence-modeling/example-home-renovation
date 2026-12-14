@@ -1,0 +1,39 @@
+meta {
+  name: house-lifecycle#delete-plan
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_7_10}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_8}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_7_10", "address_7_10_1", "ev:delete-floor-plan", null, {"houseId":"capture_7_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_7_11", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(204, {"strongVersion":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

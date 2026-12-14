@@ -1,17 +1,21 @@
 {
   "scope": "domain",
+  "activatedByStories": [
+    "house-lifecycle"
+  ],
   "sliceKey": "createThingFloorPlan",
   "tier": "smoke",
   "dependsOn": [
-    "createThingHouse"
+    "createThingHouse",
+    "readThingHouse"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "house-lifecycle",
     "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 2,
+    "stepSeq": 4,
     "stepRef": "house-lifecycle#create-plan",
-    "bruFile": "00-smoke/flow-002/002-create-plan.bru",
+    "bruFile": "00-smoke/flow-002/004-create-plan.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -80,22 +84,36 @@
     "lineageRefs": [],
     "causalPredecessors": [],
     "capabilities": [],
-    "readAllowedRoles": []
+    "readAllowedRoles": [
+      "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "727af65b-6e5e-4168-9cd0-51f1785a112e"
+    ]
   },
   "navigation": {
     "outgoingLinks": [
-      "self"
+      "self",
+      "curies",
+      "ev:update-floor-plan",
+      "ev:replace-floor-plan",
+      "ev:delete-floor-plan"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "deleteThingFloorPlan",
+      "readThingFloorPlan",
+      "replaceThingFloorPlan",
+      "updateThingFloorPlan"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-002/001-register-house.bru",
-      "00-smoke/flow-002/002-create-plan.bru"
+      "00-smoke/flow-002/001-register-house-discover.bru",
+      "00-smoke/flow-002/002-register-house.bru",
+      "00-smoke/flow-002/003-create-plan-discover.bru",
+      "00-smoke/flow-002/004-create-plan.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "house-lifecycle__domain__create-plan__request-preconditionFailed",
@@ -105,7 +123,7 @@
         "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#create-plan",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__create-plan__request-preconditionFailed --env test --bail)"
       },
       {
@@ -116,19 +134,8 @@
         "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#create-plan",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__create-plan__request-preconditionFailed-missing --env test --bail)"
-      },
-      {
-        "id": "house-lifecycle__domain__create-plan__auth-forbidden-role",
-        "folder": "30-derived-neg/house-lifecycle__domain__create-plan__auth-forbidden-role",
-        "origin": "derived",
-        "rule": "auth.forbidden_role",
-        "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
-        "sourceFlowId": "house-lifecycle",
-        "sourceStepRef": "house-lifecycle#create-plan",
-        "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__create-plan__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "house-lifecycle__http__create-plan__route.create.82c207a6-49af-4574-9152-2f6a66ecd723__auth-unauthenticated",
@@ -138,19 +145,8 @@
         "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#create-plan",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__create-plan__route.create.82c207a6-49af-4574-9152-2f6a66ecd723__auth-unauthenticated --env test --bail)"
-      },
-      {
-        "id": "house-lifecycle__domain__create-plan__auth-foreign-instance",
-        "folder": "30-derived-neg/house-lifecycle__domain__create-plan__auth-foreign-instance",
-        "origin": "derived",
-        "rule": "auth.foreign_instance",
-        "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
-        "sourceFlowId": "house-lifecycle",
-        "sourceStepRef": "house-lifecycle#create-plan",
-        "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__create-plan__auth-foreign-instance --env test --bail)"
       },
       {
         "id": "house-lifecycle__domain__create-plan__input-forbidden-field",
@@ -160,8 +156,30 @@
         "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#create-plan",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__create-plan__input-forbidden-field --env test --bail)"
+      },
+      {
+        "id": "house-lifecycle__domain__create-plan__auth-forbidden-role",
+        "folder": "30-derived-neg/house-lifecycle__domain__create-plan__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "sourceFlowId": "house-lifecycle",
+        "sourceStepRef": "house-lifecycle#create-plan",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__create-plan__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "house-lifecycle__domain__create-plan__auth-foreign-instance",
+        "folder": "30-derived-neg/house-lifecycle__domain__create-plan__auth-foreign-instance",
+        "origin": "derived",
+        "rule": "auth.foreign_instance",
+        "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "sourceFlowId": "house-lifecycle",
+        "sourceStepRef": "house-lifecycle#create-plan",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__create-plan__auth-foreign-instance --env test --bail)"
       },
       {
         "id": "house-lifecycle__domain__create-plan__state-duplicate-singleton",
@@ -171,7 +189,7 @@
         "key": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#create-plan",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__create-plan__state-duplicate-singleton --env test --bail)"
       }
     ],

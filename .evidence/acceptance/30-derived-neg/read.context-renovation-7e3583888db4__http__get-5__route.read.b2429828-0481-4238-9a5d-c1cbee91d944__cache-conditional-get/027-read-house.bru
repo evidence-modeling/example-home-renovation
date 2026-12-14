@@ -1,0 +1,36 @@
+meta {
+  name: design-bidding#read-house
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{host}}/houses/{{capture_102_2_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+vars:post-response {
+  capture_102_27_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.area_sqm: eq 92
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+  evidenceChecks.value("$[\"address\"]", () => res.body?.address, () => "梧桐路 18 号", false);
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_102_2"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

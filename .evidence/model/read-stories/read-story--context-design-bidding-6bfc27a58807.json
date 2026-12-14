@@ -1,0 +1,78 @@
+{
+  "type": "read_story",
+  "id": "read.context-design-bidding-6bfc27a58807",
+  "title": "查阅从房产发起招标并取得设计方案 · 装修设计招标",
+  "origin": "ai_derived",
+  "primaryContextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+  "prerequisites": [
+    {
+      "storyId": "design-bidding"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "d212e3e5-c592-4240-a91d-c130f871fb8e",
+      "targetEntityRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "design-bidding#open-brief"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+      "targetEntityRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "design-bidding#open-brief"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "d212e3e5-c592-4240-a91d-c130f871fb8e",
+      "targetEntityRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "design-bidding#submit-plan"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+      "targetEntityRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "design-bidding#submit-plan"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "d212e3e5-c592-4240-a91d-c130f871fb8e",
+      "targetEntityRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "design-bidding#submit-plan"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+      "targetEntityRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "design-bidding#submit-plan"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "d212e3e5-c592-4240-a91d-c130f871fb8e",
+      "targetEntityRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "design-bidding#open-brief"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+      "targetEntityRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "design-bidding#open-brief"
+    }
+  ]
+}

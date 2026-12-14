@@ -1,0 +1,39 @@
+meta {
+  name: house-lifecycle#add-room-discover
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{host}}/houses/{{capture_76_2_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+vars:post-response {
+  address_76_14: req.getUrl()
+  address_76_14_1: res.body?._links?.["ev:create-room"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_76_14", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self","curies","ev:create-room"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

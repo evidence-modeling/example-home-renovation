@@ -1,17 +1,21 @@
 {
   "scope": "domain",
+  "activatedByStories": [
+    "house-lifecycle"
+  ],
   "sliceKey": "deleteThingRoom",
   "tier": "smoke",
   "dependsOn": [
-    "createThingRoom"
+    "createThingRoom",
+    "readThingRoom"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "house-lifecycle",
     "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 13,
+    "stepSeq": 24,
     "stepRef": "house-lifecycle#delete-room",
-    "bruFile": "00-smoke/flow-002/013-delete-room.bru",
+    "bruFile": "00-smoke/flow-002/024-delete-room.bru",
     "expectedStatus": 204,
     "asyncPoll": null
   },
@@ -70,29 +74,48 @@
   },
   "navigation": {
     "outgoingLinks": [
-      "self"
+      "self",
+      "curies",
+      "ev:update-room",
+      "ev:replace-room",
+      "ev:delete-room"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "readThingRoom",
+      "replaceThingRoom",
+      "updateThingRoom"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-002/001-register-house.bru",
-      "00-smoke/flow-002/002-create-plan.bru",
-      "00-smoke/flow-002/003-read-plan.bru",
-      "00-smoke/flow-002/004-update-plan.bru",
-      "00-smoke/flow-002/005-replace-plan.bru",
-      "00-smoke/flow-002/006-delete-plan.bru",
-      "00-smoke/flow-002/007-restore-plan.bru",
-      "00-smoke/flow-002/008-add-room.bru",
-      "00-smoke/flow-002/009-update-room.bru",
-      "00-smoke/flow-002/010-replace-room.bru",
-      "00-smoke/flow-002/011-verify-room.bru",
-      "00-smoke/flow-002/012-add-temp-room.bru",
-      "00-smoke/flow-002/013-delete-room.bru"
+      "00-smoke/flow-002/001-register-house-discover.bru",
+      "00-smoke/flow-002/002-register-house.bru",
+      "00-smoke/flow-002/003-create-plan-discover.bru",
+      "00-smoke/flow-002/004-create-plan.bru",
+      "00-smoke/flow-002/005-read-plan.bru",
+      "00-smoke/flow-002/006-update-plan-discover.bru",
+      "00-smoke/flow-002/007-update-plan.bru",
+      "00-smoke/flow-002/008-replace-plan-discover.bru",
+      "00-smoke/flow-002/009-replace-plan.bru",
+      "00-smoke/flow-002/010-delete-plan-discover.bru",
+      "00-smoke/flow-002/011-delete-plan.bru",
+      "00-smoke/flow-002/012-restore-plan-discover.bru",
+      "00-smoke/flow-002/013-restore-plan.bru",
+      "00-smoke/flow-002/014-add-room-discover.bru",
+      "00-smoke/flow-002/015-add-room.bru",
+      "00-smoke/flow-002/016-update-room-discover.bru",
+      "00-smoke/flow-002/017-update-room.bru",
+      "00-smoke/flow-002/018-replace-room-discover.bru",
+      "00-smoke/flow-002/019-replace-room.bru",
+      "00-smoke/flow-002/020-verify-room.bru",
+      "00-smoke/flow-002/021-add-temp-room-discover.bru",
+      "00-smoke/flow-002/022-add-temp-room.bru",
+      "00-smoke/flow-002/023-delete-room-discover.bru",
+      "00-smoke/flow-002/024-delete-room.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru 00-smoke/flow-002/007-restore-plan.bru 00-smoke/flow-002/008-add-room.bru 00-smoke/flow-002/009-update-room.bru 00-smoke/flow-002/010-replace-room.bru 00-smoke/flow-002/011-verify-room.bru 00-smoke/flow-002/012-add-temp-room.bru 00-smoke/flow-002/013-delete-room.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru 00-smoke/flow-002/017-update-room.bru 00-smoke/flow-002/018-replace-room-discover.bru 00-smoke/flow-002/019-replace-room.bru 00-smoke/flow-002/020-verify-room.bru 00-smoke/flow-002/021-add-temp-room-discover.bru 00-smoke/flow-002/022-add-temp-room.bru 00-smoke/flow-002/023-delete-room-discover.bru 00-smoke/flow-002/024-delete-room.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "house-lifecycle__domain__delete-room__request-preconditionFailed",
@@ -102,7 +125,7 @@
         "key": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#delete-room",
-        "stepCount": 13,
+        "stepCount": 23,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-room__request-preconditionFailed --env test --bail)"
       },
       {
@@ -113,19 +136,8 @@
         "key": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#delete-room",
-        "stepCount": 13,
+        "stepCount": 23,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-room__request-preconditionFailed-missing --env test --bail)"
-      },
-      {
-        "id": "house-lifecycle__domain__delete-room__auth-forbidden-role",
-        "folder": "30-derived-neg/house-lifecycle__domain__delete-room__auth-forbidden-role",
-        "origin": "derived",
-        "rule": "auth.forbidden_role",
-        "key": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
-        "sourceFlowId": "house-lifecycle",
-        "sourceStepRef": "house-lifecycle#delete-room",
-        "stepCount": 13,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-room__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "house-lifecycle__http__delete-room__route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__auth-unauthenticated",
@@ -135,8 +147,19 @@
         "key": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#delete-room",
-        "stepCount": 13,
+        "stepCount": 23,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__delete-room__route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "house-lifecycle__domain__delete-room__auth-forbidden-role",
+        "folder": "30-derived-neg/house-lifecycle__domain__delete-room__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "sourceFlowId": "house-lifecycle",
+        "sourceStepRef": "house-lifecycle#delete-room",
+        "stepCount": 24,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-room__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "house-lifecycle__domain__delete-room__auth-foreign-instance",
@@ -146,7 +169,7 @@
         "key": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#delete-room",
-        "stepCount": 13,
+        "stepCount": 24,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__delete-room__auth-foreign-instance --env test --bail)"
       }
     ],

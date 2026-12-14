@@ -1,17 +1,21 @@
 {
   "scope": "domain",
+  "activatedByStories": [
+    "house-lifecycle"
+  ],
   "sliceKey": "updateThingRoom",
   "tier": "smoke",
   "dependsOn": [
-    "createThingRoom"
+    "createThingRoom",
+    "readThingRoom"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "house-lifecycle",
     "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 9,
+    "stepSeq": 17,
     "stepRef": "house-lifecycle#update-room",
-    "bruFile": "00-smoke/flow-002/009-update-room.bru",
+    "bruFile": "00-smoke/flow-002/017-update-room.bru",
     "expectedStatus": 200,
     "asyncPoll": null
   },
@@ -74,25 +78,41 @@
   },
   "navigation": {
     "outgoingLinks": [
-      "self"
+      "self",
+      "curies",
+      "ev:update-room",
+      "ev:replace-room",
+      "ev:delete-room"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "deleteThingRoom",
+      "readThingRoom",
+      "replaceThingRoom"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-002/001-register-house.bru",
-      "00-smoke/flow-002/002-create-plan.bru",
-      "00-smoke/flow-002/003-read-plan.bru",
-      "00-smoke/flow-002/004-update-plan.bru",
-      "00-smoke/flow-002/005-replace-plan.bru",
-      "00-smoke/flow-002/006-delete-plan.bru",
-      "00-smoke/flow-002/007-restore-plan.bru",
-      "00-smoke/flow-002/008-add-room.bru",
-      "00-smoke/flow-002/009-update-room.bru"
+      "00-smoke/flow-002/001-register-house-discover.bru",
+      "00-smoke/flow-002/002-register-house.bru",
+      "00-smoke/flow-002/003-create-plan-discover.bru",
+      "00-smoke/flow-002/004-create-plan.bru",
+      "00-smoke/flow-002/005-read-plan.bru",
+      "00-smoke/flow-002/006-update-plan-discover.bru",
+      "00-smoke/flow-002/007-update-plan.bru",
+      "00-smoke/flow-002/008-replace-plan-discover.bru",
+      "00-smoke/flow-002/009-replace-plan.bru",
+      "00-smoke/flow-002/010-delete-plan-discover.bru",
+      "00-smoke/flow-002/011-delete-plan.bru",
+      "00-smoke/flow-002/012-restore-plan-discover.bru",
+      "00-smoke/flow-002/013-restore-plan.bru",
+      "00-smoke/flow-002/014-add-room-discover.bru",
+      "00-smoke/flow-002/015-add-room.bru",
+      "00-smoke/flow-002/016-update-room-discover.bru",
+      "00-smoke/flow-002/017-update-room.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru 00-smoke/flow-002/007-restore-plan.bru 00-smoke/flow-002/008-add-room.bru 00-smoke/flow-002/009-update-room.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru 00-smoke/flow-002/017-update-room.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "house-lifecycle__domain__update-room__request-preconditionFailed",
@@ -102,7 +122,7 @@
         "key": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#update-room",
-        "stepCount": 9,
+        "stepCount": 16,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__update-room__request-preconditionFailed --env test --bail)"
       },
       {
@@ -113,19 +133,8 @@
         "key": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#update-room",
-        "stepCount": 9,
+        "stepCount": 16,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__update-room__request-preconditionFailed-missing --env test --bail)"
-      },
-      {
-        "id": "house-lifecycle__domain__update-room__auth-forbidden-role",
-        "folder": "30-derived-neg/house-lifecycle__domain__update-room__auth-forbidden-role",
-        "origin": "derived",
-        "rule": "auth.forbidden_role",
-        "key": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
-        "sourceFlowId": "house-lifecycle",
-        "sourceStepRef": "house-lifecycle#update-room",
-        "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__update-room__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "house-lifecycle__http__update-room__route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__auth-unauthenticated",
@@ -135,19 +144,8 @@
         "key": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#update-room",
-        "stepCount": 9,
+        "stepCount": 16,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__update-room__route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__auth-unauthenticated --env test --bail)"
-      },
-      {
-        "id": "house-lifecycle__domain__update-room__auth-foreign-instance",
-        "folder": "30-derived-neg/house-lifecycle__domain__update-room__auth-foreign-instance",
-        "origin": "derived",
-        "rule": "auth.foreign_instance",
-        "key": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
-        "sourceFlowId": "house-lifecycle",
-        "sourceStepRef": "house-lifecycle#update-room",
-        "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__update-room__auth-foreign-instance --env test --bail)"
       },
       {
         "id": "house-lifecycle__domain__update-room__input-forbidden-field",
@@ -157,8 +155,30 @@
         "key": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
         "sourceFlowId": "house-lifecycle",
         "sourceStepRef": "house-lifecycle#update-room",
-        "stepCount": 9,
+        "stepCount": 16,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__update-room__input-forbidden-field --env test --bail)"
+      },
+      {
+        "id": "house-lifecycle__domain__update-room__auth-forbidden-role",
+        "folder": "30-derived-neg/house-lifecycle__domain__update-room__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "sourceFlowId": "house-lifecycle",
+        "sourceStepRef": "house-lifecycle#update-room",
+        "stepCount": 17,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__update-room__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "house-lifecycle__domain__update-room__auth-foreign-instance",
+        "folder": "30-derived-neg/house-lifecycle__domain__update-room__auth-foreign-instance",
+        "origin": "derived",
+        "rule": "auth.foreign_instance",
+        "key": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "sourceFlowId": "house-lifecycle",
+        "sourceStepRef": "house-lifecycle#update-room",
+        "stepCount": 17,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__update-room__auth-foreign-instance --env test --bail)"
       }
     ],
     "otherDerived": []

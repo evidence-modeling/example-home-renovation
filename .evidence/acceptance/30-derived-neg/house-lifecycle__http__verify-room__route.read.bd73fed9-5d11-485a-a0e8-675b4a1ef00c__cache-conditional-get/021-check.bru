@@ -1,0 +1,30 @@
+meta {
+  name: house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get#check
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{host}}/houses/{{capture_74_2_1}}/rooms/{{capture_74_15_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  x-evidence-asof: {{asOf_13}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

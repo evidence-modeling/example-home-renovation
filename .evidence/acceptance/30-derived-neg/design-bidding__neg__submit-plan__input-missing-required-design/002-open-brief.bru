@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/houses/{{capture_33_1_1}}/design-briefs
+  url: {{host}}/houses/{{capture_29_1_1}}/design-briefs
   body: json
   auth: none
 }
@@ -23,10 +23,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_33_2_1: res.body?.id
-  address_33_2: req.getUrl()
-  address_33_2_1: res.headers.location
-  identity_33_2: res.body?.id
+  capture_29_2_1: res.body?.id
+  address_29_2: req.getUrl()
+  address_29_2_1: res.headers.location
+  identity_29_2: res.body?.id
 }
 
 assert {

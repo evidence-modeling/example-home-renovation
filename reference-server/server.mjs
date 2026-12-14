@@ -56,7 +56,7 @@ const fields = {
   rooms: { name: string, area_sqm: Number.isSafeInteger },
 };
 
-function represent(path, values) {
+function represent(path, values, actor, house) {
   const links = surface.decorate({
     self: { href: path },
     curies: [
@@ -71,6 +71,12 @@ function represent(path, values) {
     for (const child of ['floor-plan', 'rooms', 'design-briefs'])
       links[`ev:child-${child}`] = { href: `${path}/${child}` };
   }
+  surface.domainActions(
+    links,
+    actor,
+    house?.owner,
+    (href) => href.endsWith('/floor-plan') && !!house?.floorPlan,
+  );
   return { ...values, _links: links };
 }
 
@@ -123,7 +129,7 @@ export function createReferenceServer() {
         } else {
           const values = record(house);
           if (!values) return fail(404, 'resource.missing');
-          body = represent(path, values);
+          body = represent(path, values, actor, house);
         }
         const etag = collection
           ? tag(req.url, JSON.stringify(body))
@@ -131,7 +137,7 @@ export function createReferenceServer() {
         const headers = {
           etag,
           'cache-control': 'private, no-cache',
-          vary: 'Accept',
+          vary: 'Accept, Authorization',
         };
         if (
           req.headers['if-match'] &&
@@ -224,12 +230,17 @@ export function createReferenceServer() {
         else house.rooms.set(candidate.id, candidate);
         house.revision++;
       }
-      return sendJson(res, create ? 201 : 200, represent(self, candidate), {
-        etag: house ? currentTag(house) : tag(self, 1),
-        'cache-control': 'no-store',
-        'content-type': halType,
-        ...(create && { location: self }),
-      });
+      return sendJson(
+        res,
+        create ? 201 : 200,
+        represent(self, candidate, actor, houses.get(houseId ?? candidate.id)),
+        {
+          etag: house ? currentTag(house) : tag(self, 1),
+          'cache-control': 'no-store',
+          'content-type': halType,
+          ...(create && { location: self }),
+        },
+      );
     } catch (error) {
       if (error.status === 400) return fail(400, error.code);
       console.error(error);

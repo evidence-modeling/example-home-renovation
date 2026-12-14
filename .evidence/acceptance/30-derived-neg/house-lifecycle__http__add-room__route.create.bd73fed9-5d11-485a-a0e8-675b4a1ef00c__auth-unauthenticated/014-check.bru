@@ -1,0 +1,39 @@
+meta {
+  name: house-lifecycle__http__add-room__route.create.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__auth-unauthenticated#check
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{host}}/houses/{{capture_56_2_1}}/rooms
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_56_13}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "area_sqm": 24,
+    "name": "客厅"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+tests {
+  evidenceChecks.response(401);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

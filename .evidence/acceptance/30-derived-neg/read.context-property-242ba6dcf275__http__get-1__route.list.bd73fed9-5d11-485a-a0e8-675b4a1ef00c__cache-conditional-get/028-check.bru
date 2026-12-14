@@ -1,0 +1,30 @@
+meta {
+  name: read.context-property-242ba6dcf275__http__get-1__route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get#check
+  type: http
+  seq: 28
+}
+
+get {
+  url: {{host}}/houses/{{capture_99_2_1}}/rooms
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

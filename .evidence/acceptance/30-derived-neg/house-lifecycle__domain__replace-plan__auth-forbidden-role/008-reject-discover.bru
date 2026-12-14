@@ -1,0 +1,34 @@
+meta {
+  name: house-lifecycle__domain__replace-plan__auth-forbidden-role#reject-discover
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/houses/{{capture_46_2_1}}/floor-plan
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_bd024c73489b70fa}}
+  x-evidence-asof: {{asOf_7}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_46_8", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self","curies"],"forbidden":["ev:replace-floor-plan"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,48 @@
+meta {
+  name: house-lifecycle#replace-plan
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_62_8}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {
+    "layout": "两室一厅带玄关"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body?.drawing_code: eq "FP-WT18"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_62_8", "address_62_8_1", "ev:replace-floor-plan", null, {"houseId":"capture_62_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_62_9", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_62_4"), true);
+  evidenceChecks.value("$[\"layout\"]", () => res.body?.layout, () => "两室一厅带玄关", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

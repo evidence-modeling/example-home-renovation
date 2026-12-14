@@ -1,0 +1,126 @@
+{
+  "activatedByStories": [
+    "read.context-renovation-7e3583888db4"
+  ],
+  "sliceKey": "readRequestConstructionDelivery",
+  "tier": "happy",
+  "dependsOn": [
+    "requestRequestConstructionDelivery"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "renovation-delivery",
+    "flowFolder": "10-happy-path/flow-002",
+    "stepSeq": 9,
+    "stepRef": "renovation-delivery#accept-work#discover",
+    "bruFile": "10-happy-path/flow-002/009-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "operation": ".evidence/delivery/release/paths/construction-deliveries--constructionDeliveryId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_construction-delivery.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.construction-delivery-deadline",
+        "file": ".evidence/model/rules/rule--construction-delivery-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.ab7512b0-c848-4692-a1e1-c080dde5daa8"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8",
+    "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+    "purpose": "read",
+    "allowedRoles": [
+      "106e200e-a81d-435f-a11a-3de9aed81901",
+      "4206f960-9f47-4a48-a8e2-03e81b12106b"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "106e200e-a81d-435f-a11a-3de9aed81901",
+      "4206f960-9f47-4a48-a8e2-03e81b12106b"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-construction-acceptance",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationConstructionAcceptance",
+      "read-from-request.construction-deliveryConfirmationConstructionAcceptance",
+      "readConfirmationConstructionAcceptance",
+      "readContractRenovationContract"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-002",
+    "prefixFiles": [
+      "10-happy-path/flow-002/001-read-house.bru",
+      "10-happy-path/flow-002/002-open-brief.bru",
+      "10-happy-path/flow-002/003-discover.bru",
+      "10-happy-path/flow-002/004-submit-plan.bru",
+      "10-happy-path/flow-002/005-discover.bru",
+      "10-happy-path/flow-002/006-sign.bru",
+      "10-happy-path/flow-002/007-discover.bru",
+      "10-happy-path/flow-002/008-request-delivery.bru",
+      "10-happy-path/flow-002/009-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-read-house.bru 10-happy-path/flow-002/002-open-brief.bru 10-happy-path/flow-002/003-discover.bru 10-happy-path/flow-002/004-submit-plan.bru 10-happy-path/flow-002/005-discover.bru 10-happy-path/flow-002/006-sign.bru 10-happy-path/flow-002/007-discover.bru 10-happy-path/flow-002/008-request-delivery.bru 10-happy-path/flow-002/009-discover.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "renovation-delivery__http__request-delivery__route.read.ab7512b0-c848-4692-a1e1-c080dde5daa8__auth-unauthenticated",
+        "folder": "30-derived-neg/renovation-delivery__http__request-delivery__route.read.ab7512b0-c848-4692-a1e1-c080dde5daa8__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+        "sourceFlowId": "renovation-delivery",
+        "sourceStepRef": "renovation-delivery#request-delivery",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/renovation-delivery__http__request-delivery__route.read.ab7512b0-c848-4692-a1e1-c080dde5daa8__auth-unauthenticated --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

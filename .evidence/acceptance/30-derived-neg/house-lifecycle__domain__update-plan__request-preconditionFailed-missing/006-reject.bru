@@ -1,0 +1,38 @@
+meta {
+  name: house-lifecycle__domain__update-plan__request-preconditionFailed-missing#reject
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{host}}/houses/{{capture_37_2_1}}/floor-plan
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "layout": "两室一厅带玄关"
+  }
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

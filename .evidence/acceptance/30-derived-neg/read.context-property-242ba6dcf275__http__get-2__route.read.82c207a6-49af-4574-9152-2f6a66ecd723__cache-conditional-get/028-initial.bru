@@ -1,0 +1,33 @@
+meta {
+  name: read.context-property-242ba6dcf275__http__get-2__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get#check#initial
+  type: http
+  seq: 28
+}
+
+get {
+  url: {{host}}/houses/{{capture_100_2_1}}/floor-plan
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_17}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

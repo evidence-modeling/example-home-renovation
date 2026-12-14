@@ -1,5 +1,8 @@
 {
   "scope": "domain",
+  "activatedByStories": [
+    "house-lifecycle"
+  ],
   "sliceKey": "createThingHouse",
   "tier": "smoke",
   "dependsOn": [],
@@ -7,9 +10,9 @@
   "introducedIn": {
     "flowId": "house-lifecycle",
     "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 1,
+    "stepSeq": 2,
     "stepRef": "house-lifecycle#register-house",
-    "bruFile": "00-smoke/flow-002/001-register-house.bru",
+    "bruFile": "00-smoke/flow-002/002-register-house.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -73,11 +76,17 @@
     "lineageRefs": [],
     "causalPredecessors": [],
     "capabilities": [],
-    "readAllowedRoles": []
+    "readAllowedRoles": [
+      "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "727af65b-6e5e-4168-9cd0-51f1785a112e"
+    ]
   },
   "navigation": {
     "outgoingLinks": [
       "self",
+      "curies",
+      "ev:create-floor-plan",
+      "ev:create-room",
       "collection",
       "ev:child-design-briefs",
       "ev:child-floor-plan",
@@ -85,28 +94,25 @@
       "ev:open-design-brief"
     ],
     "targetSlices": [
-      "openRfpDesignBrief"
+      "createThingFloorPlan",
+      "createThingRoom",
+      "list-from-thing.houseRfpDesignBrief",
+      "listThingHouse",
+      "listThingRoom",
+      "openRfpDesignBrief",
+      "readThingFloorPlan",
+      "readThingHouse"
     ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-002/001-register-house.bru"
+      "00-smoke/flow-002/001-register-house-discover.bru",
+      "00-smoke/flow-002/002-register-house.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru --env test --bail)",
     "inPlaceDerived": [
-      {
-        "id": "house-lifecycle__domain__register-house__auth-forbidden-role",
-        "folder": "30-derived-neg/house-lifecycle__domain__register-house__auth-forbidden-role",
-        "origin": "derived",
-        "rule": "auth.forbidden_role",
-        "key": "route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259",
-        "sourceFlowId": "house-lifecycle",
-        "sourceStepRef": "house-lifecycle#register-house",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__register-house__auth-forbidden-role --env test --bail)"
-      },
       {
         "id": "house-lifecycle__http__register-house__route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259__auth-unauthenticated",
         "folder": "30-derived-neg/house-lifecycle__http__register-house__route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259__auth-unauthenticated",
@@ -128,6 +134,17 @@
         "sourceStepRef": "house-lifecycle#register-house",
         "stepCount": 1,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__register-house__input-forbidden-field --env test --bail)"
+      },
+      {
+        "id": "house-lifecycle__domain__register-house__auth-forbidden-role",
+        "folder": "30-derived-neg/house-lifecycle__domain__register-house__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "sourceFlowId": "house-lifecycle",
+        "sourceStepRef": "house-lifecycle#register-house",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__domain__register-house__auth-forbidden-role --env test --bail)"
       }
     ],
     "otherDerived": []

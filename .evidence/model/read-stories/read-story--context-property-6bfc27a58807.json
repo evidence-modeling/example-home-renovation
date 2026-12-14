@@ -1,0 +1,28 @@
+{
+  "type": "read_story",
+  "id": "read.context-property-6bfc27a58807",
+  "title": "查阅从房产发起招标并取得设计方案 · 房产档案",
+  "origin": "ai_derived",
+  "primaryContextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+  "prerequisites": [
+    {
+      "storyId": "design-bidding"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "727af65b-6e5e-4168-9cd0-51f1785a112e",
+      "targetEntityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "readKind": "top_level_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "727af65b-6e5e-4168-9cd0-51f1785a112e",
+      "targetEntityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

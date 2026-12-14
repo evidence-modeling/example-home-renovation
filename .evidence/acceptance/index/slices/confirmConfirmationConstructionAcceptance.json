@@ -1,16 +1,20 @@
 {
+  "activatedByStories": [
+    "renovation-delivery"
+  ],
   "sliceKey": "confirmConfirmationConstructionAcceptance",
   "tier": "happy",
   "dependsOn": [
+    "readRequestConstructionDelivery",
     "requestRequestConstructionDelivery"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "renovation-delivery",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 10,
     "stepRef": "renovation-delivery#accept-work",
-    "bruFile": "10-happy-path/flow-001/010-accept-work.bru",
+    "bruFile": "10-happy-path/flow-002/010-accept-work.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -88,8 +92,8 @@
     ],
     "capabilities": [],
     "readAllowedRoles": [
-      "4206f960-9f47-4a48-a8e2-03e81b12106b",
-      "106e200e-a81d-435f-a11a-3de9aed81901"
+      "106e200e-a81d-435f-a11a-3de9aed81901",
+      "4206f960-9f47-4a48-a8e2-03e81b12106b"
     ]
   },
   "navigation": {
@@ -99,24 +103,28 @@
       "ev:contract",
       "ev:request"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "readConfirmationConstructionAcceptance",
+      "readContractRenovationContract",
+      "readRequestConstructionDelivery"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-read-house.bru",
-      "10-happy-path/flow-001/002-open-brief.bru",
-      "10-happy-path/flow-001/003-discover.bru",
-      "10-happy-path/flow-001/004-submit-plan.bru",
-      "10-happy-path/flow-001/005-discover.bru",
-      "10-happy-path/flow-001/006-sign.bru",
-      "10-happy-path/flow-001/007-discover.bru",
-      "10-happy-path/flow-001/008-request-delivery.bru",
-      "10-happy-path/flow-001/009-discover.bru",
-      "10-happy-path/flow-001/010-accept-work.bru"
+      "10-happy-path/flow-002/001-read-house.bru",
+      "10-happy-path/flow-002/002-open-brief.bru",
+      "10-happy-path/flow-002/003-discover.bru",
+      "10-happy-path/flow-002/004-submit-plan.bru",
+      "10-happy-path/flow-002/005-discover.bru",
+      "10-happy-path/flow-002/006-sign.bru",
+      "10-happy-path/flow-002/007-discover.bru",
+      "10-happy-path/flow-002/008-request-delivery.bru",
+      "10-happy-path/flow-002/009-discover.bru",
+      "10-happy-path/flow-002/010-accept-work.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-read-house.bru 10-happy-path/flow-001/002-open-brief.bru 10-happy-path/flow-001/003-discover.bru 10-happy-path/flow-001/004-submit-plan.bru 10-happy-path/flow-001/005-discover.bru 10-happy-path/flow-001/006-sign.bru 10-happy-path/flow-001/007-discover.bru 10-happy-path/flow-001/008-request-delivery.bru 10-happy-path/flow-001/009-discover.bru 10-happy-path/flow-001/010-accept-work.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-read-house.bru 10-happy-path/flow-002/002-open-brief.bru 10-happy-path/flow-002/003-discover.bru 10-happy-path/flow-002/004-submit-plan.bru 10-happy-path/flow-002/005-discover.bru 10-happy-path/flow-002/006-sign.bru 10-happy-path/flow-002/007-discover.bru 10-happy-path/flow-002/008-request-delivery.bru 10-happy-path/flow-002/009-discover.bru 10-happy-path/flow-002/010-accept-work.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "renovation-delivery__neg__accept-work__auth-forbidden-role",

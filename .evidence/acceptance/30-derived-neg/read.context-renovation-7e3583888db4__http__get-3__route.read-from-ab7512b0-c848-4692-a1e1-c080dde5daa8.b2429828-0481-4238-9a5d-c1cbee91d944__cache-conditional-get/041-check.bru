@@ -1,0 +1,31 @@
+meta {
+  name: read.context-renovation-7e3583888db4__http__get-3__route.read-from-ab7512b0-c848-4692-a1e1-c080dde5daa8.b2429828-0481-4238-9a5d-c1cbee91d944__cache-conditional-get#check
+  type: http
+  seq: 41
+}
+
+get {
+  url: {{host}}/renovation-contracts/{{capture_101_32_1}}/construction-delivery/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_119728e76a8100bc}}
+  x-evidence-asof: {{asOf_20}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

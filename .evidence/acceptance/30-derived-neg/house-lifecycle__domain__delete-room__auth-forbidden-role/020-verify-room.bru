@@ -1,0 +1,36 @@
+meta {
+  name: house-lifecycle#verify-room
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{host}}/houses/{{capture_78_2_1}}/rooms/{{capture_78_15_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_13}}
+}
+
+assert {
+  res.status: eq 200
+  res.body?.area_sqm: eq 25
+}
+
+script:post-response {
+  bru.setVar("etag_78_20", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self"]});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_78_15"), true);
+  evidenceChecks.value("$[\"name\"]", () => res.body?.name, () => "起居室", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

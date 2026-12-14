@@ -1,0 +1,53 @@
+meta {
+  name: house-lifecycle#add-room
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_73_14}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "area_sqm": 24,
+    "name": "客厅"
+  }
+}
+
+vars:post-response {
+  capture_73_15_1: res.body?.id
+  identity_73_15: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.area_sqm: eq 24
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_73_14", "address_73_14_1", "ev:create-room", null, {"houseId":"capture_73_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_73_15", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.value("$[\"name\"]", () => res.body?.name, () => "客厅", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

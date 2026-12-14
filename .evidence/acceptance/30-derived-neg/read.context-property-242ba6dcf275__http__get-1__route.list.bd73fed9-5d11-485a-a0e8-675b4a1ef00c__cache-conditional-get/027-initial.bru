@@ -1,0 +1,33 @@
+meta {
+  name: read.context-property-242ba6dcf275__http__get-1__route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get#check#initial
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{host}}/houses/{{capture_99_2_1}}/rooms
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_17}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

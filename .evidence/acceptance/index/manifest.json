@@ -11,10 +11,20 @@
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
   },
+  "activatedByStories": [
+    "design-bidding",
+    "house-lifecycle",
+    "read.context-design-bidding-6bfc27a58807",
+    "read.context-design-bidding-7e3583888db4",
+    "read.context-property-242ba6dcf275",
+    "read.context-property-6bfc27a58807",
+    "read.context-renovation-7e3583888db4",
+    "renovation-delivery"
+  ],
   "model": {
     "id": "home-renovation",
     "name": "房屋装修招标与施工履约",
-    "digest": "sha256:1bcac7818881af1d97f7cd72a5b9f35220f44c19c78b931e13e61f564c3b8ae6",
+    "digest": "sha256:3c61a804a7469bd52ecb017ad5f543730c5dc0f155248af14cfe913da6f21ff1",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -43,9 +53,9 @@
   ],
   "tierCounts": {
     "smoke": 2,
-    "happy": 2,
+    "happy": 7,
     "rule_counterexample": 0,
-    "derived_negative": 87
+    "derived_negative": 93
   },
   "contract": {
     "readOnlyPaths": [
@@ -178,34 +188,61 @@
     "routes": [
       {
         "routeId": "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "activatedByStories": [
+          "read.context-property-6bfc27a58807"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/houses.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.context-property-6bfc27a58807",
+              "file": "10-happy-path/flow-001/005-get-1.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-read-house.bru 10-happy-path/flow-001/002-open-brief.bru 10-happy-path/flow-001/003-discover.bru 10-happy-path/flow-001/004-submit-plan.bru 10-happy-path/flow-001/005-get-1.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "727af65b-6e5e-4168-9cd0-51f1785a112e"
+        ],
         "outgoingLinks": [
-          "self"
+          "self",
+          "ev:create-house"
         ]
       },
       {
         "routeId": "route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "activatedByStories": [
+          "read.context-property-242ba6dcf275"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/houses--houseId--rooms.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/027-get-1.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru 10-happy-path/flow-004/017-update-room.bru 10-happy-path/flow-004/018-replace-room-discover.bru 10-happy-path/flow-004/019-replace-room.bru 10-happy-path/flow-004/020-verify-room.bru 10-happy-path/flow-004/021-add-temp-room-discover.bru 10-happy-path/flow-004/022-add-temp-room.bru 10-happy-path/flow-004/023-delete-room-discover.bru 10-happy-path/flow-004/024-delete-room.bru 10-happy-path/flow-004/025-verify-house.bru 10-happy-path/flow-004/026-verify-plan.bru 10-happy-path/flow-004/027-get-1.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "727af65b-6e5e-4168-9cd0-51f1785a112e"
+        ],
         "outgoingLinks": [
           "self"
         ]
       },
       {
         "routeId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "activatedByStories": [
+          "house-lifecycle",
+          "read.context-property-242ba6dcf275"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/houses--houseId--floor-plan.json#/get"
         },
@@ -213,23 +250,133 @@
           "reads": [
             {
               "flowId": "house-lifecycle",
-              "file": "00-smoke/flow-002/003-read-plan.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru --env test --bail)"
+              "file": "00-smoke/flow-002/005-read-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru --env test --bail)"
             },
             {
               "flowId": "house-lifecycle",
-              "file": "00-smoke/flow-002/015-verify-plan.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru 00-smoke/flow-002/007-restore-plan.bru 00-smoke/flow-002/008-add-room.bru 00-smoke/flow-002/009-update-room.bru 00-smoke/flow-002/010-replace-room.bru 00-smoke/flow-002/011-verify-room.bru 00-smoke/flow-002/012-add-temp-room.bru 00-smoke/flow-002/013-delete-room.bru 00-smoke/flow-002/014-verify-house.bru 00-smoke/flow-002/015-verify-plan.bru --env test --bail)"
+              "file": "00-smoke/flow-002/006-update-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/008-replace-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/010-delete-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/026-verify-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru 00-smoke/flow-002/017-update-room.bru 00-smoke/flow-002/018-replace-room-discover.bru 00-smoke/flow-002/019-replace-room.bru 00-smoke/flow-002/020-verify-room.bru 00-smoke/flow-002/021-add-temp-room-discover.bru 00-smoke/flow-002/022-add-temp-room.bru 00-smoke/flow-002/023-delete-room-discover.bru 00-smoke/flow-002/024-delete-room.bru 00-smoke/flow-002/025-verify-house.bru 00-smoke/flow-002/026-verify-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/005-read-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/006-update-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/008-replace-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/010-delete-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/026-verify-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru 10-happy-path/flow-004/017-update-room.bru 10-happy-path/flow-004/018-replace-room-discover.bru 10-happy-path/flow-004/019-replace-room.bru 10-happy-path/flow-004/020-verify-room.bru 10-happy-path/flow-004/021-add-temp-room-discover.bru 10-happy-path/flow-004/022-add-temp-room.bru 10-happy-path/flow-004/023-delete-room-discover.bru 10-happy-path/flow-004/024-delete-room.bru 10-happy-path/flow-004/025-verify-house.bru 10-happy-path/flow-004/026-verify-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/028-get-2.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru 10-happy-path/flow-004/017-update-room.bru 10-happy-path/flow-004/018-replace-room-discover.bru 10-happy-path/flow-004/019-replace-room.bru 10-happy-path/flow-004/020-verify-room.bru 10-happy-path/flow-004/021-add-temp-room-discover.bru 10-happy-path/flow-004/022-add-temp-room.bru 10-happy-path/flow-004/023-delete-room-discover.bru 10-happy-path/flow-004/024-delete-room.bru 10-happy-path/flow-004/025-verify-house.bru 10-happy-path/flow-004/026-verify-plan.bru 10-happy-path/flow-004/027-get-1.bru 10-happy-path/flow-004/028-get-2.bru --env test --bail)"
             },
             {
               "flowId": "house-renovation",
-              "file": "10-happy-path/flow-002/003-read-plan.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru --env test --bail)"
+              "file": "10-happy-path/flow-005/005-read-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru --env test --bail)"
             },
             {
               "flowId": "house-renovation",
-              "file": "10-happy-path/flow-002/015-verify-plan.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru 10-happy-path/flow-002/004-update-plan.bru 10-happy-path/flow-002/005-replace-plan.bru 10-happy-path/flow-002/006-delete-plan.bru 10-happy-path/flow-002/007-restore-plan.bru 10-happy-path/flow-002/008-add-room.bru 10-happy-path/flow-002/009-update-room.bru 10-happy-path/flow-002/010-replace-room.bru 10-happy-path/flow-002/011-verify-room.bru 10-happy-path/flow-002/012-add-temp-room.bru 10-happy-path/flow-002/013-delete-room.bru 10-happy-path/flow-002/014-verify-house.bru 10-happy-path/flow-002/015-verify-plan.bru --env test --bail)"
+              "file": "10-happy-path/flow-005/006-update-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/008-replace-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/010-delete-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/026-verify-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru 10-happy-path/flow-005/015-add-room.bru 10-happy-path/flow-005/016-update-room-discover.bru 10-happy-path/flow-005/017-update-room.bru 10-happy-path/flow-005/018-replace-room-discover.bru 10-happy-path/flow-005/019-replace-room.bru 10-happy-path/flow-005/020-verify-room.bru 10-happy-path/flow-005/021-add-temp-room-discover.bru 10-happy-path/flow-005/022-add-temp-room.bru 10-happy-path/flow-005/023-delete-room-discover.bru 10-happy-path/flow-005/024-delete-room.bru 10-happy-path/flow-005/025-verify-house.bru 10-happy-path/flow-005/026-verify-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/005-read-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/006-update-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/008-replace-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/010-delete-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/026-verify-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru 10-happy-path/flow-006/015-add-room.bru 10-happy-path/flow-006/016-update-room-discover.bru 10-happy-path/flow-006/017-update-room.bru 10-happy-path/flow-006/018-replace-room-discover.bru 10-happy-path/flow-006/019-replace-room.bru 10-happy-path/flow-006/020-verify-room.bru 10-happy-path/flow-006/021-add-temp-room-discover.bru 10-happy-path/flow-006/022-add-temp-room.bru 10-happy-path/flow-006/023-delete-room-discover.bru 10-happy-path/flow-006/024-delete-room.bru 10-happy-path/flow-006/025-verify-house.bru 10-happy-path/flow-006/026-verify-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/005-read-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/006-update-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/008-replace-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/010-delete-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/026-verify-plan.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru 10-happy-path/flow-007/017-update-room.bru 10-happy-path/flow-007/018-replace-room-discover.bru 10-happy-path/flow-007/019-replace-room.bru 10-happy-path/flow-007/020-verify-room.bru 10-happy-path/flow-007/021-add-temp-room-discover.bru 10-happy-path/flow-007/022-add-temp-room.bru 10-happy-path/flow-007/023-delete-room-discover.bru 10-happy-path/flow-007/024-delete-room.bru 10-happy-path/flow-007/025-verify-house.bru 10-happy-path/flow-007/026-verify-plan.bru --env test --bail)"
             }
           ],
           "checks": [
@@ -241,7 +388,7 @@
               "key": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
               "sourceFlowId": "house-lifecycle",
               "sourceStepRef": "house-lifecycle#read-plan",
-              "stepCount": 3,
+              "stepCount": 5,
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__resource-missing --env test --bail)"
             },
             {
@@ -252,18 +399,29 @@
               "key": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
               "sourceFlowId": "house-lifecycle",
               "sourceStepRef": "house-lifecycle#read-plan",
-              "stepCount": 4,
+              "stepCount": 6,
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get --env test --bail)"
             }
           ]
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+          "727af65b-6e5e-4168-9cd0-51f1785a112e"
+        ],
         "outgoingLinks": [
-          "self"
+          "self",
+          "curies",
+          "ev:update-floor-plan",
+          "ev:replace-floor-plan",
+          "ev:delete-floor-plan"
         ]
       },
       {
         "routeId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "activatedByStories": [
+          "house-lifecycle",
+          "read.context-property-6bfc27a58807"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/houses--houseId.json#/get"
         },
@@ -276,23 +434,163 @@
             },
             {
               "flowId": "house-lifecycle",
-              "file": "00-smoke/flow-002/014-verify-house.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru 00-smoke/flow-002/007-restore-plan.bru 00-smoke/flow-002/008-add-room.bru 00-smoke/flow-002/009-update-room.bru 00-smoke/flow-002/010-replace-room.bru 00-smoke/flow-002/011-verify-room.bru 00-smoke/flow-002/012-add-temp-room.bru 00-smoke/flow-002/013-delete-room.bru 00-smoke/flow-002/014-verify-house.bru --env test --bail)"
+              "file": "00-smoke/flow-002/003-create-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru --env test --bail)"
             },
             {
-              "flowId": "renovation-delivery",
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/012-restore-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/014-add-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/021-add-temp-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru 00-smoke/flow-002/017-update-room.bru 00-smoke/flow-002/018-replace-room-discover.bru 00-smoke/flow-002/019-replace-room.bru 00-smoke/flow-002/020-verify-room.bru 00-smoke/flow-002/021-add-temp-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/025-verify-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru 00-smoke/flow-002/017-update-room.bru 00-smoke/flow-002/018-replace-room-discover.bru 00-smoke/flow-002/019-replace-room.bru 00-smoke/flow-002/020-verify-room.bru 00-smoke/flow-002/021-add-temp-room-discover.bru 00-smoke/flow-002/022-add-temp-room.bru 00-smoke/flow-002/023-delete-room-discover.bru 00-smoke/flow-002/024-delete-room.bru 00-smoke/flow-002/025-verify-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-6bfc27a58807",
               "file": "10-happy-path/flow-001/001-read-house.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-read-house.bru --env test --bail)"
             },
             {
-              "flowId": "house-renovation",
-              "file": "10-happy-path/flow-002/014-verify-house.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru 10-happy-path/flow-002/004-update-plan.bru 10-happy-path/flow-002/005-replace-plan.bru 10-happy-path/flow-002/006-delete-plan.bru 10-happy-path/flow-002/007-restore-plan.bru 10-happy-path/flow-002/008-add-room.bru 10-happy-path/flow-002/009-update-room.bru 10-happy-path/flow-002/010-replace-room.bru 10-happy-path/flow-002/011-verify-room.bru 10-happy-path/flow-002/012-add-temp-room.bru 10-happy-path/flow-002/013-delete-room.bru 10-happy-path/flow-002/014-verify-house.bru --env test --bail)"
+              "flowId": "read.context-property-6bfc27a58807",
+              "file": "10-happy-path/flow-001/006-get-2.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-read-house.bru 10-happy-path/flow-001/002-open-brief.bru 10-happy-path/flow-001/003-discover.bru 10-happy-path/flow-001/004-submit-plan.bru 10-happy-path/flow-001/005-get-1.bru 10-happy-path/flow-001/006-get-2.bru --env test --bail)"
+            },
+            {
+              "flowId": "renovation-delivery",
+              "file": "10-happy-path/flow-002/001-read-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-read-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-6bfc27a58807",
+              "file": "10-happy-path/flow-003/001-read-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-read-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/003-create-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/012-restore-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/014-add-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/021-add-temp-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru 10-happy-path/flow-004/017-update-room.bru 10-happy-path/flow-004/018-replace-room-discover.bru 10-happy-path/flow-004/019-replace-room.bru 10-happy-path/flow-004/020-verify-room.bru 10-happy-path/flow-004/021-add-temp-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/025-verify-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru 10-happy-path/flow-004/017-update-room.bru 10-happy-path/flow-004/018-replace-room-discover.bru 10-happy-path/flow-004/019-replace-room.bru 10-happy-path/flow-004/020-verify-room.bru 10-happy-path/flow-004/021-add-temp-room-discover.bru 10-happy-path/flow-004/022-add-temp-room.bru 10-happy-path/flow-004/023-delete-room-discover.bru 10-happy-path/flow-004/024-delete-room.bru 10-happy-path/flow-004/025-verify-house.bru --env test --bail)"
             },
             {
               "flowId": "house-renovation",
-              "file": "10-happy-path/flow-002/016-read-house.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru 10-happy-path/flow-002/004-update-plan.bru 10-happy-path/flow-002/005-replace-plan.bru 10-happy-path/flow-002/006-delete-plan.bru 10-happy-path/flow-002/007-restore-plan.bru 10-happy-path/flow-002/008-add-room.bru 10-happy-path/flow-002/009-update-room.bru 10-happy-path/flow-002/010-replace-room.bru 10-happy-path/flow-002/011-verify-room.bru 10-happy-path/flow-002/012-add-temp-room.bru 10-happy-path/flow-002/013-delete-room.bru 10-happy-path/flow-002/014-verify-house.bru 10-happy-path/flow-002/015-verify-plan.bru 10-happy-path/flow-002/016-read-house.bru --env test --bail)"
+              "file": "10-happy-path/flow-005/003-create-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/012-restore-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/014-add-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/021-add-temp-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru 10-happy-path/flow-005/015-add-room.bru 10-happy-path/flow-005/016-update-room-discover.bru 10-happy-path/flow-005/017-update-room.bru 10-happy-path/flow-005/018-replace-room-discover.bru 10-happy-path/flow-005/019-replace-room.bru 10-happy-path/flow-005/020-verify-room.bru 10-happy-path/flow-005/021-add-temp-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/025-verify-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru 10-happy-path/flow-005/015-add-room.bru 10-happy-path/flow-005/016-update-room-discover.bru 10-happy-path/flow-005/017-update-room.bru 10-happy-path/flow-005/018-replace-room-discover.bru 10-happy-path/flow-005/019-replace-room.bru 10-happy-path/flow-005/020-verify-room.bru 10-happy-path/flow-005/021-add-temp-room-discover.bru 10-happy-path/flow-005/022-add-temp-room.bru 10-happy-path/flow-005/023-delete-room-discover.bru 10-happy-path/flow-005/024-delete-room.bru 10-happy-path/flow-005/025-verify-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/027-read-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru 10-happy-path/flow-005/015-add-room.bru 10-happy-path/flow-005/016-update-room-discover.bru 10-happy-path/flow-005/017-update-room.bru 10-happy-path/flow-005/018-replace-room-discover.bru 10-happy-path/flow-005/019-replace-room.bru 10-happy-path/flow-005/020-verify-room.bru 10-happy-path/flow-005/021-add-temp-room-discover.bru 10-happy-path/flow-005/022-add-temp-room.bru 10-happy-path/flow-005/023-delete-room-discover.bru 10-happy-path/flow-005/024-delete-room.bru 10-happy-path/flow-005/025-verify-house.bru 10-happy-path/flow-005/026-verify-plan.bru 10-happy-path/flow-005/027-read-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/003-create-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/012-restore-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/014-add-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/021-add-temp-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru 10-happy-path/flow-006/015-add-room.bru 10-happy-path/flow-006/016-update-room-discover.bru 10-happy-path/flow-006/017-update-room.bru 10-happy-path/flow-006/018-replace-room-discover.bru 10-happy-path/flow-006/019-replace-room.bru 10-happy-path/flow-006/020-verify-room.bru 10-happy-path/flow-006/021-add-temp-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/025-verify-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru 10-happy-path/flow-006/015-add-room.bru 10-happy-path/flow-006/016-update-room-discover.bru 10-happy-path/flow-006/017-update-room.bru 10-happy-path/flow-006/018-replace-room-discover.bru 10-happy-path/flow-006/019-replace-room.bru 10-happy-path/flow-006/020-verify-room.bru 10-happy-path/flow-006/021-add-temp-room-discover.bru 10-happy-path/flow-006/022-add-temp-room.bru 10-happy-path/flow-006/023-delete-room-discover.bru 10-happy-path/flow-006/024-delete-room.bru 10-happy-path/flow-006/025-verify-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/027-read-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru 10-happy-path/flow-006/015-add-room.bru 10-happy-path/flow-006/016-update-room-discover.bru 10-happy-path/flow-006/017-update-room.bru 10-happy-path/flow-006/018-replace-room-discover.bru 10-happy-path/flow-006/019-replace-room.bru 10-happy-path/flow-006/020-verify-room.bru 10-happy-path/flow-006/021-add-temp-room-discover.bru 10-happy-path/flow-006/022-add-temp-room.bru 10-happy-path/flow-006/023-delete-room-discover.bru 10-happy-path/flow-006/024-delete-room.bru 10-happy-path/flow-006/025-verify-house.bru 10-happy-path/flow-006/026-verify-plan.bru 10-happy-path/flow-006/027-read-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/003-create-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/012-restore-plan-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/014-add-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/021-add-temp-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru 10-happy-path/flow-007/017-update-room.bru 10-happy-path/flow-007/018-replace-room-discover.bru 10-happy-path/flow-007/019-replace-room.bru 10-happy-path/flow-007/020-verify-room.bru 10-happy-path/flow-007/021-add-temp-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/025-verify-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru 10-happy-path/flow-007/017-update-room.bru 10-happy-path/flow-007/018-replace-room-discover.bru 10-happy-path/flow-007/019-replace-room.bru 10-happy-path/flow-007/020-verify-room.bru 10-happy-path/flow-007/021-add-temp-room-discover.bru 10-happy-path/flow-007/022-add-temp-room.bru 10-happy-path/flow-007/023-delete-room-discover.bru 10-happy-path/flow-007/024-delete-room.bru 10-happy-path/flow-007/025-verify-house.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/027-read-house.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru 10-happy-path/flow-007/017-update-room.bru 10-happy-path/flow-007/018-replace-room-discover.bru 10-happy-path/flow-007/019-replace-room.bru 10-happy-path/flow-007/020-verify-room.bru 10-happy-path/flow-007/021-add-temp-room-discover.bru 10-happy-path/flow-007/022-add-temp-room.bru 10-happy-path/flow-007/023-delete-room-discover.bru 10-happy-path/flow-007/024-delete-room.bru 10-happy-path/flow-007/025-verify-house.bru 10-happy-path/flow-007/026-verify-plan.bru 10-happy-path/flow-007/027-read-house.bru --env test --bail)"
             }
           ],
           "checks": [
@@ -331,9 +629,15 @@
             }
           ]
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+          "727af65b-6e5e-4168-9cd0-51f1785a112e"
+        ],
         "outgoingLinks": [
           "self",
+          "curies",
+          "ev:create-floor-plan",
+          "ev:create-room",
           "collection",
           "ev:child-design-briefs",
           "ev:child-floor-plan",
@@ -343,6 +647,9 @@
       },
       {
         "routeId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "activatedByStories": [
+          "house-lifecycle"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/houses--houseId--rooms--roomId.json#/get"
         },
@@ -350,13 +657,103 @@
           "reads": [
             {
               "flowId": "house-lifecycle",
-              "file": "00-smoke/flow-002/011-verify-room.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house.bru 00-smoke/flow-002/002-create-plan.bru 00-smoke/flow-002/003-read-plan.bru 00-smoke/flow-002/004-update-plan.bru 00-smoke/flow-002/005-replace-plan.bru 00-smoke/flow-002/006-delete-plan.bru 00-smoke/flow-002/007-restore-plan.bru 00-smoke/flow-002/008-add-room.bru 00-smoke/flow-002/009-update-room.bru 00-smoke/flow-002/010-replace-room.bru 00-smoke/flow-002/011-verify-room.bru --env test --bail)"
+              "file": "00-smoke/flow-002/016-update-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/018-replace-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru 00-smoke/flow-002/017-update-room.bru 00-smoke/flow-002/018-replace-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/020-verify-room.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru 00-smoke/flow-002/017-update-room.bru 00-smoke/flow-002/018-replace-room-discover.bru 00-smoke/flow-002/019-replace-room.bru 00-smoke/flow-002/020-verify-room.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-lifecycle",
+              "file": "00-smoke/flow-002/023-delete-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-house-discover.bru 00-smoke/flow-002/002-register-house.bru 00-smoke/flow-002/003-create-plan-discover.bru 00-smoke/flow-002/004-create-plan.bru 00-smoke/flow-002/005-read-plan.bru 00-smoke/flow-002/006-update-plan-discover.bru 00-smoke/flow-002/007-update-plan.bru 00-smoke/flow-002/008-replace-plan-discover.bru 00-smoke/flow-002/009-replace-plan.bru 00-smoke/flow-002/010-delete-plan-discover.bru 00-smoke/flow-002/011-delete-plan.bru 00-smoke/flow-002/012-restore-plan-discover.bru 00-smoke/flow-002/013-restore-plan.bru 00-smoke/flow-002/014-add-room-discover.bru 00-smoke/flow-002/015-add-room.bru 00-smoke/flow-002/016-update-room-discover.bru 00-smoke/flow-002/017-update-room.bru 00-smoke/flow-002/018-replace-room-discover.bru 00-smoke/flow-002/019-replace-room.bru 00-smoke/flow-002/020-verify-room.bru 00-smoke/flow-002/021-add-temp-room-discover.bru 00-smoke/flow-002/022-add-temp-room.bru 00-smoke/flow-002/023-delete-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/016-update-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/018-replace-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru 10-happy-path/flow-004/017-update-room.bru 10-happy-path/flow-004/018-replace-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/020-verify-room.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru 10-happy-path/flow-004/017-update-room.bru 10-happy-path/flow-004/018-replace-room-discover.bru 10-happy-path/flow-004/019-replace-room.bru 10-happy-path/flow-004/020-verify-room.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-property-242ba6dcf275",
+              "file": "10-happy-path/flow-004/023-delete-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-house-discover.bru 10-happy-path/flow-004/002-register-house.bru 10-happy-path/flow-004/003-create-plan-discover.bru 10-happy-path/flow-004/004-create-plan.bru 10-happy-path/flow-004/005-read-plan.bru 10-happy-path/flow-004/006-update-plan-discover.bru 10-happy-path/flow-004/007-update-plan.bru 10-happy-path/flow-004/008-replace-plan-discover.bru 10-happy-path/flow-004/009-replace-plan.bru 10-happy-path/flow-004/010-delete-plan-discover.bru 10-happy-path/flow-004/011-delete-plan.bru 10-happy-path/flow-004/012-restore-plan-discover.bru 10-happy-path/flow-004/013-restore-plan.bru 10-happy-path/flow-004/014-add-room-discover.bru 10-happy-path/flow-004/015-add-room.bru 10-happy-path/flow-004/016-update-room-discover.bru 10-happy-path/flow-004/017-update-room.bru 10-happy-path/flow-004/018-replace-room-discover.bru 10-happy-path/flow-004/019-replace-room.bru 10-happy-path/flow-004/020-verify-room.bru 10-happy-path/flow-004/021-add-temp-room-discover.bru 10-happy-path/flow-004/022-add-temp-room.bru 10-happy-path/flow-004/023-delete-room-discover.bru --env test --bail)"
             },
             {
               "flowId": "house-renovation",
-              "file": "10-happy-path/flow-002/011-verify-room.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-house.bru 10-happy-path/flow-002/002-create-plan.bru 10-happy-path/flow-002/003-read-plan.bru 10-happy-path/flow-002/004-update-plan.bru 10-happy-path/flow-002/005-replace-plan.bru 10-happy-path/flow-002/006-delete-plan.bru 10-happy-path/flow-002/007-restore-plan.bru 10-happy-path/flow-002/008-add-room.bru 10-happy-path/flow-002/009-update-room.bru 10-happy-path/flow-002/010-replace-room.bru 10-happy-path/flow-002/011-verify-room.bru --env test --bail)"
+              "file": "10-happy-path/flow-005/016-update-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru 10-happy-path/flow-005/015-add-room.bru 10-happy-path/flow-005/016-update-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/018-replace-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru 10-happy-path/flow-005/015-add-room.bru 10-happy-path/flow-005/016-update-room-discover.bru 10-happy-path/flow-005/017-update-room.bru 10-happy-path/flow-005/018-replace-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/020-verify-room.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru 10-happy-path/flow-005/015-add-room.bru 10-happy-path/flow-005/016-update-room-discover.bru 10-happy-path/flow-005/017-update-room.bru 10-happy-path/flow-005/018-replace-room-discover.bru 10-happy-path/flow-005/019-replace-room.bru 10-happy-path/flow-005/020-verify-room.bru --env test --bail)"
+            },
+            {
+              "flowId": "house-renovation",
+              "file": "10-happy-path/flow-005/023-delete-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-house-discover.bru 10-happy-path/flow-005/002-register-house.bru 10-happy-path/flow-005/003-create-plan-discover.bru 10-happy-path/flow-005/004-create-plan.bru 10-happy-path/flow-005/005-read-plan.bru 10-happy-path/flow-005/006-update-plan-discover.bru 10-happy-path/flow-005/007-update-plan.bru 10-happy-path/flow-005/008-replace-plan-discover.bru 10-happy-path/flow-005/009-replace-plan.bru 10-happy-path/flow-005/010-delete-plan-discover.bru 10-happy-path/flow-005/011-delete-plan.bru 10-happy-path/flow-005/012-restore-plan-discover.bru 10-happy-path/flow-005/013-restore-plan.bru 10-happy-path/flow-005/014-add-room-discover.bru 10-happy-path/flow-005/015-add-room.bru 10-happy-path/flow-005/016-update-room-discover.bru 10-happy-path/flow-005/017-update-room.bru 10-happy-path/flow-005/018-replace-room-discover.bru 10-happy-path/flow-005/019-replace-room.bru 10-happy-path/flow-005/020-verify-room.bru 10-happy-path/flow-005/021-add-temp-room-discover.bru 10-happy-path/flow-005/022-add-temp-room.bru 10-happy-path/flow-005/023-delete-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/016-update-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru 10-happy-path/flow-006/015-add-room.bru 10-happy-path/flow-006/016-update-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/018-replace-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru 10-happy-path/flow-006/015-add-room.bru 10-happy-path/flow-006/016-update-room-discover.bru 10-happy-path/flow-006/017-update-room.bru 10-happy-path/flow-006/018-replace-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/020-verify-room.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru 10-happy-path/flow-006/015-add-room.bru 10-happy-path/flow-006/016-update-room-discover.bru 10-happy-path/flow-006/017-update-room.bru 10-happy-path/flow-006/018-replace-room-discover.bru 10-happy-path/flow-006/019-replace-room.bru 10-happy-path/flow-006/020-verify-room.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-design-bidding-7e3583888db4",
+              "file": "10-happy-path/flow-006/023-delete-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-house-discover.bru 10-happy-path/flow-006/002-register-house.bru 10-happy-path/flow-006/003-create-plan-discover.bru 10-happy-path/flow-006/004-create-plan.bru 10-happy-path/flow-006/005-read-plan.bru 10-happy-path/flow-006/006-update-plan-discover.bru 10-happy-path/flow-006/007-update-plan.bru 10-happy-path/flow-006/008-replace-plan-discover.bru 10-happy-path/flow-006/009-replace-plan.bru 10-happy-path/flow-006/010-delete-plan-discover.bru 10-happy-path/flow-006/011-delete-plan.bru 10-happy-path/flow-006/012-restore-plan-discover.bru 10-happy-path/flow-006/013-restore-plan.bru 10-happy-path/flow-006/014-add-room-discover.bru 10-happy-path/flow-006/015-add-room.bru 10-happy-path/flow-006/016-update-room-discover.bru 10-happy-path/flow-006/017-update-room.bru 10-happy-path/flow-006/018-replace-room-discover.bru 10-happy-path/flow-006/019-replace-room.bru 10-happy-path/flow-006/020-verify-room.bru 10-happy-path/flow-006/021-add-temp-room-discover.bru 10-happy-path/flow-006/022-add-temp-room.bru 10-happy-path/flow-006/023-delete-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/016-update-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/018-replace-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru 10-happy-path/flow-007/017-update-room.bru 10-happy-path/flow-007/018-replace-room-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/020-verify-room.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru 10-happy-path/flow-007/017-update-room.bru 10-happy-path/flow-007/018-replace-room-discover.bru 10-happy-path/flow-007/019-replace-room.bru 10-happy-path/flow-007/020-verify-room.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-renovation-7e3583888db4",
+              "file": "10-happy-path/flow-007/023-delete-room-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-house-discover.bru 10-happy-path/flow-007/002-register-house.bru 10-happy-path/flow-007/003-create-plan-discover.bru 10-happy-path/flow-007/004-create-plan.bru 10-happy-path/flow-007/005-read-plan.bru 10-happy-path/flow-007/006-update-plan-discover.bru 10-happy-path/flow-007/007-update-plan.bru 10-happy-path/flow-007/008-replace-plan-discover.bru 10-happy-path/flow-007/009-replace-plan.bru 10-happy-path/flow-007/010-delete-plan-discover.bru 10-happy-path/flow-007/011-delete-plan.bru 10-happy-path/flow-007/012-restore-plan-discover.bru 10-happy-path/flow-007/013-restore-plan.bru 10-happy-path/flow-007/014-add-room-discover.bru 10-happy-path/flow-007/015-add-room.bru 10-happy-path/flow-007/016-update-room-discover.bru 10-happy-path/flow-007/017-update-room.bru 10-happy-path/flow-007/018-replace-room-discover.bru 10-happy-path/flow-007/019-replace-room.bru 10-happy-path/flow-007/020-verify-room.bru 10-happy-path/flow-007/021-add-temp-room-discover.bru 10-happy-path/flow-007/022-add-temp-room.bru 10-happy-path/flow-007/023-delete-room-discover.bru --env test --bail)"
             }
           ],
           "checks": [
@@ -368,7 +765,7 @@
               "key": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
               "sourceFlowId": "house-lifecycle",
               "sourceStepRef": "house-lifecycle#verify-room",
-              "stepCount": 11,
+              "stepCount": 20,
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__resource-missing --env test --bail)"
             },
             {
@@ -379,7 +776,7 @@
               "key": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
               "sourceFlowId": "house-lifecycle",
               "sourceStepRef": "house-lifecycle#verify-room",
-              "stepCount": 11,
+              "stepCount": 20,
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__method-notAllowed --env test --bail)"
             },
             {
@@ -390,14 +787,18 @@
               "key": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
               "sourceFlowId": "house-lifecycle",
               "sourceStepRef": "house-lifecycle#verify-room",
-              "stepCount": 12,
+              "stepCount": 21,
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get --env test --bail)"
             }
           ]
         },
         "allowedRoles": [],
         "outgoingLinks": [
-          "self"
+          "self",
+          "curies",
+          "ev:update-room",
+          "ev:replace-room",
+          "ev:delete-room"
         ]
       }
     ],
@@ -415,14 +816,21 @@
         "instanceId": "house-wutong-18",
         "flowIds": [
           "design-bidding",
+          "read.context-property-6bfc27a58807",
           "renovation-delivery",
-          "house-renovation"
+          "read.context-design-bidding-6bfc27a58807",
+          "house-renovation",
+          "read.context-design-bidding-7e3583888db4",
+          "read.context-renovation-7e3583888db4"
         ]
       }
     ]
   },
   "slices": [
     {
+      "activatedByStories": [
+        "renovation-delivery"
+      ],
       "sliceKey": "confirmConfirmationConstructionAcceptance",
       "routeId": "route.confirm.b2429828-0481-4238-9a5d-c1cbee91d944",
       "method": "POST",
@@ -430,14 +838,18 @@
       "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
       "tier": "happy",
       "dependsOn": [
+        "readRequestConstructionDelivery",
         "requestRequestConstructionDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b8f7aa221ad741c12d39859ac49503fff56a0e2ad0cac1aab3ad64f58cc37f7e",
+      "digest": "sha256:570a717d8fa790017ee96cedf595c6edbc97d852e29098343afd291bd610540a",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationConstructionAcceptance.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "createThingFloorPlan",
       "routeId": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
       "method": "POST",
@@ -445,14 +857,18 @@
       "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
       "tier": "smoke",
       "dependsOn": [
-        "createThingHouse"
+        "createThingHouse",
+        "readThingHouse"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c323b40a92163daeae37e4a2b077fd5b9ab7e21bc81a076447b57098ca814cb4",
+      "digest": "sha256:c68c5c82b6427df16b74449b20c3dbef8b340a22db4f5e9f58bd90ee58877f89",
       "file": ".evidence/acceptance/index/slices/createThingFloorPlan.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "createThingHouse",
       "routeId": "route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259",
       "method": "POST",
@@ -461,11 +877,14 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a468447c0128b5498305b67519963e1aed8f798104f6572088323a23528e4032",
+      "digest": "sha256:35322dd945a1d9ab21584f8b0014227086c1830f683f1078ad8efd802f9c3f50",
       "file": ".evidence/acceptance/index/slices/createThingHouse.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "createThingRoom",
       "routeId": "route.create.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
       "method": "POST",
@@ -474,14 +893,18 @@
       "tier": "smoke",
       "dependsOn": [
         "createThingFloorPlan",
-        "createThingHouse"
+        "createThingHouse",
+        "readThingHouse"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d898c152bbf01fdd4799bd06ad6c382dce6fa327902371b14d21caf6b3783eb2",
+      "digest": "sha256:e8b91fdd165ddc7a3ea3904887ff573724169c1f49e79eaa142e9102b2a78ed1",
       "file": ".evidence/acceptance/index/slices/createThingRoom.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "deleteThingFloorPlan",
       "routeId": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
       "method": "DELETE",
@@ -490,14 +913,18 @@
       "tier": "smoke",
       "dependsOn": [
         "createThingFloorPlan",
+        "readThingFloorPlan",
         "replaceThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9422c1f5ceb85fdfab0f5aebc011c07675946dd18063bdfb19ebe10d26e1e46b",
+      "digest": "sha256:23b8d0e75a88ddcc92fd8e5a672daf445e40b4262efa9b65c24d45a4a0c30606",
       "file": ".evidence/acceptance/index/slices/deleteThingFloorPlan.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "deleteThingRoom",
       "routeId": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
       "method": "DELETE",
@@ -505,13 +932,66 @@
       "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
       "tier": "smoke",
       "dependsOn": [
-        "createThingRoom"
+        "createThingRoom",
+        "readThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:26c24d8230d2ec9d61fbafd5b067d02b1bbaef882beab7cda4f312a5717a184f",
+      "digest": "sha256:2342be55ce3c2ab6f62c36b0ffc900f3f78d4927c89aa42f4145e7e33610718a",
       "file": ".evidence/acceptance/index/slices/deleteThingRoom.json"
     },
     {
+      "activatedByStories": [
+        "read.context-design-bidding-6bfc27a58807"
+      ],
+      "sliceKey": "list-from-thing.houseRfpDesignBrief",
+      "routeId": "route.list-from-e7f04c45-be4b-419a-b5a8-cbdae9807259.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "method": "GET",
+      "path": "/houses/{houseId}/design-briefs",
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpDesignBrief"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:c4d047acd35bda2a72aac07d66675a73398a01be681ac4eb2a4a21e11a59ce40",
+      "file": ".evidence/acceptance/index/slices/list-from-thing.houseRfpDesignBrief.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-property-6bfc27a58807"
+      ],
+      "sliceKey": "listThingHouse",
+      "routeId": "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "method": "GET",
+      "path": "/houses",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:26fc0f33c8017488de96ced7ecf493e5342e627f6386f9230e6715d0281676a0",
+      "file": ".evidence/acceptance/index/slices/listThingHouse.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-property-242ba6dcf275"
+      ],
+      "sliceKey": "listThingRoom",
+      "routeId": "route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "method": "GET",
+      "path": "/houses/{houseId}/rooms",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "happy",
+      "dependsOn": [
+        "createThingHouse"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:52fcf5d8a3d985d8d98e7edd16372173bd22f1ee73d1cd48bd2212a0883df3ee",
+      "file": ".evidence/acceptance/index/slices/listThingRoom.json"
+    },
+    {
+      "activatedByStories": [
+        "design-bidding"
+      ],
       "sliceKey": "openRfpDesignBrief",
       "routeId": "route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
       "method": "POST",
@@ -522,10 +1002,13 @@
         "deleteThingRoom"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:4892b9f9ad53c3f8699e75cabf1c4e11aefc7cdca98dafc9abf41c46c27a1b10",
+      "digest": "sha256:43f42ff1a4795a7d2e7f708bce7168cd8db1638d50084ee5d2c7cf92b697b5f3",
       "file": ".evidence/acceptance/index/slices/openRfpDesignBrief.json"
     },
     {
+      "activatedByStories": [
+        "design-bidding"
+      ],
       "sliceKey": "proposeProposalDesignPlan",
       "routeId": "route.propose.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
       "method": "POST",
@@ -533,14 +1016,223 @@
       "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
       "tier": "smoke",
       "dependsOn": [
-        "openRfpDesignBrief"
+        "openRfpDesignBrief",
+        "readRfpDesignBrief"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8d6f4891f9c337739b0db1394ef383fd58fa865bbd3e68d6aa5de1e16b56fc01",
+      "digest": "sha256:d2a0868ed2d6ea32fc87d75afa8abf983f56993486ea871cf20cc7765435b441",
       "file": ".evidence/acceptance/index/slices/proposeProposalDesignPlan.json"
     },
     {
+      "activatedByStories": [
+        "read.context-renovation-7e3583888db4"
+      ],
+      "sliceKey": "read-from-contract.renovation-contractRequestConstructionDelivery",
+      "routeId": "route.read-from-f7f04439-9ec6-4a95-8120-56f15a759515.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "method": "GET",
+      "path": "/renovation-contracts/{contractId}/construction-delivery",
+      "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "tier": "happy",
+      "dependsOn": [
+        "sign-from-proposal.design-planContractRenovationContract"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ecda3295bd2cf10df6c23cd1f5bf18356d97eb2da587ebd300cf42f2b484abc3",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.renovation-contractRequestConstructionDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-design-bidding-7e3583888db4"
+      ],
+      "sliceKey": "read-from-proposal.design-planContractRenovationContract",
+      "routeId": "route.read-from-57a1d9bf-668b-42c6-8b6f-38fc54a739dc.f7f04439-9ec6-4a95-8120-56f15a759515",
+      "method": "GET",
+      "path": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpDesignBrief"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:4e4b4b056af6180dbe869f3c9ef94e618170e7c31c9c05619a04ec34345f5eed",
+      "file": ".evidence/acceptance/index/slices/read-from-proposal.design-planContractRenovationContract.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-renovation-7e3583888db4"
+      ],
+      "sliceKey": "read-from-request.construction-deliveryConfirmationConstructionAcceptance",
+      "routeId": "route.read-from-ab7512b0-c848-4692-a1e1-c080dde5daa8.b2429828-0481-4238-9a5d-c1cbee91d944",
+      "method": "GET",
+      "path": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+      "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "tier": "happy",
+      "dependsOn": [
+        "sign-from-proposal.design-planContractRenovationContract"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:730df8aa0ba16b2bb4543e735f1a3474e0c93bafc4efdf301a838e5d90aa4c46",
+      "file": ".evidence/acceptance/index/slices/read-from-request.construction-deliveryConfirmationConstructionAcceptance.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-design-bidding-6bfc27a58807"
+      ],
+      "sliceKey": "read-from-rfp.design-briefProposalDesignPlan",
+      "routeId": "route.read-from-31794ba9-f806-4d62-a5c6-cb542fdccc3b.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "method": "GET",
+      "path": "/design-briefs/{briefId}/design-plan",
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpDesignBrief",
+        "proposeProposalDesignPlan"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:afb98bbc477cfa743bb550c63276e0df27d76a7253b216645a1d50927907c21f",
+      "file": ".evidence/acceptance/index/slices/read-from-rfp.design-briefProposalDesignPlan.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-renovation-7e3583888db4"
+      ],
+      "sliceKey": "readConfirmationConstructionAcceptance",
+      "routeId": "route.read.b2429828-0481-4238-9a5d-c1cbee91d944",
+      "method": "GET",
+      "path": "/construction-acceptances/{constructionAcceptanceId}",
+      "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationConstructionAcceptance"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:c458ba8bb07af61376f904d598bd119a6a8117bcd054a3f25fc4b34230b4546c",
+      "file": ".evidence/acceptance/index/slices/readConfirmationConstructionAcceptance.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-renovation-7e3583888db4"
+      ],
+      "sliceKey": "readContractRenovationContract",
+      "routeId": "route.read.f7f04439-9ec6-4a95-8120-56f15a759515",
+      "method": "GET",
+      "path": "/renovation-contracts/{contractId}",
+      "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "tier": "happy",
+      "dependsOn": [
+        "sign-from-proposal.design-planContractRenovationContract"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:0d813c05f9c09decbec104265d89bcd407bc53e10f65083a83b7a074d5f061f0",
+      "file": ".evidence/acceptance/index/slices/readContractRenovationContract.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-design-bidding-6bfc27a58807"
+      ],
+      "sliceKey": "readProposalDesignPlan",
+      "routeId": "route.read.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "method": "GET",
+      "path": "/design-plans/{designPlanId}",
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalDesignPlan"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a9d180560a95e8287cfdec566976d6494fbf3c31c552f937752a57b06258c660",
+      "file": ".evidence/acceptance/index/slices/readProposalDesignPlan.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-renovation-7e3583888db4"
+      ],
+      "sliceKey": "readRequestConstructionDelivery",
+      "routeId": "route.read.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "method": "GET",
+      "path": "/construction-deliveries/{constructionDeliveryId}",
+      "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestConstructionDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8636260c73aa6e6a9090a4ab85f94d5cded05deed6af8ca24b27398c1138e155",
+      "file": ".evidence/acceptance/index/slices/readRequestConstructionDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-design-bidding-6bfc27a58807"
+      ],
+      "sliceKey": "readRfpDesignBrief",
+      "routeId": "route.read.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "method": "GET",
+      "path": "/design-briefs/{briefId}",
+      "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpDesignBrief"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b82c64ff08eceba7107320dd682a8ad38600da554561c86842cb8c860d871e3b",
+      "file": ".evidence/acceptance/index/slices/readRfpDesignBrief.json"
+    },
+    {
+      "activatedByStories": [
+        "house-lifecycle",
+        "read.context-property-242ba6dcf275"
+      ],
+      "sliceKey": "readThingFloorPlan",
+      "routeId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+      "method": "GET",
+      "path": "/houses/{houseId}/floor-plan",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingFloorPlan"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:7a3b27bfe2fc47f4f0c00a8c0f5929e0e9fecc63cdd95825d05803a86670ab9c",
+      "file": ".evidence/acceptance/index/slices/readThingFloorPlan.json"
+    },
+    {
+      "activatedByStories": [
+        "house-lifecycle",
+        "read.context-property-6bfc27a58807"
+      ],
+      "sliceKey": "readThingHouse",
+      "routeId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "method": "GET",
+      "path": "/houses/{houseId}",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:98f9a51cb7df6831aa5bd849c9f25c3a2634a9f729434c10d3ff98a2bb6b5680",
+      "file": ".evidence/acceptance/index/slices/readThingHouse.json"
+    },
+    {
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
+      "sliceKey": "readThingRoom",
+      "routeId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+      "method": "GET",
+      "path": "/houses/{houseId}/rooms/{roomId}",
+      "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingRoom"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8b40ceae53bc97878177daf39b1fa8e41b763c7d2177e18007a1d3d4e316e681",
+      "file": ".evidence/acceptance/index/slices/readThingRoom.json"
+    },
+    {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "replaceThingFloorPlan",
       "routeId": "route.replace.82c207a6-49af-4574-9152-2f6a66ecd723",
       "method": "PUT",
@@ -549,14 +1241,18 @@
       "tier": "smoke",
       "dependsOn": [
         "createThingFloorPlan",
+        "readThingFloorPlan",
         "updateThingFloorPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ff63e24037667700f624077ec641f68bf24c32fb814a5ae7ae4ddf2fe7d3a7eb",
+      "digest": "sha256:73aaa4f48565c5c0db83d6b4f8d57688e4639b41198181a16f5682a7b5e10bf9",
       "file": ".evidence/acceptance/index/slices/replaceThingFloorPlan.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "replaceThingRoom",
       "routeId": "route.replace.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
       "method": "PUT",
@@ -565,13 +1261,17 @@
       "tier": "smoke",
       "dependsOn": [
         "createThingRoom",
+        "readThingRoom",
         "updateThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:29dc5c4cdad05fcbf79e775eb257b44c69dec9236f4b201514c9594b6ffd3789",
+      "digest": "sha256:99127e951e08e002c24d39e0bb5695f7b08e96af5a4732af22ace078ab5c7fb3",
       "file": ".evidence/acceptance/index/slices/replaceThingRoom.json"
     },
     {
+      "activatedByStories": [
+        "renovation-delivery"
+      ],
       "sliceKey": "requestRequestConstructionDelivery",
       "routeId": "route.request.ab7512b0-c848-4692-a1e1-c080dde5daa8",
       "method": "POST",
@@ -579,13 +1279,17 @@
       "contextRef": "4bcbf233-68a2-4c77-be14-558ea3cc48eb",
       "tier": "happy",
       "dependsOn": [
+        "readContractRenovationContract",
         "sign-from-proposal.design-planContractRenovationContract"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:69d7b99aa8740d09e2de855c70d84d53114a41c2c60663716e2efe2189ce0f02",
+      "digest": "sha256:9b78e21aa07cc6f087ae18cd7a403ec5a2dba9aef2510183e10c138183fe17bc",
       "file": ".evidence/acceptance/index/slices/requestRequestConstructionDelivery.json"
     },
     {
+      "activatedByStories": [
+        "renovation-delivery"
+      ],
       "sliceKey": "sign-from-proposal.design-planContractRenovationContract",
       "routeId": "route.sign-from-57a1d9bf-668b-42c6-8b6f-38fc54a739dc.f7f04439-9ec6-4a95-8120-56f15a759515",
       "method": "POST",
@@ -593,14 +1297,18 @@
       "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
       "tier": "happy",
       "dependsOn": [
-        "proposeProposalDesignPlan"
+        "proposeProposalDesignPlan",
+        "readProposalDesignPlan"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:936c4d349c46c805ffbdb8ba0c13acd8f069d4dfccb0f2cc23a2773591a48d94",
+      "digest": "sha256:93e687ff5476e5f98544226b5484528e79c05685b9d10d444e78c396adc02ae7",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.design-planContractRenovationContract.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "updateThingFloorPlan",
       "routeId": "route.update.82c207a6-49af-4574-9152-2f6a66ecd723",
       "method": "PATCH",
@@ -608,14 +1316,18 @@
       "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
       "tier": "smoke",
       "dependsOn": [
-        "createThingFloorPlan"
+        "createThingFloorPlan",
+        "readThingFloorPlan"
       ],
-      "dependsOnDomainSeeds": true,
-      "digest": "sha256:97481a8dfdb44d1529e9bb2da606fb4e8bcc4752350bd46bdcb1e805e5bda784",
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:092312d5422e9929167f4cd235b1f175094e5829abd7a191b725d98425e4439d",
       "file": ".evidence/acceptance/index/slices/updateThingFloorPlan.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "house-lifecycle"
+      ],
       "sliceKey": "updateThingRoom",
       "routeId": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
       "method": "PATCH",
@@ -623,10 +1335,11 @@
       "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
       "tier": "smoke",
       "dependsOn": [
-        "createThingRoom"
+        "createThingRoom",
+        "readThingRoom"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:90e514f9974a7965d40cf3f68216f25d4759e626e9e4af9747aad22923c577dc",
+      "digest": "sha256:158cdc007e4a34fe1ba04482676509c2fb20323004b5a497056a2940ecfe17cf",
       "file": ".evidence/acceptance/index/slices/updateThingRoom.json"
     }
   ],

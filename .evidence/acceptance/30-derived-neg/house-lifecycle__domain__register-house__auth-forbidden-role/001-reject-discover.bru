@@ -1,0 +1,30 @@
+meta {
+  name: house-lifecycle__domain__register-house__auth-forbidden-role#reject-discover
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"required":["self"],"forbidden":["ev:create-house"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

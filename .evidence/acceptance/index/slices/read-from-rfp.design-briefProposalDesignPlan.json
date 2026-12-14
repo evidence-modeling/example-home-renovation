@@ -1,0 +1,111 @@
+{
+  "activatedByStories": [
+    "read.context-design-bidding-6bfc27a58807"
+  ],
+  "sliceKey": "read-from-rfp.design-briefProposalDesignPlan",
+  "tier": "happy",
+  "dependsOn": [
+    "openRfpDesignBrief",
+    "proposeProposalDesignPlan"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-design-bidding-6bfc27a58807",
+    "flowFolder": "10-happy-path/flow-003",
+    "stepSeq": 7,
+    "stepRef": "read.context-design-bidding-6bfc27a58807#get-3",
+    "bruFile": "10-happy-path/flow-003/007-get-3.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read-from-31794ba9-f806-4d62-a5c6-cb542fdccc3b.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "operation": ".evidence/delivery/release/paths/design-briefs--briefId--design-plan.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/proposal_design-plan.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.design-plan-deadline",
+        "file": ".evidence/model/rules/rule--design-plan-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": [
+        "vp.channel.af191b1d-6371-4e74-b6fd-0649dca435c8.4bcbf233-68a2-4c77-be14-558ea3cc48eb"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+    "contextRef": "af191b1d-6371-4e74-b6fd-0649dca435c8",
+    "purpose": "read",
+    "allowedRoles": [
+      "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+      "d212e3e5-c592-4240-a91d-c130f871fb8e"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "b67a3d59-be60-4ad2-9d4f-91697845bb3a",
+      "d212e3e5-c592-4240-a91d-c130f871fb8e"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:contracts",
+      "ev:rfp",
+      "ev:sign-renovation-contract"
+    ],
+    "targetSlices": [
+      "read-from-proposal.design-planContractRenovationContract",
+      "readProposalDesignPlan",
+      "readRfpDesignBrief",
+      "sign-from-proposal.design-planContractRenovationContract"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-003",
+    "prefixFiles": [
+      "10-happy-path/flow-003/001-read-house.bru",
+      "10-happy-path/flow-003/002-open-brief.bru",
+      "10-happy-path/flow-003/003-discover.bru",
+      "10-happy-path/flow-003/004-submit-plan.bru",
+      "10-happy-path/flow-003/005-get-1.bru",
+      "10-happy-path/flow-003/006-get-2.bru",
+      "10-happy-path/flow-003/007-get-3.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-read-house.bru 10-happy-path/flow-003/002-open-brief.bru 10-happy-path/flow-003/003-discover.bru 10-happy-path/flow-003/004-submit-plan.bru 10-happy-path/flow-003/005-get-1.bru 10-happy-path/flow-003/006-get-2.bru 10-happy-path/flow-003/007-get-3.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

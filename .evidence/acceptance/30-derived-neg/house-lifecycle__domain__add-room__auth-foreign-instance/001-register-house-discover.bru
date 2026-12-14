@@ -1,0 +1,35 @@
+meta {
+  name: house-lifecycle#register-house-discover
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_bd024c73489b70fa}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+vars:post-response {
+  address_59_1: req.getUrl()
+  address_59_1_1: res.body?._links?.["ev:create-house"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"required":["self","ev:create-house"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,131 @@
+{
+  "activatedByStories": [
+    "house-lifecycle",
+    "read.context-property-6bfc27a58807"
+  ],
+  "sliceKey": "readThingHouse",
+  "tier": "smoke",
+  "dependsOn": [],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "design-bidding",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 1,
+    "stepRef": "design-bidding#read-house",
+    "bruFile": "00-smoke/flow-001/001-read-house.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "operation": ".evidence/delivery/release/paths/houses--houseId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/thing_house.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+    "contextRef": "8e1bcf9a-9615-4d8a-9249-19c9a0f59777",
+    "purpose": "read",
+    "allowedRoles": [
+      "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "727af65b-6e5e-4168-9cd0-51f1785a112e"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "66a59747-0508-452c-b3e9-97a2b1ec4e4c",
+      "727af65b-6e5e-4168-9cd0-51f1785a112e"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:create-floor-plan",
+      "ev:create-room",
+      "collection",
+      "ev:child-design-briefs",
+      "ev:child-floor-plan",
+      "ev:child-rooms",
+      "ev:open-design-brief"
+    ],
+    "targetSlices": [
+      "createThingFloorPlan",
+      "createThingRoom",
+      "list-from-thing.houseRfpDesignBrief",
+      "listThingHouse",
+      "listThingRoom",
+      "openRfpDesignBrief",
+      "readThingFloorPlan"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-read-house.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-read-house.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing",
+        "folder": "30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing",
+        "origin": "derived",
+        "rule": "resource.missing",
+        "key": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "sourceFlowId": "design-bidding",
+        "sourceStepRef": "design-bidding#read-house",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing --env test --bail)"
+      },
+      {
+        "id": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+        "folder": "30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "sourceFlowId": "design-bidding",
+        "sourceStepRef": "design-bidding#read-house",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "read.context-property-6bfc27a58807__http__get-2__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-property-6bfc27a58807__http__get-2__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "sourceFlowId": "read.context-property-6bfc27a58807",
+        "sourceStepRef": "read.context-property-6bfc27a58807#get-2",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-property-6bfc27a58807__http__get-2__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get --env test --bail)"
+      }
+    ]
+  }
+}

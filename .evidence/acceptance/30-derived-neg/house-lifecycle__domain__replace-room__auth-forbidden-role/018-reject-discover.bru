@@ -1,0 +1,34 @@
+meta {
+  name: house-lifecycle__domain__replace-room__auth-forbidden-role#reject-discover
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{host}}/houses/{{capture_70_2_1}}/rooms/{{capture_70_15_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_bd024c73489b70fa}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_70_18", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self","curies"],"forbidden":["ev:replace-room"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

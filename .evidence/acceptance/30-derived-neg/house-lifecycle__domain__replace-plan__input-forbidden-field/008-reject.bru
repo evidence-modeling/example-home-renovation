@@ -1,0 +1,40 @@
+meta {
+  name: house-lifecycle__domain__replace-plan__input-forbidden-field#reject
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{host}}/houses/{{capture_45_2_1}}/floor-plan
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_45_7}}
+  Authorization: Bearer {{auth_primary_a8c1ee22bafbc426}}
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {
+    "drawing_code": "forbidden",
+    "layout": "两室一厅带玄关"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
