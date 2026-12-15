@@ -15,8 +15,6 @@
       "basedOn": ["design-bidding#submit-plan"],
       "values": {
         "id": "home-renovation-sign",
-        "signed_at": "2026-08-10T12:00:00Z",
-        "house_id": "house-wutong-18",
         "scope": "按中选方案改造玄关并保留卧室布局"
       },
       "narration": "招标业主接受中选设计方案，签署指定房产的施工合同。",
@@ -32,8 +30,6 @@
       "basedOn": ["sign"],
       "values": {
         "id": "home-renovation-request-delivery",
-        "started_at": "2026-08-24T10:00:00Z",
-        "expired_at": "2026-08-26T10:00:00Z",
         "checklist": "核对玄关柜尺寸与卧室通行宽度"
       },
       "narration": "施工方完成装修后提交交付申请，请委托方现场验收。",
@@ -49,7 +45,6 @@
       "basedOn": ["request-delivery"],
       "values": {
         "id": "home-renovation-accept-work",
-        "confirmed_at": "2026-08-24T15:00:00Z",
         "inspection_ref": "inspection-wt18-01"
       },
       "narration": "委托方核对玄关和卧室改造，出具竣工验收确认。",

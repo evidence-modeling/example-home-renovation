@@ -15,10 +15,7 @@
       "basedOn": ["read-house"],
       "values": {
         "id": "home-renovation-open-brief",
-        "requirements": "改善玄关收纳并保留两间卧室",
-        "house_id": "house-wutong-18",
-        "started_at": "2026-08-10T10:00:00Z",
-        "expired_at": "2026-08-13T10:00:00Z"
+        "requirements": "改善玄关收纳并保留两间卧室"
       },
       "narration": "招标业主从已登记的房产发出装修设计需求，邀请设计师出具方案。",
       "sequence": 1
@@ -33,9 +30,7 @@
       "basedOn": ["open-brief"],
       "values": {
         "id": "home-renovation-submit-plan",
-        "design": "保留两间卧室，沿玄关布置通顶收纳柜",
-        "started_at": "2026-08-10T11:00:00Z",
-        "expired_at": "2026-08-12T11:00:00Z"
+        "design": "保留两间卧室，沿玄关布置通顶收纳柜"
       },
       "narration": "设计师提交玄关收纳设计并保留两间卧室。",
       "sequence": 2
