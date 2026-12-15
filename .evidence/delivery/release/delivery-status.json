@@ -1,0 +1,43 @@
+{
+  "issues": [
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+      "message": "角色「招标业主」虽有权执行 /houses/{houseId}/design-briefs，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "31794ba9-f806-4d62-a5c6-cb542fdccc3b"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.57a1d9bf-668b-42c6-8b6f-38fc54a739dc",
+      "message": "角色「装修设计师」虽有权执行 /design-briefs/{briefId}/design-plan，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "57a1d9bf-668b-42c6-8b6f-38fc54a739dc"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.ab7512b0-c848-4692-a1e1-c080dde5daa8",
+      "message": "角色「装修施工方」虽有权执行 /renovation-contracts/{contractId}/construction-delivery，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "ab7512b0-c848-4692-a1e1-c080dde5daa8"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+      "message": "角色「房产登记员」虽有权执行 /houses，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-57a1d9bf-668b-42c6-8b6f-38fc54a739dc.f7f04439-9ec6-4a95-8120-56f15a759515",
+      "message": "角色「招标业主」虽有权执行 /design-briefs/{briefId}/design-plan/renovation-contracts，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "f7f04439-9ec6-4a95-8120-56f15a759515"
+    }
+  ],
+  "modelDigest": "sha256:32a3a33553323f95fbee66eec6fcbb783d1265eb63bfbbb0bb4b68128f550655",
+  "modelId": "home-renovation",
+  "pendingAssumptions": [],
+  "status": "synced"
+}
