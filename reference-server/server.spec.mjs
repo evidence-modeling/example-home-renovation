@@ -3,9 +3,7 @@ import { execFile } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { readAcceptanceSuite } from '../../../libs/evidence-acceptance/dist/index.js';
-import { runPlaywrightSuite } from '../../../libs/evidence-acceptance/dist/runner/playwright/runSuite.js';
-import { loadStubContracts } from '../../../libs/evidence-acceptance/dist/runner/stubs/loadStubContracts.js';
+import { stubFixture } from '../../../tools/examples/stub-fixture.mjs';
 import {
   createReferenceServer,
   profiles,
@@ -16,7 +14,7 @@ import {
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const workspacePath = 'examples/home-renovation';
 const workspace = fileURLToPath(new URL('../', import.meta.url));
-const suite = await readAcceptanceSuite(`${workspace}.evidence/acceptance`);
+const { suite, contract, run } = await stubFixture(workspace);
 const flow = suite.flows.find(({ id }) => id === 'house-renovation');
 const server = createReferenceServer();
 server.listen(0, '127.0.0.1');
@@ -109,7 +107,7 @@ try {
     ];
   });
   assert.equal(businessWriteChecks.length, 4);
-  const stubChecks = await runPlaywrightSuite(
+  const stubChecks = await run(
     {
       ...suite,
       flows: [
@@ -138,11 +136,7 @@ try {
       targetUrl: 'http://stub.evidence.invalid',
       scope: '@stub',
       stubMap: new Map(),
-      stubContract: await loadStubContracts(
-        workspace,
-        [property],
-        suite.modelId,
-      ),
+      stubContract: contract([property]),
       strictDrift: true,
       timeoutMs: suite.execution.acceptance.timeoutMs,
       concurrency: 1,
@@ -156,13 +150,9 @@ try {
   const external = [
     ...new Set(flow.steps.map(({ contextRef }) => contextRef)),
   ].filter((id) => id !== property);
-  const stubContract = await loadStubContracts(
-    workspace,
-    external,
-    suite.modelId,
-  );
+  const stubContract = contract(external);
   const journeys = [flow, { ...flow, id: `${flow.id}-repeat` }];
-  const journey = await runPlaywrightSuite(
+  const journey = await run(
     { ...suite, flows: journeys },
     {
       targetUrl: target,
