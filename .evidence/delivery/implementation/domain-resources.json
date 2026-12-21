@@ -1,6 +1,5 @@
 {
   "data": {
-    "bindingIndex": "bruno-tool-binding.json",
     "reads": [
       {
         "allowedRoles": [],
@@ -610,7 +609,7 @@
         "sliceKey": "cap-read-route-read-e7f04c45-be4b-419a-b5a8--b3e2f42091a3bdb4623c4ecc0f2bd5d9dc5e0f0461ad59891d2d57f8e380d227"
       }
     ],
-    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries. When isolation is manual, run one folder at a time.",
+    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries.",
     "seeds": [
       {
         "captures": {},
@@ -713,12 +712,11 @@
     ]
   },
   "kind": "ImplementationDomainResources",
-  "schemaVersion": 2,
   "source": {
     "kind": "publication",
     "modelDigest": "sha256:922c0109661c82b880101a121e19b76fddbfd60d398661abd0e41168612ec537",
     "modelId": "home-renovation",
-    "planDigest": "sha256:1ee5bae3ba7431de8cbadd24da179fa24b66b3312a1d809b6eac33efe96344e1",
+    "planDigest": "sha256:a73203fff98724d54c124f114c34c1ab6e5beaeddb28ede47a052a1bd212d82b",
     "policyDigest": "sha256:5a3466ca4ca5acd0b4f4b2e77dbed0b169b82ee695be731947e847c6accff760"
   }
 }
