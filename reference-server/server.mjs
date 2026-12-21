@@ -18,7 +18,6 @@ import {
 const workspace = new URL('../', import.meta.url);
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`.evidence/${path}`, workspace), 'utf8'));
-const { domainResources } = read('acceptance/index/manifest.json');
 const { acceptance } = workspaceConfigSchema.parse(read('config.json'));
 const ownershipRejection = ownershipRejectionContract(
   acceptance.ownership.rejectionStatus,
@@ -33,16 +32,16 @@ export const roleIds = Object.fromEntries(
 export const property = roles.find(
   ({ key }) => key === 'role.property-admin',
 ).contextRef;
-const surface = httpSurface(fileURLToPath(workspace));
+const surface = httpSurface(fileURLToPath(workspace), [property]);
 const actors = new Map();
 // Each local subject can act in several contexts, but each token grants one role.
 export const profiles = Object.fromEntries(
   ['primary', 'foreign'].map((owner) => [
     owner,
     Object.fromEntries(
-      roles.map(({ id, key }) => {
+      roles.map(({ id }) => {
         const token = `fixture-${owner}-${id}`;
-        actors.set(`Bearer ${token}`, { id, key, owner });
+        actors.set(`Bearer ${token}`, { id, owner });
         return [id, { token }];
       }),
     ),
@@ -88,28 +87,50 @@ function represent(path, values, actor, house) {
   return { ...values, _links: links };
 }
 
+const seeds = new Map(
+  surface.seeds.map(({ path, instanceId, values }) => {
+    if (
+      path !== `/houses/${encodeURIComponent(instanceId)}` ||
+      values.id !== instanceId
+    )
+      throw new Error(`Invalid house seed: ${path}`);
+    return [instanceId, values];
+  }),
+);
+
 export function createReferenceServer() {
-  const houses = new Map(
-    domainResources.seeds.map(({ instanceId, values }) => [
-      instanceId,
-      makeHouse(values, 'primary'),
-    ]),
-  );
+  const houses = new Map();
+  const reset = () => {
+    houses.clear();
+    for (const [id, values] of seeds)
+      houses.set(id, makeHouse(values, 'primary'));
+  };
+  reset();
   return createServer(async (req, res) => {
     const fail = (status, code, failedRuleRef) =>
       sendProblem(res, status, code, { failedRuleRef });
     try {
       const path = req.url.split('?')[0];
-      const housePath = path.match(
-        /^\/houses(?:\/([^/]+)(?:\/(floor-plan|rooms)(?:\/([^/]+))?)?)?$/,
-      );
-      if (!housePath && path !== '/' && !path.endsWith('.json'))
-        return fail(404, 'route.missing');
+      if (path === '/__reset' && req.method === 'POST') {
+        reset();
+        return sendJson(res, 200, { ok: true });
+      }
       if (!surface.prepare(req, res)) return;
       const actor = actors.get(req.headers.authorization);
       if (path === '/') return surface.root(res, actor?.id);
+      const housePath = path.match(
+        /^\/houses(?:\/([^/]+)(?:\/(floor-plan|rooms)(?:\/([^/]+))?)?)?$/,
+      );
+      if (!housePath) return fail(404, 'route.missing');
       const [, houseId, child, roomId] = housePath;
-      const reading = req.method === 'GET' || req.method === 'HEAD';
+      const method = req.method === 'HEAD' ? 'GET' : req.method;
+      const operation = surface.routeFor(method, path);
+      if (operation.roles.length) {
+        if (!actor) return fail(401, 'auth.unauthenticated');
+        if (!operation.roles.includes(actor.id))
+          return fail(403, 'role.forbidden');
+      }
+      const reading = method === 'GET';
       const create = req.method === 'POST';
       const remove = req.method === 'DELETE';
       const rootPath = `/houses/${houseId}`;
@@ -160,10 +181,6 @@ export function createReferenceServer() {
         });
       }
       if (!actor) return fail(401, 'auth.unauthenticated');
-      if (
-        actor.key !== (houseId ? 'role.homeowner-owner' : 'role.property-admin')
-      )
-        return fail(403, 'role.forbidden');
       let input = {};
       if (!remove) {
         try {
@@ -230,8 +247,9 @@ export function createReferenceServer() {
         return fail(409, 'guard.rejected', 'rule.floor-plan-layout-present');
       if (child === 'rooms' && candidate.area_sqm > house.values.area_sqm)
         return fail(409, 'invariant.violated', 'rule.room-fits-house');
-      const self =
-        create && child !== 'floor-plan' ? `${path}/${candidate.id}` : path;
+      const self = create
+        ? surface.locationFor(operation, path, candidate.id)
+        : path;
       if (!house) houses.set(candidate.id, makeHouse(candidate, actor.owner));
       else {
         if (child === 'floor-plan') house.floorPlan = candidate;

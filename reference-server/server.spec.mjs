@@ -33,6 +33,8 @@ try {
       '--target',
       target,
       '--no-bail',
+      '--concurrency',
+      '1',
       '--json',
     ],
     {
@@ -220,6 +222,17 @@ try {
     houseIds.add(houseId);
   }
   assert.equal(houseIds.size, journeys.length);
+  assert.equal(
+    (await fetch(`${target}/__reset`, { method: 'POST' })).status,
+    200,
+  );
+  const restored = await fetch(`${target}${fixture.path}`);
+  assert.equal(restored.status, 200);
+  const { _links: restoredLinks, ...seedValues } = await restored.json();
+  assert.deepEqual(seedValues, fixture.values);
+  assert.equal(restoredLinks.self.href, fixture.path);
+  for (const id of houseIds)
+    assert.equal((await fetch(`${target}/houses/${id}`)).status, 404);
   console.log(
     `PASS: property → design bidding → renovation (${journey.length} HTTP steps)`,
   );
