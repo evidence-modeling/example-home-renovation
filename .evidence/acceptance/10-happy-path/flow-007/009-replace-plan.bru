@@ -37,7 +37,7 @@ script:post-response {
 }
 
 tests {
-  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.response(200, {"strongVersion":true,"previousEtag":"etag_9_8","required":["self"]});
   evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_9_4"), true);
   evidenceChecks.value("$[\"layout\"]", () => res.body?.layout, () => "两室一厅带玄关", false);
 }

@@ -43,7 +43,7 @@ script:post-response {
 }
 
 tests {
-  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"previousEtag":"etag_78_21","singleton":false,"required":["self"]});
   evidenceChecks.value("$[\"name\"]", () => res.body?.name, () => "临时隔间", false);
 }
 

@@ -43,7 +43,7 @@ script:post-response {
 }
 
 tests {
-  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":true,"required":["self"]});
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"previousEtag":"etag_69_12","singleton":true,"required":["self"]});
   evidenceChecks.value("$[\"layout\"]", () => res.body?.layout, () => "两室一厅带玄关", false);
 }
 

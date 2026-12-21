@@ -1,0 +1,724 @@
+{
+  "data": {
+    "bindingIndex": "bruno-tool-binding.json",
+    "reads": [
+      {
+        "allowedRoles": [],
+        "derivedChecks": [
+          {
+            "flowId": "read.context-property-242ba6dcf275__http__get-1__route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get",
+            "occurrenceId": "read.context-property-242ba6dcf275__http__get-1__route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses/{houseId}/rooms",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetRouteId": "route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetSliceKey": "cap-read-route-list-bd73fed9-5d11-485a-a0e8--3d0dad2b574a72ebcf98da81f58c5b3e778c1f94b716cf507b038e637cc76857",
+            "templated": true
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "read.context-property-242ba6dcf275#get-1"
+          }
+        ],
+        "operationId": "listThingRoom",
+        "pointer": "#/paths/~1houses~1%7BhouseId%7D~1rooms/get",
+        "routeId": "route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "sliceKey": "cap-read-route-list-bd73fed9-5d11-485a-a0e8--3d0dad2b574a72ebcf98da81f58c5b3e778c1f94b716cf507b038e637cc76857"
+      },
+      {
+        "allowedRoles": [],
+        "derivedChecks": [
+          {
+            "flowId": "read.context-property-6bfc27a58807__http__get-1__route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+            "occurrenceId": "read.context-property-6bfc27a58807__http__get-1__route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetSliceKey": "cap-read-route-list-e7f04c45-be4b-419a-b5a8--eb7f25faa7b26932c5b8d4514f508706a48aeb7b5f5b4ad0ec4e42f6c6b91f37",
+            "templated": false
+          },
+          {
+            "hrefTemplate": "/houses",
+            "kind": "action",
+            "rel": "ev:create-house",
+            "sourceRouteId": "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.create.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetSliceKey": "cap-write-route-create-e7f04c45-be4b-419a-b5-f146030639632115b432c3b5a649bb8a0b004bfb7d336ef5bfe2fe00e7fc73bc"
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.context-property-6bfc27a58807",
+            "occurrenceId": "read.context-property-6bfc27a58807#get-1"
+          }
+        ],
+        "operationId": "listThingHouse",
+        "pointer": "#/paths/~1houses/get",
+        "routeId": "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "sliceKey": "cap-read-route-list-e7f04c45-be4b-419a-b5a8--eb7f25faa7b26932c5b8d4514f508706a48aeb7b5f5b4ad0ec4e42f6c6b91f37"
+      },
+      {
+        "allowedRoles": [],
+        "derivedChecks": [
+          {
+            "flowId": "house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get",
+            "occurrenceId": "house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get#check"
+          },
+          {
+            "flowId": "house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__resource-missing",
+            "occurrenceId": "house-lifecycle__http__read-plan__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__resource-missing#check"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275__http__get-2__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get",
+            "occurrenceId": "read.context-property-242ba6dcf275__http__get-2__route.read.82c207a6-49af-4574-9152-2f6a66ecd723__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses/{houseId}/floor-plan",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetRouteId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetSliceKey": "cap-read-route-read-82c207a6-49af-4574-9152--ba37acf7e8b6d1861b8acdb7e6c47b28f92d69a5c6b9e84a85ac6f7f4656992b",
+            "templated": true
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/floor-plan",
+            "kind": "action",
+            "rel": "ev:delete-floor-plan",
+            "sourceRouteId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetRouteId": "route.delete.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetSliceKey": "cap-write-route-delete-82c207a6-49af-4574-91-7080f29563f36b801471d0dad781ba6b24266f386a2329382cb95c6e382f70bc"
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/floor-plan",
+            "kind": "action",
+            "rel": "ev:replace-floor-plan",
+            "sourceRouteId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetRouteId": "route.replace.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetSliceKey": "cap-write-route-replace-82c207a6-49af-4574-9-c016b4c2297106ccff880b11fc70b4a04e390f4b1048235a2d9fba900d77118f"
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/floor-plan",
+            "kind": "action",
+            "rel": "ev:update-floor-plan",
+            "sourceRouteId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetRouteId": "route.update.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetSliceKey": "cap-write-route-update-82c207a6-49af-4574-91-06f75864c8fab9d6ba72e41f80bde9c7b65b13057451c410881e438dd9a09961"
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#read-plan"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#update-plan-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#replace-plan-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#delete-plan-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#verify-plan"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#read-plan"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#update-plan-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#replace-plan-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#delete-plan-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#verify-plan"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#read-plan"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#update-plan-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#replace-plan-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#delete-plan-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#verify-plan"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#read-plan"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#update-plan-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#replace-plan-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#delete-plan-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#verify-plan"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "read.context-property-242ba6dcf275#get-2"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#read-plan"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#update-plan-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#replace-plan-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#delete-plan-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#verify-plan"
+          }
+        ],
+        "operationId": "readThingFloorPlan",
+        "pointer": "#/paths/~1houses~1%7BhouseId%7D~1floor-plan/get",
+        "routeId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+        "sliceKey": "cap-read-route-read-82c207a6-49af-4574-9152--ba37acf7e8b6d1861b8acdb7e6c47b28f92d69a5c6b9e84a85ac6f7f4656992b"
+      },
+      {
+        "allowedRoles": [],
+        "derivedChecks": [
+          {
+            "flowId": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get",
+            "occurrenceId": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__cache-conditional-get#check"
+          },
+          {
+            "flowId": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__method-notAllowed",
+            "occurrenceId": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__method-notAllowed#check"
+          },
+          {
+            "flowId": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__resource-missing",
+            "occurrenceId": "house-lifecycle__http__verify-room__route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c__resource-missing#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses/{houseId}/rooms/{roomId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetRouteId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetSliceKey": "cap-read-route-read-bd73fed9-5d11-485a-a0e8--f5fb807d1a144a83a902cf10540772339ceafa3d763371ecdebac05a49c64168",
+            "templated": true
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/rooms/{roomId}",
+            "kind": "action",
+            "rel": "ev:delete-room",
+            "sourceRouteId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetRouteId": "route.delete.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetSliceKey": "cap-write-route-delete-bd73fed9-5d11-485a-a0-4994d37d3937d9a1bc7b39c5aca575236f4fecc1f5ce3e81712a118454e55716"
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/rooms/{roomId}",
+            "kind": "action",
+            "rel": "ev:replace-room",
+            "sourceRouteId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetRouteId": "route.replace.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetSliceKey": "cap-write-route-replace-bd73fed9-5d11-485a-a-4970df5862ff283be860821200954626d330277de3dc16c116728822e2301371"
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/rooms/{roomId}",
+            "kind": "action",
+            "rel": "ev:update-room",
+            "sourceRouteId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetRouteId": "route.update.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetSliceKey": "cap-write-route-update-bd73fed9-5d11-485a-a0-3ccebda335898b5846dceb4ab94d05f6f409bb963348aa30f3456bfcba1f1a75"
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#update-room-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#replace-room-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#verify-room"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#delete-room-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#update-room-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#replace-room-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#verify-room"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#delete-room-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#update-room-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#replace-room-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#verify-room"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#delete-room-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#update-room-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#replace-room-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#verify-room"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#delete-room-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#update-room-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#replace-room-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#verify-room"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#delete-room-discover"
+          }
+        ],
+        "operationId": "readThingRoom",
+        "pointer": "#/paths/~1houses~1%7BhouseId%7D~1rooms~1%7BroomId%7D/get",
+        "routeId": "route.read.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+        "sliceKey": "cap-read-route-read-bd73fed9-5d11-485a-a0e8--f5fb807d1a144a83a902cf10540772339ceafa3d763371ecdebac05a49c64168"
+      },
+      {
+        "allowedRoles": [],
+        "derivedChecks": [
+          {
+            "flowId": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+            "occurrenceId": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get#check"
+          },
+          {
+            "flowId": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__method-notAllowed",
+            "occurrenceId": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__method-notAllowed#check"
+          },
+          {
+            "flowId": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing",
+            "occurrenceId": "design-bidding__http__read-house__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__resource-missing#check"
+          },
+          {
+            "flowId": "read.context-property-6bfc27a58807__http__get-2__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get",
+            "occurrenceId": "read.context-property-6bfc27a58807__http__get-2__route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses",
+            "kind": "link",
+            "rel": "collection",
+            "sourceRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.list.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetSliceKey": "cap-read-route-list-e7f04c45-be4b-419a-b5a8--eb7f25faa7b26932c5b8d4514f508706a48aeb7b5f5b4ad0ec4e42f6c6b91f37",
+            "templated": false
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses/{houseId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetSliceKey": "cap-read-route-read-e7f04c45-be4b-419a-b5a8--b3e2f42091a3bdb4623c4ecc0f2bd5d9dc5e0f0461ad59891d2d57f8e380d227",
+            "templated": true
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses/{houseId}/design-briefs",
+            "kind": "link",
+            "rel": "ev:child-design-briefs",
+            "sourceRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.list-from-e7f04c45-be4b-419a-b5a8-cbdae9807259.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+            "targetSliceKey": "cap-read-route-list-from-e7f04c45-be4b-419a--37979756a7c4733cb8fccb764455038320aed19e8d9c3704711eb95e7c6c2dcd",
+            "templated": true
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses/{houseId}/floor-plan",
+            "kind": "link",
+            "rel": "ev:child-floor-plan",
+            "sourceRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.read.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetSliceKey": "cap-read-route-read-82c207a6-49af-4574-9152--ba37acf7e8b6d1861b8acdb7e6c47b28f92d69a5c6b9e84a85ac6f7f4656992b",
+            "templated": true
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/houses/{houseId}/rooms",
+            "kind": "link",
+            "rel": "ev:child-rooms",
+            "sourceRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.list.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetSliceKey": "cap-read-route-list-bd73fed9-5d11-485a-a0e8--3d0dad2b574a72ebcf98da81f58c5b3e778c1f94b716cf507b038e637cc76857",
+            "templated": true
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/design-briefs",
+            "kind": "action",
+            "rel": "ev:open-design-brief",
+            "sourceRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.open.31794ba9-f806-4d62-a5c6-cb542fdccc3b",
+            "targetSliceKey": "cap-write-route-open-31794ba9-f806-4d62-a5c6-c18ab1dc9cd399737a068eabfeca3ab42d3c0c2b8c774b3300ceb8895f653d99"
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/floor-plan",
+            "kind": "action",
+            "rel": "ev:create-floor-plan",
+            "sourceRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.create.82c207a6-49af-4574-9152-2f6a66ecd723",
+            "targetSliceKey": "cap-write-route-create-82c207a6-49af-4574-91-61e27e5a7015ae88d795ed2f8bf29c3d7bacdd7e0d80a0dfbc08d216021281a0"
+          },
+          {
+            "hrefTemplate": "/houses/{houseId}/rooms",
+            "kind": "action",
+            "rel": "ev:create-room",
+            "sourceRouteId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+            "targetRouteId": "route.create.bd73fed9-5d11-485a-a0e8-675b4a1ef00c",
+            "targetSliceKey": "cap-write-route-create-bd73fed9-5d11-485a-a0-58f8a6d67ce8f1d112418f19302bbd6d4ce31392292c382435267865b2d17626"
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "design-bidding",
+            "occurrenceId": "design-bidding#read-house"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#create-plan-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#restore-plan-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#add-room-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#add-temp-room-discover"
+          },
+          {
+            "flowId": "house-lifecycle",
+            "occurrenceId": "house-lifecycle#verify-house"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#create-plan-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#restore-plan-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#add-room-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#add-temp-room-discover"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "house-lifecycle#verify-house"
+          },
+          {
+            "flowId": "house-renovation",
+            "occurrenceId": "design-bidding#read-house"
+          },
+          {
+            "flowId": "read.context-design-bidding-6bfc27a58807",
+            "occurrenceId": "design-bidding#read-house"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#create-plan-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#restore-plan-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#add-room-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#add-temp-room-discover"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "house-lifecycle#verify-house"
+          },
+          {
+            "flowId": "read.context-design-bidding-7e3583888db4",
+            "occurrenceId": "design-bidding#read-house"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#create-plan-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#restore-plan-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#add-room-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#add-temp-room-discover"
+          },
+          {
+            "flowId": "read.context-property-242ba6dcf275",
+            "occurrenceId": "house-lifecycle#verify-house"
+          },
+          {
+            "flowId": "read.context-property-6bfc27a58807",
+            "occurrenceId": "design-bidding#read-house"
+          },
+          {
+            "flowId": "read.context-property-6bfc27a58807",
+            "occurrenceId": "read.context-property-6bfc27a58807#get-2"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#create-plan-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#restore-plan-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#add-room-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#add-temp-room-discover"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "house-lifecycle#verify-house"
+          },
+          {
+            "flowId": "read.context-renovation-7e3583888db4",
+            "occurrenceId": "design-bidding#read-house"
+          },
+          {
+            "flowId": "renovation-delivery",
+            "occurrenceId": "design-bidding#read-house"
+          }
+        ],
+        "operationId": "readThingHouse",
+        "pointer": "#/paths/~1houses~1%7BhouseId%7D/get",
+        "routeId": "route.read.e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "sliceKey": "cap-read-route-read-e7f04c45-be4b-419a-b5a8--b3e2f42091a3bdb4623c4ecc0f2bd5d9dc5e0f0461ad59891d2d57f8e380d227"
+      }
+    ],
+    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries. When isolation is manual, run one folder at a time.",
+    "seeds": [
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "flowId": "design-bidding",
+        "instanceId": "house-wutong-18",
+        "path": "/houses/house-wutong-18",
+        "ref": "design-bidding#read-house",
+        "values": {
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "flowId": "house-renovation",
+        "instanceId": "house-wutong-18",
+        "path": "/houses/house-wutong-18",
+        "ref": "design-bidding#read-house",
+        "values": {
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "flowId": "read.context-design-bidding-6bfc27a58807",
+        "instanceId": "house-wutong-18",
+        "path": "/houses/house-wutong-18",
+        "ref": "design-bidding#read-house",
+        "values": {
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "flowId": "read.context-design-bidding-7e3583888db4",
+        "instanceId": "house-wutong-18",
+        "path": "/houses/house-wutong-18",
+        "ref": "design-bidding#read-house",
+        "values": {
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "flowId": "read.context-property-6bfc27a58807",
+        "instanceId": "house-wutong-18",
+        "path": "/houses/house-wutong-18",
+        "ref": "design-bidding#read-house",
+        "values": {
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "flowId": "read.context-renovation-7e3583888db4",
+        "instanceId": "house-wutong-18",
+        "path": "/houses/house-wutong-18",
+        "ref": "design-bidding#read-house",
+        "values": {
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "e7f04c45-be4b-419a-b5a8-cbdae9807259",
+        "flowId": "renovation-delivery",
+        "instanceId": "house-wutong-18",
+        "path": "/houses/house-wutong-18",
+        "ref": "design-bidding#read-house",
+        "values": {
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
+        }
+      }
+    ]
+  },
+  "kind": "ImplementationDomainResources",
+  "schemaVersion": 2,
+  "source": {
+    "kind": "publication",
+    "modelDigest": "sha256:922c0109661c82b880101a121e19b76fddbfd60d398661abd0e41168612ec537",
+    "modelId": "home-renovation",
+    "planDigest": "sha256:1ee5bae3ba7431de8cbadd24da179fa24b66b3312a1d809b6eac33efe96344e1",
+    "policyDigest": "sha256:5a3466ca4ca5acd0b4f4b2e77dbed0b169b82ee695be731947e847c6accff760"
+  }
+}
