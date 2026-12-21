@@ -28,4 +28,4 @@ node tools/verify-fulfillment-examples.mjs --example home-renovation
 
 参考服务真实运行房产上下文，设计招标与施工履约使用契约 Stub。验收连续执行两次完整旅程，分别验证新房产 ID、锚定路径、合同引用、匿名条件读和业务身份写入拒绝。
 
-[故事报告](.evidence/stories/story.md) · [OpenAPI](.evidence/delivery/release/openapi.json) · [验收索引](.evidence/INDEX.md)
+[故事报告](.evidence/stories/story.md) · [OpenAPI](.evidence/delivery/release/openapi.json) · [交付入口](.evidence/INDEX.md)
