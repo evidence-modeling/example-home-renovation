@@ -1,5 +1,15 @@
 # 房屋装修招标与施工履约
 
+在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+
+下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+
+```sh
+pnpm install
+pnpm examples:fetch home-renovation
+pnpm nx build cli
+```
+
 房产登记员建立房产档案，业主维护单例户型图和房间集合。招标业主在 `POST /houses/{houseId}/design-briefs` 发出设计需求，选定设计方案后签订装修合同，并在施工交付后出具验收确认。
 
 | 上下文                   | 职责                                                                       |
