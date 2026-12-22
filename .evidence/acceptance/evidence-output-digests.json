@@ -1337,10 +1337,10 @@
   "30-derived-neg/renovation-delivery__neg__sign__input-missing-required-scope/005-discover.bru": "a341b8d1bb354e29147b9f36d8c886cb1bce9e0dd560c9daa0fa83aa763b12bd",
   "30-derived-neg/renovation-delivery__neg__sign__input-missing-required-scope/006-reject.bru": "a0697035e1e6fd51e12196ab2a2615bfed15a6fd7e6d88b7e5437c6506d372a3",
   "30-derived-neg/renovation-delivery__neg__sign__input-missing-required-scope/folder.bru": "b7242da4de238337013eaafb518838f9ed773298bab889676319d9c3abad22c7",
-  "README.md": "8aaf4d7c8a930add84342ac33a56ecbb6e805e85bf71a96cc50071cbd46e8d60",
-  "bruno-tool-binding.json": "af8755226fbf4a7b697d467177e449790d69343477407f844638cbba91472443",
+  "README.md": "bbcc0096d69b3a1ee0d58566308b6e49239b91dbc0c6385a4c23ca5208fe11e5",
+  "bruno-tool-binding.json": "2c184662b2f81e4b8996234748ba8934b15f6e51b85c2ac8d24f696ef034d2c4",
   "bruno.json": "ab109a6e5fa46e895ddc62e9a184b983fd6a109a0fb88308f112f12c89239d8a",
-  "collection.bru": "2cc31a2a12029acb5c4e97a9f849fd13f44e4eecee4dcdd345fa78963068e81b",
+  "collection.bru": "cc4ed3a7396df367068387aac327b003241f090c3d9ad7c6bd44cbb963fc0f9c",
   "environments/test.bru": "69af65fc07a3a2bf6b946c1f01722a6c4ff80e694f257e7652803bb4ea1fb9ea",
-  "evidence-acceptance.json": "a73203fff98724d54c124f114c34c1ab6e5beaeddb28ede47a052a1bd212d82b"
+  "evidence-acceptance.json": "957408093085965acb2124188a7a8670ca767ff6dab7e27d155c7e8e00530c12"
 }

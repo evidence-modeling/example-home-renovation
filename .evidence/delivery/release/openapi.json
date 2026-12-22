@@ -1,6 +1,31 @@
 {
   "components": {
     "examples": {
+      "route_read_confirmation_construction-acceptance_house-renovation_renovation-delivery_accept-work_2": {
+        "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
+        "summary": "house-renovation/renovation-delivery#accept-work",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/construction-acceptances/{constructionAcceptanceId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "confirmed_at": "2026-08-24T15:00:00Z",
+          "id": "home-renovation-accept-work",
+          "inspection_ref": "inspection-wt18-01"
+        }
+      },
       "route_read_confirmation_construction-acceptance_renovation-delivery_accept-work_1": {
         "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
         "summary": "renovation-delivery#accept-work",
@@ -24,6 +49,32 @@
           "confirmed_at": "2026-08-24T15:00:00Z",
           "id": "home-renovation-accept-work",
           "inspection_ref": "inspection-wt18-01"
+        }
+      },
+      "route_read_contract_renovation-contract_house-renovation_renovation-delivery_sign_2": {
+        "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
+        "summary": "house-renovation/renovation-delivery#sign",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/renovation-contracts/{contractId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "house_id": "house-wutong-18",
+          "id": "home-renovation-sign",
+          "scope": "按中选方案改造玄关并保留卧室布局",
+          "signed_at": "2026-08-10T12:00:00Z"
         }
       },
       "route_read_contract_renovation-contract_renovation-delivery_sign_1": {
@@ -78,6 +129,58 @@
           "started_at": "2026-08-10T11:00:00Z"
         }
       },
+      "route_read_proposal_design-plan_house-renovation_design-bidding_submit-plan_2": {
+        "description": "设计师提交玄关收纳设计并保留两间卧室。",
+        "summary": "house-renovation/design-bidding#submit-plan",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/design-plans/{designPlanId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "design": "保留两间卧室，沿玄关布置通顶收纳柜",
+          "expired_at": "2026-08-12T11:00:00Z",
+          "id": "home-renovation-submit-plan",
+          "started_at": "2026-08-10T11:00:00Z"
+        }
+      },
+      "route_read_request_construction-delivery_house-renovation_renovation-delivery_request-delivery_2": {
+        "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
+        "summary": "house-renovation/renovation-delivery#request-delivery",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/construction-deliveries/{constructionDeliveryId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "checklist": "核对玄关柜尺寸与卧室通行宽度",
+          "expired_at": "2026-08-26T10:00:00Z",
+          "id": "home-renovation-request-delivery",
+          "started_at": "2026-08-24T10:00:00Z"
+        }
+      },
       "route_read_request_construction-delivery_renovation-delivery_request-delivery_1": {
         "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
         "summary": "renovation-delivery#request-delivery",
@@ -107,6 +210,33 @@
       "route_read_rfp_design-brief_design-bidding_open-brief_1": {
         "description": "招标业主从已登记的房产发出装修设计需求，邀请设计师出具方案。",
         "summary": "design-bidding#open-brief",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/design-briefs/{briefId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "expired_at": "2026-08-13T10:00:00Z",
+          "house_id": "house-wutong-18",
+          "id": "home-renovation-open-brief",
+          "requirements": "改善玄关收纳并保留两间卧室",
+          "started_at": "2026-08-10T10:00:00Z"
+        }
+      },
+      "route_read_rfp_design-brief_house-renovation_design-bidding_open-brief_2": {
+        "description": "招标业主从已登记的房产发出装修设计需求，邀请设计师出具方案。",
+        "summary": "house-renovation/design-bidding#open-brief",
         "value": {
           "_links": {
             "curies": [
@@ -204,7 +334,7 @@
           "id": "house-wutong-18"
         }
       },
-      "route_read_thing_house_house-lifecycle_verify-house_2": {
+      "route_read_thing_house_house-lifecycle_verify-house_3": {
         "summary": "house-lifecycle#verify-house",
         "value": {
           "_links": {
@@ -226,6 +356,30 @@
           "address": "梧桐路 18 号",
           "area_sqm": 92,
           "id": "thing.house-1"
+        }
+      },
+      "route_read_thing_house_house-renovation_design-bidding_read-house_2": {
+        "summary": "house-renovation/design-bidding#read-house",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/houses/{houseId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "address": "梧桐路 18 号",
+          "area_sqm": 92,
+          "id": "house-wutong-18"
         }
       },
       "route_read_thing_room_house-lifecycle_verify-room_1": {
@@ -663,6 +817,27 @@
             "confirmed_at": "2026-08-24T15:00:00Z",
             "id": "home-renovation-accept-work",
             "inspection_ref": "inspection-wt18-01"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/construction-acceptances/{constructionAcceptanceId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "confirmed_at": "2026-08-24T15:00:00Z",
+            "id": "home-renovation-accept-work",
+            "inspection_ref": "inspection-wt18-01"
           }
         ],
         "properties": {
@@ -700,6 +875,28 @@
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/renovation-contracts/{contractId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "house_id": "house-wutong-18",
+            "id": "home-renovation-sign",
+            "scope": "按中选方案改造玄关并保留卧室布局",
+            "signed_at": "2026-08-10T12:00:00Z"
+          },
           {
             "_links": {
               "curies": [
@@ -765,6 +962,28 @@
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/design-plans/{designPlanId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "design": "保留两间卧室，沿玄关布置通顶收纳柜",
+            "expired_at": "2026-08-12T11:00:00Z",
+            "id": "home-renovation-submit-plan",
+            "started_at": "2026-08-10T11:00:00Z"
+          },
           {
             "_links": {
               "curies": [
@@ -852,6 +1071,28 @@
             "expired_at": "2026-08-26T10:00:00Z",
             "id": "home-renovation-request-delivery",
             "started_at": "2026-08-24T10:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/construction-deliveries/{constructionDeliveryId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "checklist": "核对玄关柜尺寸与卧室通行宽度",
+            "expired_at": "2026-08-26T10:00:00Z",
+            "id": "home-renovation-request-delivery",
+            "started_at": "2026-08-24T10:00:00Z"
           }
         ],
         "properties": {
@@ -908,6 +1149,29 @@
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/design-briefs/{briefId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "expired_at": "2026-08-13T10:00:00Z",
+            "house_id": "house-wutong-18",
+            "id": "home-renovation-open-brief",
+            "requirements": "改善玄关收纳并保留两间卧室",
+            "started_at": "2026-08-10T10:00:00Z"
+          },
           {
             "_links": {
               "curies": [
@@ -1332,6 +1596,27 @@
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/houses/{houseId}",
+                "templated": true
+              },
+              "start": {
+                "href": "/"
+              }
+            },
+            "address": "梧桐路 18 号",
+            "area_sqm": 92,
+            "id": "house-wutong-18"
+          },
           {
             "_links": {
               "curies": [
@@ -2074,6 +2359,42 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_read_confirmation_construction-acceptance_house-renovation_renovation-delivery_accept-work_2": {
+                    "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
+                    "summary": "house-renovation/renovation-delivery#accept-work",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/construction-deliveries/{constructionDeliveryId}",
+                            "name": "request.construction-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/construction-acceptances/{constructionAcceptanceId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "confirmed_at": "2026-08-24T15:00:00Z",
+                      "id": "home-renovation-accept-work",
+                      "inspection_ref": "inspection-wt18-01"
+                    }
+                  },
                   "route_read_confirmation_construction-acceptance_renovation-delivery_accept-work_1": {
                     "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
                     "summary": "renovation-delivery#accept-work",
@@ -2335,6 +2656,52 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_read_request_construction-delivery_house-renovation_renovation-delivery_request-delivery_2": {
+                    "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
+                    "summary": "house-renovation/renovation-delivery#request-delivery",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-construction-acceptance": {
+                          "href": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+                          "title": "登记竣工验收确认"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+                            "name": "confirmation.construction-acceptance",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/construction-acceptances/{constructionAcceptanceId}",
+                          "name": "confirmation.construction-acceptance",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/construction-deliveries/{constructionDeliveryId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "checklist": "核对玄关柜尺寸与卧室通行宽度",
+                      "expired_at": "2026-08-26T10:00:00Z",
+                      "id": "home-renovation-request-delivery",
+                      "started_at": "2026-08-24T10:00:00Z"
+                    }
+                  },
                   "route_read_request_construction-delivery_renovation-delivery_request-delivery_1": {
                     "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
                     "summary": "renovation-delivery#request-delivery",
@@ -2581,6 +2948,49 @@
                       "requirements": "改善玄关收纳并保留两间卧室",
                       "started_at": "2026-08-10T10:00:00Z"
                     }
+                  },
+                  "route_read_rfp_design-brief_house-renovation_design-bidding_open-brief_2": {
+                    "description": "招标业主从已登记的房产发出装修设计需求，邀请设计师出具方案。",
+                    "summary": "house-renovation/design-bidding#open-brief",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:proposals": {
+                          "href": "/design-briefs/{briefId}/design-plan",
+                          "name": "proposal.design-plan",
+                          "templated": true
+                        },
+                        "ev:propose-design-plan": {
+                          "href": "/design-briefs/{briefId}/design-plan",
+                          "title": "提交装修设计方案，回应装修设计需求书"
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/houses/{houseId}",
+                            "name": "thing.house",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/design-briefs/{briefId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "expired_at": "2026-08-13T10:00:00Z",
+                      "house_id": "house-wutong-18",
+                      "id": "home-renovation-open-brief",
+                      "requirements": "改善玄关收纳并保留两间卧室",
+                      "started_at": "2026-08-10T10:00:00Z"
+                    }
                   }
                 },
                 "schema": {
@@ -2780,6 +3190,47 @@
                       "id": "home-renovation-submit-plan",
                       "started_at": "2026-08-10T11:00:00Z"
                     }
+                  },
+                  "route_read-from-rfp_design-brief_proposal_design-plan_house-renovation_design-bidding_submit-plan_2": {
+                    "description": "设计师提交玄关收纳设计并保留两间卧室。",
+                    "summary": "house-renovation/design-bidding#submit-plan",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contracts": [
+                          {
+                            "href": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+                            "name": "contract.renovation-contract",
+                            "templated": true
+                          }
+                        ],
+                        "ev:rfp": {
+                          "href": "/design-briefs/{briefId}",
+                          "templated": true
+                        },
+                        "ev:sign-renovation-contract": {
+                          "href": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+                          "title": "接受装修设计方案并签署装修施工合同"
+                        },
+                        "self": {
+                          "href": "/design-plans/{designPlanId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "design": "保留两间卧室，沿玄关布置通顶收纳柜",
+                      "expired_at": "2026-08-12T11:00:00Z",
+                      "id": "home-renovation-submit-plan",
+                      "started_at": "2026-08-10T11:00:00Z"
+                    }
                   }
                 },
                 "schema": {
@@ -2942,6 +3393,13 @@
                   "value": {
                     "design": "保留两间卧室，沿玄关布置通顶收纳柜"
                   }
+                },
+                "route_propose_proposal_design-plan_house-renovation_design-bidding_submit-plan_2": {
+                  "description": "设计师提交玄关收纳设计并保留两间卧室。",
+                  "summary": "house-renovation/design-bidding#submit-plan",
+                  "value": {
+                    "design": "保留两间卧室，沿玄关布置通顶收纳柜"
+                  }
                 }
               },
               "schema": {
@@ -2970,6 +3428,47 @@
                   "route_propose_proposal_design-plan_design-bidding_submit-plan_1": {
                     "description": "设计师提交玄关收纳设计并保留两间卧室。",
                     "summary": "design-bidding#submit-plan",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contracts": [
+                          {
+                            "href": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+                            "name": "contract.renovation-contract",
+                            "templated": true
+                          }
+                        ],
+                        "ev:rfp": {
+                          "href": "/design-briefs/{briefId}",
+                          "templated": true
+                        },
+                        "ev:sign-renovation-contract": {
+                          "href": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+                          "title": "接受装修设计方案并签署装修施工合同"
+                        },
+                        "self": {
+                          "href": "/design-plans/{designPlanId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "design": "保留两间卧室，沿玄关布置通顶收纳柜",
+                      "expired_at": "2026-08-12T11:00:00Z",
+                      "id": "home-renovation-submit-plan",
+                      "started_at": "2026-08-10T11:00:00Z"
+                    }
+                  },
+                  "route_propose_proposal_design-plan_house-renovation_design-bidding_submit-plan_2": {
+                    "description": "设计师提交玄关收纳设计并保留两间卧室。",
+                    "summary": "house-renovation/design-bidding#submit-plan",
                     "value": {
                       "_links": {
                         "curies": [
@@ -3215,6 +3714,40 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_read-from-proposal_design-plan_contract_renovation-contract_house-renovation_renovation-delivery_sign_2": {
+                    "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
+                    "summary": "house-renovation/renovation-delivery#sign",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-construction-delivery": {
+                          "href": "/renovation-contracts/{contractId}/construction-delivery",
+                          "title": "发起施工交付申请，开启一个有截止时间的履约窗口"
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/houses/{houseId}",
+                            "name": "thing.house",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "id": "home-renovation-sign"
+                    }
+                  },
                   "route_read-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1": {
                     "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
                     "summary": "renovation-delivery#sign",
@@ -3417,6 +3950,13 @@
           "content": {
             "application/json": {
               "examples": {
+                "route_sign-from-proposal_design-plan_contract_renovation-contract_house-renovation_renovation-delivery_sign_2": {
+                  "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
+                  "summary": "house-renovation/renovation-delivery#sign",
+                  "value": {
+                    "scope": "按中选方案改造玄关并保留卧室布局"
+                  }
+                },
                 "route_sign-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1": {
                   "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
                   "summary": "renovation-delivery#sign",
@@ -3448,6 +3988,51 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_sign-from-proposal_design-plan_contract_renovation-contract_house-renovation_renovation-delivery_sign_2": {
+                    "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
+                    "summary": "house-renovation/renovation-delivery#sign",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-construction-delivery": {
+                          "href": "/renovation-contracts/{contractId}/construction-delivery",
+                          "templated": true
+                        },
+                        "ev:proposal": {
+                          "href": "/design-plans/{designPlanId}",
+                          "templated": true
+                        },
+                        "ev:request-construction-delivery": {
+                          "href": "/renovation-contracts/{contractId}/construction-delivery",
+                          "title": "发起施工交付申请，开启一个有截止时间的履约窗口"
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/houses/{houseId}",
+                            "name": "thing.house",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "house_id": "house-wutong-18",
+                      "id": "home-renovation-sign",
+                      "scope": "按中选方案改造玄关并保留卧室布局",
+                      "signed_at": "2026-08-10T12:00:00Z"
+                    }
+                  },
                   "route_sign-from-proposal_design-plan_contract_renovation-contract_renovation-delivery_sign_1": {
                     "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
                     "summary": "renovation-delivery#sign",
@@ -3740,6 +4325,47 @@
                       "id": "home-renovation-submit-plan",
                       "started_at": "2026-08-10T11:00:00Z"
                     }
+                  },
+                  "route_read_proposal_design-plan_house-renovation_design-bidding_submit-plan_2": {
+                    "description": "设计师提交玄关收纳设计并保留两间卧室。",
+                    "summary": "house-renovation/design-bidding#submit-plan",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contracts": [
+                          {
+                            "href": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+                            "name": "contract.renovation-contract",
+                            "templated": true
+                          }
+                        ],
+                        "ev:rfp": {
+                          "href": "/design-briefs/{briefId}",
+                          "templated": true
+                        },
+                        "ev:sign-renovation-contract": {
+                          "href": "/design-briefs/{briefId}/design-plan/renovation-contracts",
+                          "title": "接受装修设计方案并签署装修施工合同"
+                        },
+                        "self": {
+                          "href": "/design-plans/{designPlanId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "design": "保留两间卧室，沿玄关布置通顶收纳柜",
+                      "expired_at": "2026-08-12T11:00:00Z",
+                      "id": "home-renovation-submit-plan",
+                      "started_at": "2026-08-10T11:00:00Z"
+                    }
                   }
                 },
                 "schema": {
@@ -3928,6 +4554,62 @@
                 "examples": {
                   "route_list_thing_house_design-bidding_read-house_1": {
                     "summary": "design-bidding#read-house",
+                    "value": {
+                      "_embedded": {
+                        "ev:houses": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/houses/{houseId}",
+                                "templated": true
+                              },
+                              "start": {
+                                "href": "/"
+                              }
+                            },
+                            "id": "house-wutong-18"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "first": {
+                          "href": "/houses?offset=0&limit=20"
+                        },
+                        "last": {
+                          "href": "/houses?offset=0&limit=20"
+                        },
+                        "search": {
+                          "href": "/houses{?offset,limit}",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/houses"
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "limit": 20,
+                      "offset": 0,
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_house_house-renovation_design-bidding_read-house_2": {
+                    "summary": "house-renovation/design-bidding#read-house",
                     "value": {
                       "_embedded": {
                         "ev:houses": [
@@ -4544,7 +5226,7 @@
                       "id": "house-wutong-18"
                     }
                   },
-                  "route_read_thing_house_house-lifecycle_verify-house_2": {
+                  "route_read_thing_house_house-lifecycle_verify-house_3": {
                     "summary": "house-lifecycle#verify-house",
                     "value": {
                       "_links": {
@@ -4593,6 +5275,57 @@
                       "address": "梧桐路 18 号",
                       "area_sqm": 92,
                       "id": "thing.house-1"
+                    }
+                  },
+                  "route_read_thing_house_house-renovation_design-bidding_read-house_2": {
+                    "summary": "house-renovation/design-bidding#read-house",
+                    "value": {
+                      "_links": {
+                        "collection": {
+                          "href": "/houses"
+                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-design-briefs": {
+                          "href": "/houses/{houseId}/design-briefs",
+                          "templated": true
+                        },
+                        "ev:child-floor-plan": {
+                          "href": "/houses/{houseId}/floor-plan",
+                          "templated": true
+                        },
+                        "ev:child-rooms": {
+                          "href": "/houses/{houseId}/rooms",
+                          "templated": true
+                        },
+                        "ev:create-floor-plan": {
+                          "href": "/houses/{houseId}/floor-plan",
+                          "title": "创建户型图"
+                        },
+                        "ev:create-room": {
+                          "href": "/houses/{houseId}/rooms",
+                          "title": "创建房间"
+                        },
+                        "ev:open-design-brief": {
+                          "href": "/houses/{houseId}/design-briefs",
+                          "title": "发起装修设计需求书"
+                        },
+                        "self": {
+                          "href": "/houses/{houseId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "address": "梧桐路 18 号",
+                      "area_sqm": 92,
+                      "id": "house-wutong-18"
                     }
                   }
                 },
@@ -4878,6 +5611,69 @@
                       "offset": 0,
                       "total": 1
                     }
+                  },
+                  "route_list-from-thing_house_rfp_design-brief_house-renovation_design-bidding_open-brief_2": {
+                    "description": "招标业主从已登记的房产发出装修设计需求，邀请设计师出具方案。",
+                    "summary": "house-renovation/design-bidding#open-brief",
+                    "value": {
+                      "_embedded": {
+                        "ev:design-briefs": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/design-briefs/{briefId}",
+                                "templated": true
+                              },
+                              "start": {
+                                "href": "/"
+                              }
+                            },
+                            "expired_at": "2026-08-13T10:00:00Z",
+                            "house_id": "house-wutong-18",
+                            "id": "home-renovation-open-brief",
+                            "started_at": "2026-08-10T10:00:00Z"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "first": {
+                          "href": "/houses/{houseId}/design-briefs?offset=0&limit=20",
+                          "templated": true
+                        },
+                        "last": {
+                          "href": "/houses/{houseId}/design-briefs?offset=0&limit=20",
+                          "templated": true
+                        },
+                        "search": {
+                          "href": "/houses/{houseId}/design-briefs{?offset,limit}",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/houses/{houseId}/design-briefs",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "limit": 20,
+                      "offset": 0,
+                      "total": 1
+                    }
                   }
                 },
                 "schema": {
@@ -5059,6 +5855,13 @@
                   "value": {
                     "requirements": "改善玄关收纳并保留两间卧室"
                   }
+                },
+                "route_open_rfp_design-brief_house-renovation_design-bidding_open-brief_2": {
+                  "description": "招标业主从已登记的房产发出装修设计需求，邀请设计师出具方案。",
+                  "summary": "house-renovation/design-bidding#open-brief",
+                  "value": {
+                    "requirements": "改善玄关收纳并保留两间卧室"
+                  }
                 }
               },
               "schema": {
@@ -5087,6 +5890,49 @@
                   "route_open_rfp_design-brief_design-bidding_open-brief_1": {
                     "description": "招标业主从已登记的房产发出装修设计需求，邀请设计师出具方案。",
                     "summary": "design-bidding#open-brief",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:proposals": {
+                          "href": "/design-briefs/{briefId}/design-plan",
+                          "name": "proposal.design-plan",
+                          "templated": true
+                        },
+                        "ev:propose-design-plan": {
+                          "href": "/design-briefs/{briefId}/design-plan",
+                          "title": "提交装修设计方案，回应装修设计需求书"
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/houses/{houseId}",
+                            "name": "thing.house",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/design-briefs/{briefId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "expired_at": "2026-08-13T10:00:00Z",
+                      "house_id": "house-wutong-18",
+                      "id": "home-renovation-open-brief",
+                      "requirements": "改善玄关收纳并保留两间卧室",
+                      "started_at": "2026-08-10T10:00:00Z"
+                    }
+                  },
+                  "route_open_rfp_design-brief_house-renovation_design-bidding_open-brief_2": {
+                    "description": "招标业主从已登记的房产发出装修设计需求，邀请设计师出具方案。",
+                    "summary": "house-renovation/design-bidding#open-brief",
                     "value": {
                       "_links": {
                         "curies": [
@@ -8413,6 +9259,51 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_read_contract_renovation-contract_house-renovation_renovation-delivery_sign_2": {
+                    "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
+                    "summary": "house-renovation/renovation-delivery#sign",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-construction-delivery": {
+                          "href": "/renovation-contracts/{contractId}/construction-delivery",
+                          "templated": true
+                        },
+                        "ev:proposal": {
+                          "href": "/design-plans/{designPlanId}",
+                          "templated": true
+                        },
+                        "ev:request-construction-delivery": {
+                          "href": "/renovation-contracts/{contractId}/construction-delivery",
+                          "title": "发起施工交付申请，开启一个有截止时间的履约窗口"
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/houses/{houseId}",
+                            "name": "thing.house",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "house_id": "house-wutong-18",
+                      "id": "home-renovation-sign",
+                      "scope": "按中选方案改造玄关并保留卧室布局",
+                      "signed_at": "2026-08-10T12:00:00Z"
+                    }
+                  },
                   "route_read_contract_renovation-contract_renovation-delivery_sign_1": {
                     "description": "招标业主接受中选设计方案，签署指定房产的施工合同。",
                     "summary": "renovation-delivery#sign",
@@ -8616,6 +9507,52 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_read-from-contract_renovation-contract_request_construction-delivery_house-renovation_renovation-delivery_request-delivery_2": {
+                    "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
+                    "summary": "house-renovation/renovation-delivery#request-delivery",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-construction-acceptance": {
+                          "href": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+                          "title": "登记竣工验收确认"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+                            "name": "confirmation.construction-acceptance",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/construction-acceptances/{constructionAcceptanceId}",
+                          "name": "confirmation.construction-acceptance",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/construction-deliveries/{constructionDeliveryId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "checklist": "核对玄关柜尺寸与卧室通行宽度",
+                      "expired_at": "2026-08-26T10:00:00Z",
+                      "id": "home-renovation-request-delivery",
+                      "started_at": "2026-08-24T10:00:00Z"
+                    }
+                  },
                   "route_read-from-contract_renovation-contract_request_construction-delivery_renovation-delivery_request-delivery_1": {
                     "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
                     "summary": "renovation-delivery#request-delivery",
@@ -8817,6 +9754,13 @@
           "content": {
             "application/json": {
               "examples": {
+                "route_request_request_construction-delivery_house-renovation_renovation-delivery_request-delivery_2": {
+                  "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
+                  "summary": "house-renovation/renovation-delivery#request-delivery",
+                  "value": {
+                    "checklist": "核对玄关柜尺寸与卧室通行宽度"
+                  }
+                },
                 "route_request_request_construction-delivery_renovation-delivery_request-delivery_1": {
                   "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
                   "summary": "renovation-delivery#request-delivery",
@@ -8848,6 +9792,52 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_request_request_construction-delivery_house-renovation_renovation-delivery_request-delivery_2": {
+                    "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
+                    "summary": "house-renovation/renovation-delivery#request-delivery",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-construction-acceptance": {
+                          "href": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+                          "title": "登记竣工验收确认"
+                        },
+                        "ev:confirmations": [
+                          {
+                            "href": "/renovation-contracts/{contractId}/construction-delivery/confirmation",
+                            "name": "confirmation.construction-acceptance",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/construction-acceptances/{constructionAcceptanceId}",
+                          "name": "confirmation.construction-acceptance",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/construction-deliveries/{constructionDeliveryId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "checklist": "核对玄关柜尺寸与卧室通行宽度",
+                      "expired_at": "2026-08-26T10:00:00Z",
+                      "id": "home-renovation-request-delivery",
+                      "started_at": "2026-08-24T10:00:00Z"
+                    }
+                  },
                   "route_request_request_construction-delivery_renovation-delivery_request-delivery_1": {
                     "description": "施工方完成装修后提交交付申请，请委托方现场验收。",
                     "summary": "renovation-delivery#request-delivery",
@@ -9117,6 +10107,42 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_read-from-request_construction-delivery_confirmation_construction-acceptance_house-renovation_renovation-delivery_accept-work_2": {
+                    "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
+                    "summary": "house-renovation/renovation-delivery#accept-work",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/construction-deliveries/{constructionDeliveryId}",
+                            "name": "request.construction-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/construction-acceptances/{constructionAcceptanceId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "confirmed_at": "2026-08-24T15:00:00Z",
+                      "id": "home-renovation-accept-work",
+                      "inspection_ref": "inspection-wt18-01"
+                    }
+                  },
                   "route_read-from-request_construction-delivery_confirmation_construction-acceptance_renovation-delivery_accept-work_1": {
                     "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
                     "summary": "renovation-delivery#accept-work",
@@ -9375,6 +10401,13 @@
           "content": {
             "application/json": {
               "examples": {
+                "route_confirm_confirmation_construction-acceptance_house-renovation_renovation-delivery_accept-work_2": {
+                  "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
+                  "summary": "house-renovation/renovation-delivery#accept-work",
+                  "value": {
+                    "inspection_ref": "inspection-wt18-01"
+                  }
+                },
                 "route_confirm_confirmation_construction-acceptance_renovation-delivery_accept-work_1": {
                   "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
                   "summary": "renovation-delivery#accept-work",
@@ -9406,6 +10439,42 @@
             "content": {
               "application/hal+json": {
                 "examples": {
+                  "route_confirm_confirmation_construction-acceptance_house-renovation_renovation-delivery_accept-work_2": {
+                    "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
+                    "summary": "house-renovation/renovation-delivery#accept-work",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/renovation-contracts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/construction-deliveries/{constructionDeliveryId}",
+                            "name": "request.construction-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/construction-acceptances/{constructionAcceptanceId}",
+                          "templated": true
+                        },
+                        "start": {
+                          "href": "/"
+                        }
+                      },
+                      "confirmed_at": "2026-08-24T15:00:00Z",
+                      "id": "home-renovation-accept-work",
+                      "inspection_ref": "inspection-wt18-01"
+                    }
+                  },
                   "route_confirm_confirmation_construction-acceptance_renovation-delivery_accept-work_1": {
                     "description": "委托方核对玄关和卧室改造，出具竣工验收确认。",
                     "summary": "renovation-delivery#accept-work",

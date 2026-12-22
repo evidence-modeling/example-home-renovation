@@ -1,6 +1,6 @@
 {
   "documentation": {
-    "index.html": "d392a36e889a958b6fcd8c0e81c1e559e33f068e3864fb94bfaa72d00d42a3ee",
+    "index.html": "910b86a9c4e9ea8b175b07fe4dca2c2b572b966aefbd576fb3735ade874a353a",
     "reference.js": "9be3e3bdfddd8ea54673a6c81ec60d617f85e11244fcea5b9e4a53725884ef3c",
     "scalar.LICENSE.txt": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620",
     "scalar.js": "022dce79c4b43771ac3cc1e2e258c6c6267eab683aaa00369e9a358aa7ba1ecd"
@@ -46,7 +46,7 @@
   "modelId": "home-renovation",
   "outputs": {
     "interaction-map.json": "cfc94abe8d685092942cd50dba799fc7a3e05b6b2aaccb1f6fcc11e9edf6a4d3",
-    "openapi.json": "28fa36ec6666be5d674b63260dba1bd9087afced47e1cd1105925f46b112f87f",
+    "openapi.json": "cb35ce433c33d5c2928fdd921b30a9f4c4019e366f5e5ae1c79f03b1a57dfef1",
     "topology.json": "92a8bc7ca3dc9eb76514d9c9328c2a6bb735df72e2cc08fef96389bf36c74e6b"
   },
   "pendingAssumptions": [],
