@@ -1,13 +1,12 @@
 # 房屋装修招标与施工履约
 
-在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+在 Evidence 桌面端打开本仓库根目录。
 
-下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+使用 Node.js 22.22.2 或更高的 22.x 版本和 npm。在本仓库根目录运行以下命令。安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 一起装入 `.evidence-cli/`。请核对打印的版本。安装失败时先检查该版本是否已发布，再检查是否允许安装可选依赖。
 
 ```sh
-pnpm install
-pnpm examples:fetch home-renovation
-pnpm nx build cli
+scripts/install-evidence
+scripts/evidence --version
 ```
 
 房产登记员建立房产档案，业主维护单例户型图和房间集合。招标业主在 `POST /houses/{houseId}/design-briefs` 发出设计需求，选定设计方案后签订装修合同，并在施工交付后出具验收确认。
@@ -24,16 +23,16 @@ pnpm nx build cli
 
 ## 验证
 
-在仓库根目录运行以下命令。CLI 由 `pnpm nx build cli` 构建。
+在仓库根目录运行以下命令。
 
 ```sh
-pnpm evidence check --workspace examples/home-renovation --scope 8e1bcf9a-9615-4d8a-9249-19c9a0f59777 --scope af191b1d-6371-4e74-b6fd-0649dca435c8 --scope 4bcbf233-68a2-4c77-be14-558ea3cc48eb
-pnpm evidence story --workspace examples/home-renovation --flow house-renovation
-pnpm evidence export --workspace examples/home-renovation --verify
+scripts/evidence check --workspace . --scope 8e1bcf9a-9615-4d8a-9249-19c9a0f59777 --scope af191b1d-6371-4e74-b6fd-0649dca435c8 --scope 4bcbf233-68a2-4c77-be14-558ea3cc48eb
+scripts/evidence story --workspace . --flow house-renovation
+scripts/evidence export --workspace . --verify
 ```
 
 ```sh
-node tools/verify-fulfillment-examples.mjs --example home-renovation
+node reference-server/server.spec.mjs
 ```
 
 参考服务真实运行房产上下文，设计招标与施工履约使用契约 Stub。验收连续执行两次完整旅程，分别验证新房产 ID、锚定路径、合同引用、匿名条件读和业务身份写入拒绝。
